@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — sharing a topic’s board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc;
+          --k-prob:#8a3b12; --k-rel:#2f5d8a; --k-int:#5c6e3a; --k-com:#9a6a1e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  p { margin:0 0 8px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  pre { font-family: Menlo, monospace; font-size: 12.5px; line-height:1.5; background:var(--card); border:1px solid var(--rule); padding:10px 12px; margin:0 0 10px; white-space:pre-wrap; }
+  pre .c { color:var(--faded); }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  table.need col.c1 { width:24%; } table.need col.c2 { width:58%; } table.need col.c3 { width:18%; }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .cards.four { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .card p { font-size:15px; margin:0 0 6px; } .card p:last-child { margin:0; }
+  .kind { border-left:5px solid; }
+  .kind.prob { border-left-color:var(--k-prob); } .kind.prob h3 { color:var(--k-prob); }
+  .kind.rel { border-left-color:var(--k-rel); } .kind.rel h3 { color:var(--k-rel); }
+  .kind.int { border-left-color:var(--k-int); } .kind.int h3 { color:var(--k-int); }
+  .kind.com { border-left-color:var(--k-com); } .kind.com h3 { color:var(--k-com); }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  .three { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .box { background:var(--card); border:1px solid var(--rule); padding:10px 13px; }
+  .box h3 { margin:0 0 4px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  .box p { font-size:15px; margin:0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two ul { margin:0; padding-left:18px; font-size:15.5px; } .two li { margin:0 0 5px; }
+  .two h3 { margin:0 0 6px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  ol.steps { margin:0; padding-left:20px; font-size:15.5px; } ol.steps li { margin:0 0 4px; }
+  .join { background:var(--card); border:1px solid var(--rule); padding:12px 16px; }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  ul.plain { margin:0; padding-left:18px; font-size:15.5px; } ul.plain li { margin:0 0 5px; }
+  svg text { font-family: Georgia, serif; }
+  svg text.mono { font-family: Menlo, monospace; }
+  @media print { body { background:#fff; font-size:16px; } .page { padding:12px 18px; } h2 { break-after:avoid; } .cards, .two, .three, pre, .decide, svg, .card, tr, li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Sharing a topic’s board</h1>
+<p class="sub">Executive brief · 16 November 2026 · for My topics and the topic boards in the Logic Portal, <code>logic-portal/topics.js</code> and <code>topic-board.html</code> · how a reader could invite others to one topic’s board, to work on it with them or only to look at it, with access given to that one board and nothing else</p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Yes. GitHub itself can decide who may read and who may write, board by board, once one setting of the seminar’s organisation is changed.</b> Today every member of <code>kant-lab-seminar</code> can read and write every repository in it. That is why your topics file is locked with a passphrase: GitHub can’t keep it from the others. Lower that default to <i>no access</i>, give the whole seminar a team with write access to <code>queues</code> (so the queue and My topics go on as now), and each shared board can have a private repository of its own. On it, each invited person is a <b>reader</b> or a <b>collaborator</b>, and nobody else can see it.</p>
+  <p><b>Recommended:</b> a <b>Share…</b> button on a topic’s board. It makes the board’s repository and copies in the topic’s passages and the board. You name the people from the seminar who may look at it or work on it, and each of them finds it under <i>Shared with me</i> in My topics. Everyone sees the others’ changes within a few seconds, signed with their GitHub name, as on the study’s board. Taking someone off takes effect at once.</p>
+  <p><b>One change for everyone, once:</b> each person’s token reaches <i>all</i> of the organisation’s repositories rather than <code>queues</code> alone, so that a board shared with them later needs no new token. GitHub still only lets a token into what its owner has been given.</p>
+</div>
+
+<h2>How it works</h2>
+<svg viewBox="0 0 860 300" width="100%" role="img" aria-label="Your topic's board, once shared, is kept in a private repository of its own in kant-lab-seminar. A collaborator can read and write it; a reader can only read it. Nobody else in the seminar can see it.">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c3d1e"/></marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5a2a"/></marker></defs>
+  <rect x="10" y="14" width="250" height="150" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="24" y="38" font-size="15" font-weight="600" fill="#2b2118">You: My topics</text>
+  <text x="24" y="62" font-size="13" fill="#5a4a3a">Nihil negativum  <tspan fill="#2f5a2a">· shared</tspan></text>
+  <text x="24" y="82" font-size="13" fill="#5a4a3a">Real opposition</text>
+  <text x="24" y="102" font-size="13" fill="#5a4a3a">Contradiction</text>
+  <text x="24" y="130" font-size="12" fill="#7a6a52">the rest stay in your own locked</text>
+  <text x="24" y="146" font-size="12" fill="#7a6a52">file, as now</text>
+  <rect x="320" y="14" width="250" height="150" rx="5" fill="#fbf8ef" stroke="#5c3d1e" stroke-width="1.5"/>
+  <text x="334" y="38" font-size="14" font-weight="600" fill="#5c3d1e">kant-lab-seminar/</text>
+  <text x="334" y="56" font-size="14" font-weight="600" fill="#5c3d1e">board-nihil-negativum</text>
+  <text x="334" y="80" font-size="12" class="mono" fill="#2b2118">board.json</text>
+  <text x="334" y="98" font-size="12" fill="#5a4a3a">the topic’s passages, the board,</text>
+  <text x="334" y="114" font-size="12" fill="#5a4a3a">its annotations; every save a commit</text>
+  <text x="334" y="140" font-size="12" fill="#7a6a52">private: only those named below</text>
+  <rect x="630" y="14" width="220" height="68" rx="5" fill="#e3ecd9" stroke="#2f5a2a"/>
+  <text x="644" y="38" font-size="14" font-weight="600" fill="#2f5a2a">@a-collaborator</text>
+  <text x="644" y="58" font-size="12.5" fill="#2b2118">reads and writes: moves cards,</text>
+  <text x="644" y="74" font-size="12.5" fill="#2b2118">adds passages, annotates</text>
+  <rect x="630" y="96" width="220" height="68" rx="5" fill="#fbf8ef" stroke="#b8a88a"/>
+  <text x="644" y="120" font-size="14" font-weight="600" fill="#5c3d1e">@a-reader</text>
+  <text x="644" y="140" font-size="12.5" fill="#2b2118">sees it, live, and can’t change it</text>
+  <text x="644" y="156" font-size="12.5" fill="#2b2118">(GitHub refuses the save)</text>
+  <path d="M260,62 C290,62 290,60 318,60" fill="none" stroke="#5c3d1e" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="266" y="50" font-size="11.5" fill="#5c3d1e">Share…</text>
+  <path d="M570,48 C600,48 600,48 628,48" fill="none" stroke="#2f5a2a" stroke-width="1.6" marker-start="url(#ag)" marker-end="url(#ag)"/>
+  <path d="M570,128 C600,128 600,128 628,128" fill="none" stroke="#5c3d1e" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="10" y="186" width="840" height="100" rx="4" fill="#e9dcc0"/>
+  <text x="24" y="210" font-size="13.5" font-weight="600" fill="#5c3d1e">The organisation, once</text>
+  <text x="24" y="232" font-size="13" fill="#5a4a3a">Base permission: no access · a team, Kant Lab, with write access to queues · tokens reach all of the organisation’s repositories</text>
+  <text x="24" y="256" font-size="13" fill="#5a4a3a">Then each board repository is seen only by the people added to it, as reader (GitHub’s “read”) or collaborator (“write”).</text>
+  <text x="24" y="276" font-size="13" fill="#5a4a3a">The queue and everyone’s locked topics file go on exactly as now.</text>
+</svg>
+
+<div class="three">
+  <div class="box"><h3>What is shared</h3><p>One topic: its passages and its board, cards, arrows, groups, drawing, views, photographs, and the annotations made on it. Your other topics, your notes on the passages, and your own annotations stay in your locked file, unless you choose otherwise (decision 3).</p></div>
+  <div class="box"><h3>Three roles</h3><p><b>You</b>, the owner: everything, and you alone invite, change roles, and stop sharing. A <b>collaborator</b> works on the board and adds passages. A <b>reader</b> sees it, live, and can’t change it. GitHub enforces both, not the page.</p></div>
+  <div class="box"><h3>Live, and signed</h3><p>As on the study’s board: each change is saved a moment after it is made, everyone else sees it within about 5 to 20 seconds, two changes at once are merged, and each card, arrow and annotation carries its author’s GitHub name.</p></div>
+</div>
+
+<h2>Where a shared board is kept</h2>
+<div class="cards four">
+  <div class="card pick"><span class="verdict yes">Recommended</span><h3>A · A private repository per shared board</h3>
+    <ul>
+      <li class="plus">GitHub decides, per board and per person, who may read and who may write. The page can’t get it wrong, and a reader’s save is refused</li>
+      <li class="plus">Taking someone off works at once. Nothing to re-lock, no new link to send round</li>
+      <li class="plus">Every save is a commit: the history shows who did what, and anything can be brought back</li>
+      <li class="plus">No passphrase for a shared board: GitHub keeps it private, so it needn’t be locked</li>
+      <li class="minus">Needs the organisation’s default lowered to <i>no access</i>, and a team for <code>queues</code> (about five minutes, by you, once)</li>
+      <li class="minus">Everyone’s token reaches all of the organisation’s repositories, once (an edit to the token, not a new one)</li>
+    </ul></div>
+  <div class="card"><span class="verdict meh">Possible</span><h3>B · A locked file, with its key in the invitation link</h3>
+    <ul>
+      <li class="plus">No change to the organisation. The file sits in <code>queues</code>, as the topics files do</li>
+      <li class="plus">A reader’s link carries the key that opens it; a collaborator’s also carries a key that signs changes, and the page ignores unsigned ones</li>
+      <li class="minus">The page enforces it, not GitHub: anyone in the seminar can still overwrite or delete the file, and the history is the repair</li>
+      <li class="minus">A link can be forwarded, and taking someone off means locking the board again and sending everyone else a new link</li>
+      <li class="minus">More cryptography to get right</li>
+    </ul></div>
+  <div class="card"><span class="verdict no">Ruled out</span><h3>C · A repository in your own account</h3>
+    <ul>
+      <li class="minus">GitHub gives every collaborator on a personal repository write access: there is no reader</li>
+      <li class="minus">The fine-grained tokens the seminar uses can reach only one owner’s repositories, so others couldn’t open it with theirs</li>
+    </ul></div>
+  <div class="card"><span class="verdict meh">Later, if wanted</span><h3>D · A look-only link for people outside the seminar</h3>
+    <ul>
+      <li class="plus">Someone with no GitHub account opens a link and sees the board, read only, kept up to date with each save</li>
+      <li class="plus">A locked copy in a secret gist, the key in the link, readable without a token</li>
+      <li class="minus">Anyone with the link can look, so it is for people you trust with it, and you stop it by deleting the link</li>
+      <li class="minus">A second way of sharing to build and explain. It can be added later without changing A</li>
+    </ul></div>
+</div>
+
+<h2>What a reader does</h2>
+<div class="two">
+  <div>
+    <h3>Sharing a board</h3>
+    <ol class="steps">
+      <li>On the topic’s board, press <b>Share…</b> (beside <i>Export</i>).</li>
+      <li>Name the people: a GitHub name each, from the seminar, as <i>can look</i> or <i>can work on it</i>. The list suggests the organisation’s members.</li>
+      <li><b>Share</b>: the page makes <code>kant-lab-seminar/board-&lt;topic&gt;</code>, copies in the topic’s passages and the board, adds the people, and from then on saves there. The topic shows <i>shared</i> in My topics.</li>
+      <li><b>Share…</b> again shows who has access: change a role, add someone, take someone off, or <b>Stop sharing</b>. That brings the board back into your own file, with everything done on it, and archives the repository.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>Being invited</h3>
+    <ol class="steps">
+      <li>The board appears in My topics under <b>Shared with me</b>, with its owner’s name and your role. Nothing to accept: GitHub has added you.</li>
+      <li>Open it: the same board, the portal beside it, the others’ changes arriving as they make them. A reader sees <i>Look only</i> and no tools for changing it.</li>
+      <li>A collaborator adds passages as everywhere in the portal: <b>☆ Topic</b> lists shared topics under <i>Shared with me</i>, and a passage ticked there waits in the board’s <b>Passages</b> panel for anyone to put on the board.</li>
+      <li>Your own notes on its passages, and annotations marked <i>only me</i>, stay in your locked file.</li>
+    </ol>
+  </div>
+</div>
+
+<h2>Setting it up, once (the organisation’s owner)</h2>
+<p>You are the organisation’s admin, and today it has one repository, <code>queues</code>, and two members, which makes this the cheapest moment to do it.</p>
+<ol class="steps">
+  <li><b>Teams → New team</b>: <i>Kant Lab</i>, with every member of the seminar in it. Then <code>queues</code> → <i>Settings</i> → <i>Collaborators and teams</i> → add <i>Kant Lab</i> with <b>Write</b>. The queue and everyone’s topics file go on as now.</li>
+  <li><b>Settings → Member privileges → Base permissions → No permission.</b> From then on a member sees a repository only if they, or a team of theirs, have been given it. Leave <i>members can create private repositories</i> on, as it is.</li>
+  <li><b>Everyone’s token, edited once</b> (GitHub → <i>Settings</i> → <i>Developer settings</i> → <i>Fine-grained tokens</i> → the token → <i>Edit</i>): <i>Repository access</i> → <b>All repositories</b>, still with <i>kant-lab-seminar</i> as its owner, and <i>Contents: Read and write</i> as now. Whoever wants to share a board of their own also adds <b>Administration: Read and write</b>, which lets the page make the board’s repository and add people to it. The queue’s README and My topics’ say so.</li>
+</ol>
+<p class="note">Order matters: the team before the base permission, so that nobody loses <code>queues</code> in between.</p>
+
+<h2>What it needs</h2>
+<div class="tech">
+<ul>
+  <li><b><code>topic-board.html</code>: a second home for a board.</b> A shared board is read from and saved to <code>board.json</code> in its repository, with the token My topics already keeps in this browser. It is asked every 5 seconds whether anyone has saved, merges two saves with the <code>merge3</code> it already has, and keeps a copy on this device to open offline. That is the study board’s shared-board code, copied, as the board itself was. Roles come from GitHub’s answer for the repository (<code>permissions.push</code>). A reader’s page shows no tools for changing, and cards, arrows and annotations are signed again.</li>
+  <li><b>The share dialog</b> makes the repository (private, in the organisation), puts in <code>board.json</code>, and adds each person with GitHub’s <i>read</i> or <i>write</i>. It lists the organisation’s members as suggestions. <b>Stop sharing</b> copies the board back into the owner’s file and archives the repository; it never deletes one.</li>
+  <li><b><code>board.json</code></b>: the owner, the topic’s name and note, its passages (address, citation, the words kept, who added each), the board in its present shape, and the board’s annotations. One card, arrow or annotation to a line, so that GitHub’s history reads change by change.</li>
+  <li><b><code>topics.js</code></b>: a shared topic is marked <i>shared</i>, and its board opens from the shared repository. <b>Shared with me</b> in the list is worked out from the board repositories GitHub shows you, so nobody has to tell you. <b>☆ Topic</b> lists the shared topics you may write to, and ticking one adds the passage to that board’s passages.</li>
+  <li><b>READMEs</b>: the portal’s <i>My topics</i>, and the queue’s <i>Joining, once</i> for the token’s new reach.</li>
+</ul>
+</div>
+
+<h2>Safeguards and limits</h2>
+<div class="tech">
+<ul>
+  <li><b>The organisation’s owners can always see every repository in it</b>, GitHub being what it is. Today that is you. A board shared with one person is private from the rest of the seminar, not from its owners. If that matters for some board, it can stay unshared, or a later version could lock its file as well (B).</li>
+  <li><b>Nothing is lost by sharing or stopping.</b> Sharing copies the board out; stopping copies it back, with everything done on it meanwhile, and archives the repository, which keeps its history read only.</li>
+  <li><b>A collaborator can change anything on the board</b>, as on the study’s board. Every save is a commit, photographs keep moments, and the history brings back the rest.</li>
+  <li><b>Taken off a board</b>, a person’s page says so and keeps nothing of it but their own notes, which were never in it.</li>
+  <li><b>The token still goes only to <code>https://api.github.com</code>.</b> <i>Administration</i> is a strong permission, so the page never deletes a repository, and only those who share need it.</li>
+  <li><b>GitHub’s limits</b>: asking every 5 seconds is about 720 requests an hour for each open board, against 5,000 per token, and an unchanged answer (a 304) doesn’t count. A board past 1 MB is read back through its blob, as My topics does now.</li>
+  <li><b>Attested vs. inferred</b>: who did what is GitHub’s record and the <code>by</code> the page writes. A passage’s words are the portal’s, as now.</li>
+</ul>
+</div>
+
+<h2>For the session that builds it</h2>
+<div class="tech">
+<ul>
+  <li>Copy the study board’s shared-board code (<code>push</code>, <code>check</code>, <code>incoming</code>, <code>boardText</code>, the status line) into <code>topic-board.html</code>; never change the study.</li>
+  <li>Testing needs the organisation set up as above, a repository of its own (<code>board-test-…</code>, deleted afterwards), and <b>a second GitHub account</b> to be the reader and the collaborator, since GitHub can’t make one account two people. A participant who agrees to it, or an account made for testing and added to the organisation, serves.</li>
+  <li>Check that a reader’s save is refused by GitHub, not just hidden by the page; that two collaborators moving cards at once both keep theirs; and that taking someone off ends their access on their next request.</li>
+</ul>
+</div>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li><b>The organisation:</b> lower its default to <i>no access</i>, with a <i>Kant Lab</i> team for <code>queues</code>, so that GitHub keeps each board to its people (A, recommended)? Or leave it as it is, and lock each shared board with keys carried in its invitation links (B)?</li>
+    <li><b>Who can be invited:</b> members of <code>kant-lab-seminar</code> only (recommended), inviting someone new meaning adding them to the organisation first? Or people outside it as well, who need a GitHub account and a broader token? A look-only link for anyone (D) can come later either way.</li>
+    <li><b>Your notes on its passages:</b> do they stay yours, with the shared board keeping a note of its own on each passage, signed (recommended)? Or do they go with the share?</li>
+    <li><b>Who invites:</b> the owner only (recommended), or collaborators too?</li>
+    <li><b>Making the repository:</b> by the page, which needs <i>Administration</i> on the sharer’s token (recommended)? Or by the sharer on GitHub, with the page saying what to do, so that no token needs it?</li>
+  </ol>
+</div>
+
+<p class="note"><b>Effort:</b> two sessions: the shared board itself (saving, asking, merging, roles, signatures), then the share dialog with <i>Shared with me</i> and <i>☆ Topic</i>. The organisation’s setup comes first, by you, in about five minutes. It can be built and tried before anyone else’s token changes. The <a href="topic-board-connections-brief.html">connections between boards</a> are a brief of their own, and work with this one. Nothing has been built yet.</p>
+
+</div>
+</body>
+</html>

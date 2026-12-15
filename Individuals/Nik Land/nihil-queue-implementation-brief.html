@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — building the queue, with flags shared live through GitHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  p { margin:0 0 8px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; }
+  pre { font-family: Menlo, monospace; font-size: 12.5px; line-height:1.5; background:var(--card); border:1px solid var(--rule); padding:10px 12px; margin:0 0 10px; white-space:pre-wrap; }
+  pre .c { color:var(--faded); }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  table.need col.c1 { width:27%; } table.need col.c2 { width:51%; } table.need col.c3 { width:22%; }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  .three { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .box { background:var(--card); border:1px solid var(--rule); padding:10px 13px; }
+  .box h3 { margin:0 0 4px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  .box p { font-size:15px; margin:0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two ul { margin:0; padding-left:18px; font-size:15.5px; } .two li { margin:0 0 5px; }
+  .two h3 { margin:0 0 6px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  ol.steps { margin:0; padding-left:20px; font-size:15.5px; } ol.steps li { margin:0 0 4px; }
+  .join { background:var(--card); border:1px solid var(--rule); padding:12px 16px; }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  svg text { font-family: Georgia, serif; }
+  @media print { body { background:#fff; } .page { padding:16px 20px; } h2 { break-after:avoid; } .cards, .two, table, pre, .decide { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Building the queue, with flags shared live</h1>
+<p class="sub">Executive brief · 4 November 2026 · how to build tool 2 of the <i>nihil negativum</i> paper, as revised in <code>nihil-queue-revised.html</code></p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Yes, it can be built with no server. But the flags shouldn’t live in kant-lab itself.</b> A page on GitHub Pages can save to GitHub only with a <i>token</i>, a key that belongs to the person flagging. kant-lab belongs to the professor’s personal account, and for a repository like that GitHub won’t issue a narrow token. The only token it will issue can write to every public repository that participant can push to.</p>
+  <p><b>Recommended:</b> keep the flags in a small private repository of their own, owned by a free GitHub organisation for the seminar. Each participant makes a token that can touch only that repository, pastes it into the queue once, and starts flagging. Each tick is saved within seconds, and the others see it within about half a minute. The queue itself goes in the Logic Portal, beside class sessions.</p>
+</div>
+
+<h2>How it works</h2>
+<svg viewBox="0 0 860 250" width="100%" role="img" aria-label="Two readers' browsers each save their own file to the flags repository and ask it every 20 seconds for changes; GitHub Pages only serves the page.">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c3d1e"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5a2a"/></marker>
+  </defs>
+  <!-- browsers -->
+  <rect x="10" y="20" width="215" height="70" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="24" y="44" font-size="15" font-weight="600" fill="#2b2118">Reader A’s browser</text>
+  <text x="24" y="64" font-size="13.5" fill="#5a4a3a">the queue, in the Logic Portal</text>
+  <text x="24" y="81" font-size="13.5" fill="#5a4a3a">with A’s token</text>
+  <rect x="10" y="130" width="215" height="70" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="24" y="154" font-size="15" font-weight="600" fill="#2b2118">Reader B’s browser</text>
+  <text x="24" y="174" font-size="13.5" fill="#5a4a3a">the same queue, at the same time</text>
+  <text x="24" y="191" font-size="13.5" fill="#5a4a3a">with B’s token</text>
+  <!-- repo -->
+  <rect x="560" y="20" width="290" height="180" rx="5" fill="#fbf8ef" stroke="#5c3d1e" stroke-width="1.5"/>
+  <text x="576" y="45" font-size="15" font-weight="600" fill="#5c3d1e">The flags repository</text>
+  <text x="576" y="64" font-size="13" fill="#5a4a3a">private, in the seminar’s organisation</text>
+  <text x="576" y="96" font-size="13" font-family="Menlo, monospace" fill="#2b2118">queue.json</text>
+  <text x="576" y="134" font-size="13" font-family="Menlo, monospace" fill="#2b2118">flags/A.json</text>
+  <text x="576" y="172" font-size="13" font-family="Menlo, monospace" fill="#2b2118">flags/B.json</text>
+  <text x="716" y="96" font-size="12.5" fill="#7a6a52">the passages, in order</text>
+  <text x="716" y="134" font-size="12.5" fill="#7a6a52">only A writes it</text>
+  <text x="716" y="172" font-size="12.5" fill="#7a6a52">only B writes it</text>
+  <!-- arrows -->
+  <path d="M225,46 C380,46 420,130 566,130" fill="none" stroke="#5c3d1e" stroke-width="1.6" marker-end="url(#ar)"/>
+  <path d="M225,166 C380,166 420,168 566,168" fill="none" stroke="#5c3d1e" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="300" y="38" font-size="13" fill="#5c3d1e">saves its own file, seconds after a tick</text>
+  <path d="M560,92 C430,92 360,68 230,68" fill="none" stroke="#2f5a2a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+  <path d="M560,108 C420,108 360,186 230,186" fill="none" stroke="#2f5a2a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+  <text x="240" y="120" font-size="13" fill="#2f5a2a">every 20 s: anything new?</text>
+  <!-- pages -->
+  <rect x="10" y="218" width="840" height="28" rx="4" fill="#e9dcc0"/>
+  <text x="24" y="237" font-size="13.5" fill="#5a4a3a">mikrishnan.github.io/kant-lab serves the page and stores nothing. The flags never pass through kant-lab.</text>
+</svg>
+
+<div class="three">
+  <div class="box"><h3>One file per reader</h3><p>Two people never write the same file, so working at the same time can’t overwrite anyone’s ticks.</p></div>
+  <div class="box"><h3>Every save is signed</h3><p>Each save is a commit under the reader’s GitHub name. That gives ground rule 4’s signature, and a full history, without anyone typing their name.</p></div>
+  <div class="box"><h3>“Live” means half a minute</h3><p>GitHub can’t push news to a static page, so the page asks every 20 seconds while it’s open, and again as soon as you return to the tab.</p></div>
+</div>
+
+<h2>The three ways to do it</h2>
+<div class="cards">
+  <div class="card pick">
+    <h3>A · A flags repository in a seminar organisation</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">Each token can read and write files in the flags repository, and nothing else</li>
+      <li class="plus">Private, so readers’ names and notes stay off the public site, as the class-sessions rule requires</li>
+      <li class="plus">Nothing changes in kant-lab or its settings</li>
+      <li class="minus">Someone sets up a free organisation and invites the seminar (about 15 minutes)</li>
+      <li class="minus">Each participant makes a token once (about 5 minutes)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>B · A data branch in kant-lab</h3>
+    <span class="verdict no">Not advised</span>
+    <ul>
+      <li class="plus">Everything stays in one repository</li>
+      <li class="minus">Needs a classic token, which can write to every public repository the participant can push to</li>
+      <li class="minus">kant-lab is public, so every tick and note would be public, with its reader’s name</li>
+      <li class="minus">GitHub currently reports main’s ruleset as not enforced, so such a token could change <code>main</code> too</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>C · Issue, then Action</h3>
+    <span class="verdict meh">Not live</span>
+    <ul>
+      <li class="plus">No token at all. This is the 25 October brief’s route for miscategorisations</li>
+      <li class="minus">Every save means a trip to GitHub’s issue page, then a wait of a minute or more for a workflow</li>
+      <li class="minus">Fine for a few flags. Not workable for a queue of 300 that several people work at once</li>
+    </ul>
+  </div>
+</div>
+
+<h2>What option A needs</h2>
+<table class="need">
+  <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+  <tr><th>Piece</th><th>What it does</th><th>Who</th></tr>
+  <tr><td>The organisation and its repository</td>
+      <td>A free GitHub organisation, for example <code>kant-lab-seminar</code>, with one private repository, <code>queues</code>. Participants are invited as members with write access. GitHub’s free plan includes private repositories.</td>
+      <td>Whoever creates it, by hand on github.com. No kant-lab approval needed.</td></tr>
+  <tr><td>Token setting</td>
+      <td>In the organisation’s settings: allow fine-grained tokens, and either approve each participant’s token or turn approval off.</td>
+      <td>The organisation’s owner</td></tr>
+  <tr><td><code>logic-portal/queues.js</code></td>
+      <td>The queue. It is a module beside <code>class-sessions.js</code>, and like that module it reads the portal only through <code>window.PORTAL</code>. It turns a search, or the notes filed on a §, into a queue. Each passage gets the four boxes and <i>None</i>, plus a note line. It also draws the progress bar, the filter by kind and the list for seminar, and it does the saving and checking for changes. About 500 lines.</td>
+      <td>Whoever makes it merges it: <code>logic-portal/</code> needs no approval</td></tr>
+  <tr><td><code>logic-portal/index.html</code></td>
+      <td>A <b>Queue</b> button in the header, one <code>&lt;script&gt;</code> tag, and what <code>queues.js</code> needs added to <code>window.PORTAL</code>. A few lines.</td>
+      <td>Same</td></tr>
+  <tr><td>Joining the queue</td>
+      <td>A short how-to in the portal’s README: the steps below.</td>
+      <td>Same</td></tr>
+</table>
+
+<h2>What a participant does, once</h2>
+<div class="join">
+  <ol class="steps">
+    <li>Accept the invitation to the organisation.</li>
+    <li>On GitHub: Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
+    <li>Resource owner: the organisation. Repository access: <i>only select repositories</i> → <code>queues</code>. Permissions: <b>Contents, read and write</b>, and nothing else. Expiry: the end of term.</li>
+    <li>Copy the token, open the queue in the portal, press <b>Join</b>, and paste it in. The page reads your GitHub name from the token, so you never type it.</li>
+  </ol>
+</div>
+
+<h2>Where the flags sit</h2>
+<pre><span class="c">queues/nihil-negativum/queue.json</span>
+    the queue: its title, the searches that made it, its passages in order
+<span class="c">queues/nihil-negativum/flags/&lt;github-name&gt;.json</span>
+    one reader’s ticks, written only by that reader
+
+{ "reader": "nikolasland",
+  "flags": {
+    "refl-meta:r3754": { "kinds": ["nihil-privativum", "nihil-negativum"],
+                         "note": "", "at": "2026-11-04T15:02:11Z" },
+    "refl-meta:r3720": { "kinds": [],
+                         "note": "on contradiction, not on nothing", "at": "2026-11-04T15:04:40Z" } } }</pre>
+<ul style="margin:0; padding-left:18px; font-size:15.5px;">
+  <li>A passage is named by its address in the portal (<code>text:id</code>, as in a class-session file), so every flag opens where it was made.</li>
+  <li>The four kinds are <code>ens-rationis</code>, <code>nihil-privativum</code>, <code>ens-imaginarium</code> and <code>nihil-negativum</code>. <code>"kinds": []</code> is <i>none of the four</i>. A passage with a note and no <code>kinds</code> at all, or missing from the file, is <i>not yet read</i>.</li>
+  <li><code>queue.json</code> lists the passages by address, so the numbering stays put when a search is run again or the corpus is re-extracted. A later search adds only its new passages, at the end.</li>
+  <li>“Readers differ” is worked out by the page from all the readers’ files, never stored, and drawn dashed.</li>
+</ul>
+
+<h2>Safeguards and limits</h2>
+<div class="two">
+  <div>
+    <h3>Safeguards built in</h3>
+    <ul>
+      <li>The token stays in the reader’s own browser, and past closing the tab only if they tick <i>remember on this computer</i>. Any page on mikrishnan.github.io could read a remembered token, and pages in <code>Individuals/</code> go up unreviewed. That is why the token must be able to touch nothing but the flags.</li>
+      <li>A reader’s page writes only that reader’s own file.</li>
+      <li>Every save is a commit, so a mistake, or a vandal, can be undone from the history.</li>
+      <li>Notes are shown as text, never run as HTML.</li>
+      <li>The page never ticks, suggests or pre-fills anything.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Limits to know</h3>
+    <ul>
+      <li>Live means within about half a minute, not keystroke by keystroke as in a Google Doc.</li>
+      <li>Only members with a token see the queue. The public site shows nothing of it.</li>
+      <li>GitHub allows one person about 500 saves an hour. The page gathers ticks made within a few seconds into one save, so even a fast reader stays well inside that.</li>
+      <li>Tokens expire, after a year at most. When one runs out, the page says so and asks for a new one.</li>
+      <li>Ticks made offline wait in the browser and are saved when it reconnects.</li>
+      <li>The dossier (tool 1) can read the flags only if it’s used by members. If the seminar agrees to the names being public, one pull request at the end of term can copy the finished flags into kant-lab.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>For the session that builds it</h2>
+<div class="tech">
+  <ul>
+    <li><b>Pattern:</b> follow <code>class-sessions.js</code>: one IIFE that reads the portal through <code>window.PORTAL</code>, with passage addresses as <code>TEXTS[p.t].key + ':' + p.id</code> and the current search from <code>PORTAL.runQuery()</code>.</li>
+    <li><b>Saving:</b> GitHub’s contents API (<code>PUT /repos/&lt;org&gt;/queues/contents/&lt;path&gt;</code>) with the file’s current <code>sha</code>. Saves go one at a time, a few seconds after the last tick, never in parallel. On a conflict, re-read the reader’s own file, re-apply the pending ticks, and retry. Pending ticks are kept in <code>localStorage</code> until GitHub confirms them.</li>
+    <li><b>Checking for changes:</b> every 20 s while the tab is visible, make one conditional request for the branch head (<code>If-None-Match</code>). A <code>304</code> means nothing has changed. When the head moves, list <code>flags/</code> and re-read only the files whose <code>sha</code> changed.</li>
+    <li><b>Identity:</b> <code>GET /user</code> once with the token gives the reader’s login, which is their file’s name.</li>
+    <li><b>Token:</b> in <code>sessionStorage</code> by default, and in <code>localStorage</code> only with <i>remember</i>. It goes only to <code>api.github.com</code>.</li>
+    <li><b>Labels:</b> each of the four boxes is labelled in the Critique’s words, and links to KrV A 292 / B 348 in the portal.</li>
+    <li><b>Checking the build:</b> run a syntax check on <code>queues.js</code>, then click through a test queue in two browsers with two tokens. Confirm that each reader sees the other’s ticks without reloading, and that a deliberate clash ends with both readers’ ticks intact.</li>
+  </ul>
+</div>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li><b>Go with option A</b>, a private flags repository in a seminar organisation?</li>
+    <li><b>Who owns the organisation:</b> you, or the professor with you as a second owner?</li>
+    <li><b>Should a reader see the others’ ticks on a passage before giving their own?</b> Recommended: they see <i>that</i> it has been read, but not <i>what</i> was ticked until they have ticked it or marked it <i>none</i>. That way “readers differ” records independent readings.</li>
+  </ol>
+</div>
+
+<p class="note"><b>Effort:</b> one session for the tool: about 500 lines in <code>queues.js</code> and a few in the portal’s <code>index.html</code>. On top of that, about fifteen minutes by hand on GitHub to set up the organisation and repository, and about five minutes per participant for a token. It can be tried on a test queue before the seminar uses it. Nothing has been built yet.</p>
+
+</div>
+</body>
+</html>

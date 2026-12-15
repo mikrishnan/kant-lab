@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — one passage in several groups, on a topic’s board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  p { margin:0 0 8px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; margin:4px 0 10px; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  table.keeps col.c1 { width:30%; } table.keeps col.c2 { width:14%; } table.keeps col.c3 { width:56%; }
+  td.both { color:var(--auto); font-weight:600; } td.own { color:var(--accent); font-weight:600; }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .card p { font-size:15px; margin:0 0 6px; } .card p:last-child { margin:0; }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two ul { margin:0; padding-left:18px; font-size:15.5px; } .two li { margin:0 0 5px; }
+  .two h3 { margin:0 0 6px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .cap { font-size:14.5px; color:var(--soft); margin:4px 0 0; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  .tech ul ul { margin-top:4px; } .tech ul ul li { margin:0 0 3px; }
+  svg text { font-family: Georgia, serif; }
+  @media print { body { background:#fff; font-size:16px; } .page { padding:12px 18px; } h2 { break-after:avoid; } .cards, .two, .decide, svg, .card, tr, li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>One passage in several groups, on a topic’s board</h1>
+<p class="sub">Executive brief · 16 November 2026 · for the topic boards in the Logic Portal, <code>logic-portal/topic-board.html</code> · how one passage can stand in two or more of a board’s groups at once, without leaving the first</p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Yes: by giving the passage a card in each group it belongs to.</b> Today a card is in one group, and a board takes only one card for each passage. Drag a card into a second group and it leaves the first: <i>Moved into Contradiction, out of Kinds of nothing</i>. Try to put the passage on the board again and the page says <i>It is on the board already</i>. With this change, a passage card’s side offers <b>+ in another group too</b>, which puts a second card of the same passage into the group you choose. Holding ⌥ while you drag a card into a group does the same.</p>
+  <p><b>The cards are all one passage.</b> They show the same words, the same note and the same annotations, so what you write on one shows on the others. Each card has its own group, place, heading and arrows, so the passage can be connected to one thing in one group and to something else in another. Each card says <i>also in ● Contradiction</i>, and clicking that takes you to the other card. Selecting one outlines the others. Taking one off the board leaves the rest. The passage goes back under Passages only when its last card goes.</p>
+  <p><b>The way boards are saved doesn’t change.</b> A second card is an ordinary passage card, and the page can already read a board with two cards for one passage. So saved boards, shared boards and My topics need no changes. All the work is in <code>topic-board.html</code>, which needs no one’s approval.</p>
+</div>
+
+<h2>Why it can’t be done now</h2>
+<div class="tech">
+<ul>
+  <li><b>One card per passage.</b> <code>putPassage()</code> turns away a passage that already has a card: <i>It is on the board already.</i> Under Passages, a passage on the board is listed under <i>On the board</i>, and can’t be dragged from there.</li>
+  <li><b>One group per card.</b> A card has a single group (<code>model</code>, the code’s word for a group). Dropping it into another group’s frame swaps one group for the other (<code>dropTarget()</code>).</li>
+  <li><b>A group is a place on the board.</b> Its frame is drawn round its cards (<code>frameOf()</code>). Moving the group moves its cards, and its ⤡ handle spreads them out or pulls them together.</li>
+  <li><b>A passage can already stand in more than one place:</b> as a card and in the cells of a table at the same time, and on the boards of several of your topics (<i>also on …</i>). Annotations already show wherever their passage stands, since <code>annPlaces()</code> lists every place. A second card is just one more place.</li>
+</ul>
+</div>
+
+<h2>Two ways one passage could be in two groups</h2>
+<svg viewBox="0 0 860 362" width="100%" role="img" aria-label="Left, option B, not advised: one card, Metaphysica § 7, in two groups. Both frames must reach it, so the frame of Kinds of nothing and the frame of Contradiction stretch across the board and overlap, and a note in no group appears to be inside Contradiction. Right, option A, recommended: two cards of § 7, one in each group's own frame. Each says also in the other group, each has its own arrow, and selecting one outlines the other. Both cards share the passage's words, your note and its annotations. Each has its own group, place, heading and arrows.">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c3d1e"/></marker>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a2b1c"/></marker>
+  </defs>
+
+  <!-- ── Left: B · one card in two groups ── -->
+  <text x="8" y="16" font-size="14" font-weight="600" fill="#8a2b1c">B · One card in two groups</text>
+  <!-- frame: Kinds of nothing -->
+  <rect x="8" y="28" width="274" height="196" rx="6" fill="#5c6e3a" fill-opacity="0.07" stroke="#5c6e3a" stroke-width="1.6"/>
+  <rect x="8" y="28" width="112" height="17" rx="3" fill="#5c6e3a"/><text x="14" y="40.5" font-size="11" fill="#fff">Kinds of nothing</text>
+  <!-- frame: Contradiction -->
+  <rect x="128" y="146" width="277" height="198" rx="6" fill="#3b5068" fill-opacity="0.07" stroke="#3b5068" stroke-width="1.6"/>
+  <rect x="128" y="146" width="92" height="17" rx="3" fill="#3b5068"/><text x="134" y="158.5" font-size="11" fill="#fff">Contradiction</text>
+  <!-- cards -->
+  <g font-size="11">
+    <rect x="20" y="52" width="140" height="42" fill="#fff" stroke="#c9b98f"/><rect x="20" y="52" width="4" height="42" fill="#5c6e3a"/>
+    <text x="30" y="68" font-weight="600" fill="#5c3d1e">Metaphysica § 8</text><text x="30" y="84" font-style="italic" fill="#2b2118">“Nonnihil est aliquid …”</text>
+    <rect x="20" y="100" width="140" height="42" fill="#fff" stroke="#c9b98f"/><rect x="20" y="100" width="4" height="42" fill="#5c6e3a"/>
+    <text x="30" y="116" font-weight="600" fill="#5c3d1e">Metaphysica § 136</text><text x="30" y="132" font-style="italic" fill="#2b2118">“Ens mere negativum …”</text>
+    <rect x="140" y="170" width="130" height="42" fill="#fff" stroke="#5c3d1e" stroke-width="1.4"/><rect x="140" y="170" width="4" height="21" fill="#5c6e3a"/><rect x="140" y="191" width="4" height="21" fill="#3b5068"/>
+    <text x="150" y="186" font-weight="600" fill="#5c3d1e">Metaphysica § 7</text><text x="150" y="202" font-style="italic" fill="#2b2118">“Nihil negativum …”</text>
+    <rect x="265" y="238" width="130" height="42" fill="#fff" stroke="#c9b98f"/><rect x="265" y="238" width="4" height="42" fill="#3b5068"/>
+    <text x="275" y="254" font-weight="600" fill="#5c3d1e">Metaphysica § 12</text><text x="275" y="270" font-style="italic" fill="#2b2118">“Posito impossibili …”</text>
+    <rect x="265" y="290" width="130" height="42" fill="#fff" stroke="#c9b98f"/><rect x="265" y="290" width="4" height="42" fill="#3b5068"/>
+    <text x="275" y="306" font-weight="600" fill="#5c3d1e">Metaphysica § 13</text><text x="275" y="322" font-style="italic" fill="#2b2118">“Posito A et non-A …”</text>
+    <rect x="150" y="270" width="100" height="34" fill="#fff6c9" stroke="#e6d58a" transform="rotate(-0.6 200 287)"/>
+    <text x="158" y="285" fill="#2b2118">A note of yours,</text><text x="158" y="298" fill="#2b2118">in no group</text>
+  </g>
+  <!-- what goes wrong -->
+  <g font-size="12" fill="#8a2b1c">
+    <text x="294" y="48">Each frame has to</text><text x="294" y="62">reach § 7, so both</text><text x="294" y="76">stretch across the</text><text x="294" y="90">board between them.</text>
+    <text x="294" y="110">Move either group</text><text x="294" y="124">and § 7 is pulled out</text><text x="294" y="138">of the other.</text>
+    <text x="12" y="252">Your note, in no</text><text x="12" y="267">group, now looks</text><text x="12" y="282">as if it were in</text><text x="12" y="297">Contradiction.</text>
+  </g>
+  <path d="M100,300 Q125,312 147,292" fill="none" stroke="#8a2b1c" stroke-width="1.3" marker-end="url(#arw)"/>
+
+  <line x1="430" y1="4" x2="430" y2="356" stroke="#d6c9a8" stroke-dasharray="4 4"/>
+
+  <!-- ── Right: A · two cards of one passage ── -->
+  <text x="458" y="16" font-size="14" font-weight="600" fill="#2f5a2a">A · Two cards of one passage</text>
+  <!-- frame: Kinds of nothing -->
+  <rect x="458" y="28" width="184" height="212" rx="6" fill="#5c6e3a" fill-opacity="0.07" stroke="#5c6e3a" stroke-width="1.6"/>
+  <rect x="458" y="28" width="112" height="17" rx="3" fill="#5c6e3a"/><text x="464" y="40.5" font-size="11" fill="#fff">Kinds of nothing</text>
+  <!-- frame: Contradiction -->
+  <rect x="668" y="28" width="184" height="212" rx="6" fill="#3b5068" fill-opacity="0.07" stroke="#3b5068" stroke-width="1.6"/>
+  <rect x="668" y="28" width="92" height="17" rx="3" fill="#3b5068"/><text x="674" y="40.5" font-size="11" fill="#fff">Contradiction</text>
+  <g font-size="11">
+    <!-- Kinds of nothing -->
+    <rect x="482" y="54" width="148" height="42" fill="#fff" stroke="#c9b98f"/><rect x="482" y="54" width="4" height="42" fill="#5c6e3a"/>
+    <text x="492" y="70" font-weight="600" fill="#5c3d1e">Metaphysica § 8</text><text x="492" y="86" font-style="italic" fill="#2b2118">“Nonnihil est aliquid …”</text>
+    <rect x="482" y="106" width="148" height="42" fill="#fff" stroke="#c9b98f"/><rect x="482" y="106" width="4" height="42" fill="#5c6e3a"/>
+    <text x="492" y="122" font-weight="600" fill="#5c3d1e">Metaphysica § 136</text><text x="492" y="138" font-style="italic" fill="#2b2118">“Ens mere negativum …”</text>
+    <rect x="482" y="164" width="148" height="58" fill="#fff" stroke="#5c3d1e" stroke-width="2.6"/><rect x="482" y="164" width="4" height="58" fill="#5c6e3a"/>
+    <text x="492" y="180" font-weight="600" fill="#5c3d1e">Metaphysica § 7</text><text x="492" y="196" font-style="italic" fill="#2b2118">“Nihil negativum …”</text>
+    <circle cx="496" cy="210" r="3.6" fill="#3b5068"/><text x="503" y="213.5" font-size="10.5" fill="#7a6a52">also in Contradiction</text>
+    <!-- Contradiction -->
+    <rect x="692" y="54" width="148" height="42" fill="#fff" stroke="#c9b98f"/><rect x="692" y="54" width="4" height="42" fill="#3b5068"/>
+    <text x="702" y="70" font-weight="600" fill="#5c3d1e">Metaphysica § 12</text><text x="702" y="86" font-style="italic" fill="#2b2118">“Posito impossibili …”</text>
+    <rect x="692" y="106" width="148" height="42" fill="#fff" stroke="#c9b98f"/><rect x="692" y="106" width="4" height="42" fill="#3b5068"/>
+    <text x="702" y="122" font-weight="600" fill="#5c3d1e">Metaphysica § 13</text><text x="702" y="138" font-style="italic" fill="#2b2118">“Posito A et non-A …”</text>
+    <rect x="688" y="160" width="156" height="66" fill="none" stroke="#5c3d1e" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <rect x="692" y="164" width="148" height="58" fill="#fff" stroke="#c9b98f"/><rect x="692" y="164" width="4" height="58" fill="#3b5068"/>
+    <text x="702" y="180" font-weight="600" fill="#5c3d1e">Metaphysica § 7</text><text x="702" y="196" font-style="italic" fill="#2b2118">“Nihil negativum …”</text>
+    <circle cx="706" cy="210" r="3.6" fill="#5c6e3a"/><text x="713" y="213.5" font-size="10.5" fill="#7a6a52">also in Kinds of nothing</text>
+  </g>
+  <!-- each card's own arrows -->
+  <path d="M482,190 C462,170 462,96 480,80" fill="none" stroke="#5c3d1e" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="460" y="128" width="20" height="15" rx="3" fill="#fff" stroke="#5c3d1e" stroke-width="1"/><text x="464" y="139" font-size="10.5" fill="#5c3d1e">cf.</text>
+  <path d="M692,190 C676,178 676,140 690,130" fill="none" stroke="#5c3d1e" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="670" y="138" width="20" height="15" rx="3" fill="#fff" stroke="#5c3d1e" stroke-width="1"/><text x="674" y="149" font-size="10.5" fill="#5c3d1e">cf.</text>
+  <g font-size="11" fill="#7a6a52"><text x="482" y="254">selected</text><text x="688" y="254">outlined: the same passage</text></g>
+  <!-- what they share, what each keeps -->
+  <rect x="458" y="264" width="190" height="88" fill="#e3ecd9" stroke="#2f5a2a" stroke-width="1"/>
+  <text x="468" y="282" font-size="12" font-weight="600" fill="#2f5a2a">Shared by both cards</text>
+  <g font-size="12" fill="#2b2118"><text x="468" y="300">its words, and the words you kept</text><text x="468" y="316">your note on it</text><text x="468" y="332">its annotations</text></g>
+  <rect x="662" y="264" width="190" height="88" fill="#fbf8ef" stroke="#5c3d1e" stroke-width="1"/>
+  <text x="672" y="282" font-size="12" font-weight="600" fill="#5c3d1e">Each card’s own</text>
+  <g font-size="12" fill="#2b2118"><text x="672" y="300">its group, and its place</text><text x="672" y="316">its heading</text><text x="672" y="332">its arrows</text></g>
+</svg>
+<p class="cap">Baumgarten’s <i>Metaphysica</i> § 7 (AA 17:24) defines the <i>nihil negativum</i> as what <i>est A et non-A</i>, so it belongs both with the kinds of nothing and with the §§ on contradiction. The arrows are only examples.</p>
+
+<h2>Ways to do it</h2>
+<div class="cards">
+  <div class="card pick"><span class="verdict yes">Recommended</span><h3>A · A second card of the passage</h3>
+    <ul>
+      <li class="plus">Each group keeps its own frame, and the new card stands in it like any other card</li>
+      <li class="plus">The words, note and annotations still belong to the passage, as they do now, so the cards can’t disagree</li>
+      <li class="plus">Each card can have its own arrows and its own heading</li>
+      <li class="plus">Boards are saved the same way. About 150 lines</li>
+      <li class="minus">Two cards to arrange instead of one. The marks and the outline make sure you can always find the others</li>
+    </ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>B · One card in several groups</h3>
+    <ul>
+      <li class="minus">A frame is drawn round its cards, so every frame would have to reach the shared card. Two groups in different parts of the board would stretch across everything between them (left, above)</li>
+      <li class="minus">Moving or spreading one group would pull the card out of the other</li>
+      <li class="minus">The page reads or sets a card’s one group in some 50 places, among them links from other boards and the merging of shared boards. An older copy of the page would see only one of the groups</li>
+    </ul></div>
+  <div class="card"><span class="verdict meh">Not for this</span><h3>C · Groups as tags, with one frame</h3>
+    <ul>
+      <li class="plus">A card would carry a coloured tag for each of its groups, and be framed only in its first</li>
+      <li class="minus">A group would stop being one place on the board, which is the point of grouping on a board. Moving a group would leave its tagged cards behind</li>
+      <li class="minus">My topics already works this way one level up: one passage can be under several topics</li>
+    </ul></div>
+</div>
+
+<h2>On the board</h2>
+<div class="two">
+  <div>
+    <h3>Putting a passage in another group</h3>
+    <ul>
+      <li><b>In the side.</b> A passage card’s side gets a line such as <i>In Kinds of nothing · + in another group too ▾</i>. Choose a group and a second card goes into it, below that group’s last card. The new card is selected, and the board moves to show it. If the passage is already in other groups, the line names each of them, and clicking a name takes you to the card in that group.</li>
+      <li><b>⌥-drag.</b> Hold ⌥ (Alt) while you drag a card into another group’s frame. A second card goes where you let go, and the first goes back to where it was. A plain drag still moves the card, as now. An iPad has no ⌥ key, so on an iPad use the side.</li>
+      <li><b>From Passages.</b> Under <i>On the board</i> in the Passages tab, a passage already on the board can be dragged into a group’s frame, and gets a card there. And from now on a waiting passage dropped into a frame joins that group. Today it lands in no group, even when it is dropped inside a frame.</li>
+      <li><b>Several at once.</b> With several cards selected, <i>Move them into a group</i> gets a second button, <b>Put them in it too</b>. It makes a second card for each passage card selected. Notes, questions and other cards stay where they are, and the page says so.</li>
+      <li><b>⌘Z</b> takes a second card off again, as it undoes anything else on the board.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>How a passage’s cards go together</h3>
+    <ul>
+      <li><b>The mark.</b> When a passage has another card on the board, each of its cards says so at its foot: <i>also in ● Contradiction</i>, in that group’s colour, or <i>also in 3 groups</i>, or <i>also outside any group</i>. Clicking it takes you to the other card. If there are several, the side lists them.</li>
+      <li><b>Selecting</b> a card outlines the passage’s other cards with a dashed line, wherever they are on the board.</li>
+      <li><b>Once in each group.</b> A passage can’t be put into a group twice. If you try, the page takes you to the card already there and says <i>It is in Contradiction already</i>. If you drag a card into a group where its passage already has a card, the card goes back to where it was, with the same message. A table cell already works this way: <i>It is in that cell already</i>.</li>
+      <li><b>Taking one card off</b> the board leaves the others, and the question asked before it goes says so: <i>Its passage stays on the board, in Contradiction</i>. The passage goes back under Passages only when its last card is taken off.</li>
+      <li><b>Deleting a group</b> leaves its cards on the board in no group, as now. If some of them also have a card in another group, the question says how many. Nothing is taken off the board unless you say so.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>What the cards share, and what each keeps</h2>
+<table class="keeps">
+  <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+  <tr><th>What</th><th>Whose</th><th>Why</th></tr>
+  <tr><td>The passage’s words, and the words you kept, if you kept only some</td><td class="both">Shared</td><td>They belong to the passage as My topics keeps it. Every card reads them afresh each time it is drawn (<code>hydrate()</code>).</td></tr>
+  <tr><td>Your note on it, and on a shared board the note everyone sees</td><td class="both">Shared</td><td>The note is the passage’s, as the side already says: <i>the same note as in My topics</i>. Write it on one card and the others show it.</td></tr>
+  <tr><td>Its annotations</td><td class="both">Shared</td><td>They already belong to the passage, and already show on every card of it.</td></tr>
+  <tr><td>Its group, and its place in each view</td><td class="own">Each card</td><td>That is the point of a second card.</td></tr>
+  <tr><td>Its heading</td><td class="own">Each card</td><td>A second card starts with the first card’s heading. Change it to say what the passage is doing in that group (decision 3).</td></tr>
+  <tr><td>Its arrows</td><td class="own">Each card</td><td>A second card starts with none (decision 2). An arrow says how the passage bears on something in that group. An arrow drawn to a whole group stays with the group.</td></tr>
+  <tr><td>Links to it from your other boards</td><td class="own">Each card</td><td>A link points to one card. If that card is taken off but the passage still has a card on the board, the link says so and offers to go to that card instead.</td></tr>
+  <tr><td>Opened to be read in full, or hidden in a view</td><td class="own">Each card</td><td>As now.</td></tr>
+</table>
+
+<h2>Safeguards and limits</h2>
+<div class="tech">
+<ul>
+  <li><b>Attested vs. inferred.</b> The cards belong together because they name the same passage, and you chose to put it in each group. The page works nothing out for itself, so the mark is drawn solid. The dashed <i>also on …</i> mark, for a passage that is also on your other topics’ boards, stays as it is, since that one is the page’s own finding.</li>
+  <li><b>Saved boards, and older copies of the page.</b> A board is saved in the same form. A second card is <code>{ kind: 'passage', mt, … }</code>, like any passage card, with an id of its own: <code>p-</code> and a random part, which <code>putPassage()</code> already makes when the usual id is taken. Opened in an older copy of the page, a board with second cards shows them as ordinary cards without the mark, and loses nothing. My topics merges boards card by card, by id (<code>topics.js</code>), so it needs no change.</li>
+  <li><b>Shared boards.</b> They merge card by card as well. If two people put one passage into the same group at the same moment, the merged board has it there twice. Nothing breaks: the side says <i>twice in Contradiction</i>, and either card can be taken off.</li>
+  <li><b>A passage taken out of My topics and kept again.</b> Today the passage goes back to its first card only (<code>syncCards()</code> uses <code>find</code>, where it should use <code>filter</code>). That hasn’t mattered while a passage could have only one card. With this, every card of the passage gets it back.</li>
+  <li><b>Passage lengths</b>, if that brief is built. All the cards of one kept passage quote the same stretch of text, so trimming one trims the others, and the side warns you before it does. A different stretch of the same passage is a different kept passage, so it gets a card of its own, not a second card of the first.</li>
+  <li><b>Find, Focus, photographs, export.</b> <i>Find on the board</i> lights every card of the passage that matches. Focus follows one card’s arrows. A photograph or an export keeps every card. None of them needs to change.</li>
+  <li><b>Passages only.</b> Notes, questions, boxes, tables and links still go in one group. A note’s words belong to the card itself, so a second card of a note could drift apart from the first (decision 5).</li>
+</ul>
+</div>
+
+<h2>What it needs</h2>
+<div class="tech">
+<ul>
+  <li><b><code>topic-board.html</code></b>, about 150 lines:
+    <ul>
+      <li><code>cardsOf(mt)</code>: all of a passage’s cards on the board, for the mark, the side, Passages and taking a card off.</li>
+      <li><code>putPassage(mt, at, group)</code>: when given a group the passage isn’t in yet, it puts in a second card instead of turning it away. The card goes below the group’s last card and takes the first card’s heading.</li>
+      <li>The side: the line naming the passage’s groups, with <i>+ in another group too</i>, and <i>Put them in it too</i> for several cards at once.</li>
+      <li>Dragging: ⌥ at the drop in <code>pointerEnd()</code>, and turning away a group the passage is already in. Under Passages, the <i>On the board</i> rows become draggable, and the board’s drop handler passes the group under the drop to <code>putPassage()</code>.</li>
+      <li>The card: the <i>also in</i> mark in <code>cardHtml()</code>, and a dashed outline for the other cards in the <code>&lt;style&gt;</code> block.</li>
+      <li>Taking off: <code>delAsk()</code> and <code>removeCards()</code> send back under Passages only the passages with no card left. <code>syncCards()</code> gives a passage kept again back to every card of it. Deleting a group: the count in its question.</li>
+      <li>Links: a link whose card has gone offers another card of the same passage.</li>
+    </ul></li>
+  <li><b>The portal’s README</b>: a sentence or two among the board’s bullets.</li>
+  <li><b>Nothing</b> in <code>topics.js</code>, <code>index.html</code> or <code>data/</code>.</li>
+  <li><b>Tested</b> as the boards were. First a syntax check, with <code>osascript</code>, since this Mac has no <code>node</code>. Then a test copy in headless Chrome: § 7 put into two groups in each of the four ways; each group moved and spread; a note written and an annotation made on one card and seen on the other; one card taken off, then the last; a group deleted; ⌘Z and ⇧⌘Z through each step; a board with second cards opened in the page as it is now; and a shared board merged after each side made a second card.</li>
+</ul>
+</div>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li><b>The approach:</b> a second card of the passage in each group (recommended)? Or one card in several groups, with each frame stretched to reach it?</li>
+    <li><b>A second card’s arrows:</b> should it start with none (recommended), or with copies of the first card’s arrows?</li>
+    <li><b>Its heading:</b> should it start with the first card’s heading and then be its own (recommended)? Or should every card of the passage keep one heading between them?</li>
+    <li><b>The same passage twice in one group:</b> turn it away and go to the card already there (recommended), or allow it?</li>
+    <li><b>Notes and questions:</b> passages only, for now (recommended)? Or notes and questions too, each copy then with its own words?</li>
+    <li><b>⌥-drag:</b> as well as the side’s button (recommended), or the side’s button only?</li>
+  </ol>
+</div>
+
+<p class="note"><b>Effort:</b> one session, all inside <code>logic-portal/</code>, which needs no approval. It is written against the board as it stands in your working copy, including the changes not yet committed (arrows to groups and to table cells, and <i>▾ read it all here</i> on a card), so those should land first. It goes well with <a href="passage-lengths-implementation-brief.html">passage lengths</a> and <a href="board-tables-implementation-brief.html">tables</a>, and depends on neither. Nothing has been built yet.</p>
+
+</div>
+</body>
+</html>

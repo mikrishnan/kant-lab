@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — a board for each of your topics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc;
+          --k-prob:#8a3b12; --k-rel:#2f5d8a; --k-int:#5c6e3a; --k-com:#9a6a1e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  p { margin:0 0 8px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  pre { font-family: Menlo, monospace; font-size: 12.5px; line-height:1.5; background:var(--card); border:1px solid var(--rule); padding:10px 12px; margin:0 0 10px; white-space:pre-wrap; }
+  pre .c { color:var(--faded); }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  table.need col.c1 { width:24%; } table.need col.c2 { width:58%; } table.need col.c3 { width:18%; }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .cards.four { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .card p { font-size:15px; margin:0 0 6px; } .card p:last-child { margin:0; }
+  .kind { border-left:5px solid; }
+  .kind.prob { border-left-color:var(--k-prob); } .kind.prob h3 { color:var(--k-prob); }
+  .kind.rel { border-left-color:var(--k-rel); } .kind.rel h3 { color:var(--k-rel); }
+  .kind.int { border-left-color:var(--k-int); } .kind.int h3 { color:var(--k-int); }
+  .kind.com { border-left-color:var(--k-com); } .kind.com h3 { color:var(--k-com); }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  .three { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .box { background:var(--card); border:1px solid var(--rule); padding:10px 13px; }
+  .box h3 { margin:0 0 4px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  .box p { font-size:15px; margin:0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two ul { margin:0; padding-left:18px; font-size:15.5px; } .two li { margin:0 0 5px; }
+  .two h3 { margin:0 0 6px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  ol.steps { margin:0; padding-left:20px; font-size:15.5px; } ol.steps li { margin:0 0 4px; }
+  .join { background:var(--card); border:1px solid var(--rule); padding:12px 16px; }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  ul.plain { margin:0; padding-left:18px; font-size:15.5px; } ul.plain li { margin:0 0 5px; }
+  svg text { font-family: Georgia, serif; }
+  svg text.mono { font-family: Menlo, monospace; }
+  @media print { body { background:#fff; font-size:16px; } .page { padding:12px 18px; } h2 { break-after:avoid; } .cards, .two, .three, pre, .decide, svg, .card, tr, li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>A board for each of your topics</h1>
+<p class="sub">Executive brief · 16 November 2026 · for the Logic Portal’s My topics, <code>logic-portal/topics.js</code> · how a reader could lay out a topic’s passages on a board of their own, modelled on the kinds-of-nothing board, and go from the list of passages to it with one button</p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Yes, and nothing new has to be set up: no password, repository or token.</b> A topic’s page in My topics gets a <b>▦ Board</b> button beside its name. It opens that topic’s board: a page of its own, <code>logic-portal/topic-board.html</code>, made from the study’s board and cut down to what one reader’s topic needs. The topic’s passages are its cards, and arrive on it by themselves; the portal stands on its right, as on the study’s board; and <b>← Passages</b> takes you back to the list.</p>
+  <p><b>The board is kept with the topic,</b> in the same store as the topics themselves. So it is wherever they are: in this browser, in <i>Save to file</i>, and in your locked file on GitHub if <i>Keep on GitHub</i> is on, under the same passphrase. Nobody else sees it.</p>
+  <p><b>One pull request, all of it inside <code>logic-portal/</code>,</b> which needs nobody’s approval. Nothing in the study, in <code>data/</code> or in the shared board changes.</p>
+</div>
+
+<h2>How it works</h2>
+<svg viewBox="0 0 860 300" width="100%" role="img" aria-label="In My topics, a topic's list of passages has a Board button. It opens the topic's board, with the passages as cards and the portal on the right. The board is saved into the same store as the topics, which goes to a file and, if it is on, to the locked file on GitHub.">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c3d1e"/></marker>
+  </defs>
+  <!-- the list -->
+  <rect x="10" y="14" width="250" height="196" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="24" y="37" font-size="13" fill="#7a6a52">My topics</text>
+  <text x="24" y="60" font-size="16" font-weight="600" fill="#2b2118">Nihil negativum</text>
+  <rect x="168" y="45" width="80" height="22" rx="11" fill="#5c3d1e"/><text x="208" y="60" font-size="12.5" text-anchor="middle" fill="#f5efe0">▦ Board</text>
+  <rect x="24" y="78" width="222" height="36" rx="3" fill="#fff" stroke="#d6c9a8"/><text x="32" y="94" font-size="12" fill="#5c3d1e">Refl. 3720 · AA 17:261</text><text x="32" y="108" font-size="11.5" fill="#7a6a52">Contradictio est …</text>
+  <rect x="24" y="120" width="222" height="36" rx="3" fill="#fff" stroke="#d6c9a8"/><text x="32" y="136" font-size="12" fill="#5c3d1e">KrV A 291</text><text x="32" y="150" font-size="11.5" fill="#7a6a52">Der Gegenstand eines Begriffs …</text>
+  <rect x="24" y="162" width="222" height="36" rx="3" fill="#fff" stroke="#d6c9a8"/><text x="32" y="178" font-size="12" fill="#5c3d1e">Baumgarten § 7</text><text x="32" y="192" font-size="11.5" fill="#7a6a52">Nihil negativum, irrepraesentabile …</text>
+  <!-- the board -->
+  <rect x="330" y="14" width="520" height="196" rx="5" fill="#fbf8ef" stroke="#5c3d1e" stroke-width="1.5"/>
+  <text x="344" y="37" font-size="13" fill="#7a6a52">← Passages   /   Nihil negativum   /   <tspan font-weight="600" fill="#5c3d1e">Board</tspan></text>
+  <rect x="344" y="50" width="330" height="150" rx="3" fill="#f5efe0" stroke="#e9dcc0"/>
+  <rect x="356" y="64" width="98" height="34" rx="3" fill="#fff" stroke="#b8a88a"/><text x="364" y="85" font-size="12" fill="#5c3d1e">Refl. 3720</text>
+  <circle cx="440" cy="81" r="4" fill="#8a3b12"/>
+  <rect x="540" y="64" width="98" height="34" rx="3" fill="#fff" stroke="#b8a88a"/><text x="548" y="85" font-size="12" fill="#5c3d1e">Baumgarten § 7</text>
+  <rect x="440" y="140" width="98" height="34" rx="3" fill="#fff" stroke="#b8a88a"/><text x="448" y="161" font-size="12" fill="#5c3d1e">KrV A 291</text>
+  <rect x="560" y="136" width="96" height="40" rx="2" fill="#fff6c9" stroke="#d6c9a8"/><text x="566" y="152" font-size="11.5" fill="#5a4a3a">same as “nihil</text><text x="566" y="166" font-size="11.5" fill="#5a4a3a">negativum”?</text>
+  <path d="M454,81 C490,81 500,81 538,81" fill="none" stroke="#5c3d1e" stroke-width="1.3" marker-end="url(#ar)"/><text x="470" y="74" font-size="11" fill="#5c3d1e">develops</text>
+  <path d="M410,98 C410,130 420,150 438,155" fill="none" stroke="#8a3b12" stroke-width="1.3" stroke-dasharray="7 4" marker-end="url(#ar)"/>
+  <path d="M520,140 C500,120 440,140 405,180" fill="none" stroke="#b03a2e" stroke-width="2" opacity="0.6"/>
+  <rect x="684" y="50" width="154" height="150" rx="3" fill="#fff" stroke="#d6c9a8"/>
+  <text x="694" y="70" font-size="12.5" font-weight="600" fill="#5c3d1e">the portal, beside it</text>
+  <text x="694" y="92" font-size="11.5" fill="#5a4a3a">the passage clicked,</text>
+  <text x="694" y="108" font-size="11.5" fill="#5a4a3a">in full, where it stands;</text>
+  <text x="694" y="130" font-size="11.5" fill="#5a4a3a">☆ Topic there puts a</text>
+  <text x="694" y="146" font-size="11.5" fill="#5a4a3a">passage under this topic,</text>
+  <text x="694" y="162" font-size="11.5" fill="#5a4a3a">and it comes onto the board</text>
+  <path d="M248,56 C290,56 290,40 326,40" fill="none" stroke="#5c3d1e" stroke-width="1.6" marker-end="url(#ar)"/>
+  <!-- the store -->
+  <rect x="10" y="228" width="840" height="62" rx="4" fill="#e9dcc0"/>
+  <text x="24" y="252" font-size="14" font-weight="600" fill="#5c3d1e">One store, kantlab-topics-v1:  topics · passages · and now boards, one per topic</text>
+  <text x="24" y="274" font-size="13" fill="#5a4a3a">this browser  ·  Save to file / Open file  ·  your locked file topics/&lt;login&gt;.json on GitHub, if Keep on GitHub is on</text>
+</svg>
+
+<div class="three">
+  <div class="box"><h3>One topic, one board</h3><p>The board is another way of looking at the topic. Every passage under the topic is a card on it, laid out the first time in the order you arranged them. A passage you put under the topic later, anywhere in the portal, comes onto the board by itself, in a row marked <i>new</i>, for you to place.</p></div>
+  <div class="box"><h3>What a list can’t show</h3><p>Where passages stand to one another: arrows between them with a word of your own on each, notes, questions, groups in a coloured frame, boxes, drawing with a pen or an Apple Pencil, and annotations on a passage’s words, all as on the study’s board.</p></div>
+  <div class="box"><h3>One passage, one note</h3><p>Click a card and its passage shows in full in the side, with its note. That note is the note it has in the list: write it on the board or in the list, and it is the same note. The topic’s own note shows at the top of the side.</p></div>
+</div>
+
+<h2>What comes across from the study’s board, and what stays behind</h2>
+<div class="two">
+  <div>
+    <h3>Comes across</h3>
+    <ul>
+      <li class="plus">The board itself: an endless stage, panned and zoomed, with <i>Fit</i>, trackpad and touch</li>
+      <li class="plus">The tools: <i>Move</i>, <i>Select</i>, <i>Box</i>, <i>Draw</i>, <i>Rub out</i>, the pens, the Apple Pencil</li>
+      <li class="plus">Cards: the topic’s passages, <i>Notes</i>, and <i>Questions</i> (the study’s <i>Problem</i> card, for a question the topic raises)</li>
+      <li class="plus"><i>Groups</i>: the study’s models as frames, a name and a colour, their cards moving with them</li>
+      <li class="plus">Arrows from card to card, each with a word of your own, offered from a short list (<i>develops</i>, <i>contradicts</i>, <i>answers?</i>, <i>same as</i>, <i>cf.</i>)</li>
+      <li class="plus">Annotations on a passage or some of its words: <i>Problem</i>, <i>Relevant to…</i>, <i>Interpretation</i>, <i>Comment</i>, with replies and <i>resolved</i></li>
+      <li class="plus">Views (the same cards in another arrangement), layers, <i>Find on the board</i>, undo and redo</li>
+      <li class="plus"><i>Photograph the board</i>, and bringing a photograph back</li>
+      <li class="plus"><i>Export</i> and <i>Import</i> of the one board, and the portal in the side</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Stays behind</h3>
+    <ul>
+      <li class="minus">The password, the shared repository, its key, its setup and its expiry warnings: the board is yours alone, and travels with your topics</li>
+      <li class="minus">Signing with a GitHub username: everything on it is yours</li>
+      <li class="minus">The study’s own board and its kinds: <i>Part</i>, the hypothesis types (<i>kept</i>, <i>renamed</i>, <i>split into</i> …), the computer’s <i>same label</i> arrows</li>
+      <li class="minus"><i>Ask for a change</i>, the seminar’s list for the end of a session</li>
+      <li class="minus">Pasting a quotation, or adding a Reflexion by its number: passages come onto a topic’s board the way they come into a topic, by <i>☆ Topic</i>, so the list and the board never disagree</li>
+    </ul>
+    <p class="note">It is a <b>copy</b> of the study’s page, not a link to it. A study never changes for the portal, nor the portal for a study, so from then on the two boards go their own ways: an improvement to one is brought to the other by asking for it.</p>
+  </div>
+</div>
+
+<h2>Where it goes</h2>
+<div class="cards">
+  <div class="card pick"><span class="verdict yes">Recommended</span><h3>A · A page of its own, opened from the topic</h3>
+    <ul>
+      <li class="plus"><code>topic-board.html</code>, beside the portal’s <code>index.html</code>, opened from the topic in the same tab; <i>← Passages</i> brings you back to it</li>
+      <li class="plus">The study’s board as it is laid out, with the portal on the right, so the one comes over almost line for line</li>
+      <li class="plus">Its own styles, so nothing clashes with the portal’s</li>
+      <li class="plus">It reads a passage’s full words from the portal in its side, as the queue does, never from a copy of the corpus</li>
+    </ul></div>
+  <div class="card"><span class="verdict meh">Possible</span><h3>B · Inside the portal, over it, as My topics is</h3>
+    <ul>
+      <li class="plus">The passages and the store are at hand</li>
+      <li class="minus">Two thousand lines of board inside the portal’s page, whose class names (<code>.btn</code>, <code>.tools</code>, <code>header</code>) clash with the board’s</li>
+      <li class="minus">Reading a passage in full means leaving the board</li>
+    </ul></div>
+  <div class="card"><span class="verdict no">Ruled out</span><h3>C · The study’s board itself, opened on a topic</h3>
+    <ul>
+      <li class="minus">The study’s board is the seminar’s one shared board, behind its own password</li>
+      <li class="minus">A study never changes for the portal: its <code>CLAUDE.md</code> keeps its board for its own question</li>
+    </ul></div>
+</div>
+
+<h2>Where the board is kept</h2>
+<p>In the store My topics already has, as one more list beside the topics and the passages: <code>boards</code>, one per topic, keyed by the topic’s id. Each board keeps the study’s board’s own shape (cards, arrows, groups, views with their positions and drawing, annotations, photographs), so its code comes across with few changes. A passage card keeps only the id of the passage in My topics; its words and citation are the passage’s own, never copied a second time.</p>
+<table class="need">
+  <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+  <tr><th>Where</th><th>What happens to the board</th><th>New to set up</th></tr>
+  <tr><td>This browser</td><td>Saved as you make each change, in <code>kantlab-topics-v1</code> with the topics. Camera, layers and the tool chosen stay this device’s own, apart from the board, as on the study’s board.</td><td>Nothing</td></tr>
+  <tr><td><i>Save to file</i> / <i>Open file</i></td><td>The file has the boards in it. Opening one merges its boards with what is here, as it merges the topics. The board’s own <i>Export</i> saves just that board.</td><td>Nothing</td></tr>
+  <tr><td>GitHub, if <i>Keep on GitHub</i> is on</td><td>In the same locked file, <code>topics/&lt;login&gt;.json</code>, under the same passphrase. The board page never holds the token: the portal in its side, or any tab of the portal, sends the change, as it sends any change to the topics.</td><td>Nothing</td></tr>
+</table>
+<p class="note"><b>When two copies meet</b> (two computers, or a file opened): a board changed in one copy only takes that change; one changed in both is merged card by card and arrow by arrow, as the study’s shared board merges two people’s saves, and where both changed the very same card the later change stands. Deleting a topic deletes its board, with the same <i>Undo</i>. Two topics of one name that become one bring their boards together.</p>
+
+<h2>What a reader does</h2>
+<ol class="steps">
+  <li>In My topics, open a topic. Beside its name is <b>▦ Board</b>, or <b>▦ Make a board</b> if it has none yet. Press it.</li>
+  <li>The board opens in the same tab, the topic’s passages on it as cards in the order you arranged them, the portal on the right.</li>
+  <li>Move the cards into place, draw arrows between them and name each, put some in a group, write notes and questions, draw.</li>
+  <li>Click a card: its passage in full in the side, its note, its annotations. Select some of its words and choose <i>Problem</i>, <i>Relevant to…</i>, <i>Interpretation</i> or <i>Comment</i>. The card opens in the portal on the right at the same time.</li>
+  <li>Reading on in the portal on the right, press <i>☆ Topic</i> on another passage and tick this topic: it comes onto the board, marked <i>new</i>.</li>
+  <li><b>← Passages</b>, at the top left, goes back to the topic’s list in My topics.</li>
+</ol>
+
+<h2>What it needs</h2>
+<div class="tech">
+<ul>
+  <li><b>New:</b> <code>logic-portal/topic-board.html</code>, made from <code>studies/kinds-of-nothing/board.html</code> with the shared board, the setup and the study’s own kinds taken out, and the store My topics keeps put in their place. About two thousand lines, most of them the study’s, unchanged.</li>
+  <li><b><code>topics.js</code>:</b> the <i>▦ Board</i> button in a topic’s heading; <code>boards</code> in the store’s shape, in its merge, and in deleting and joining topics; opening My topics at a topic from the address <code>index.html#mt=&lt;topic&gt;</code>, which <i>← Passages</i> uses and the portal’s own addresses ignore; sending a change made on the board page to GitHub; and reading the file back from GitHub once it passes 1 MB, which a board with drawing and photographs can reach, and past which GitHub stops sending a file’s contents the way <code>topics.js</code> reads them now.</li>
+  <li><b><code>index.html</code>:</b> only the <code>?v=</code> on <code>topics.js</code>, so browsers fetch it afresh.</li>
+  <li><b>The portal’s <code>README.md</code>:</b> a paragraph under <i>My topics</i>.</li>
+  <li>Nothing in the study, in <code>data/</code>, or in the root <code>CLAUDE.md</code>, so that the pull request stays in <code>logic-portal/</code> and needs nobody’s approval.</li>
+</ul>
+</div>
+
+<h2>Safeguards and limits</h2>
+<div class="tech">
+<ul>
+  <li><b>Your topics are not put at risk.</b> The board page writes only its own topic’s board, and reads the store afresh just before each save, so a change made that moment in the portal is never written over. A store that will not read is never saved over, as in <code>topics.js</code> now.</li>
+  <li><b>Attested vs. inferred,</b> as everywhere in the portal: a card’s words are the portal’s; where its address no longer opens, the copy kept in My topics stands in, and says so. An annotation the page had to place again, because the words around it changed, is drawn dashed as the page’s own placing.</li>
+  <li><b>Private,</b> as the topics are: nobody sees a board unless you send them the file. It is not a way to show a board to the class; the study’s board and the handouts are for that.</li>
+  <li><b>Space in the browser.</b> The site gets about 5 MB in each browser, shared with the handouts, the study’s board and the queue, and with GitHub on the topics take twice their size there (the copy last synced is kept, to tell who changed what). Passages and notes are small; drawing and photographs are what grow. The board warns once the topics and boards together pass 2 MB, and a photograph can be deleted.</li>
+  <li><b>The portal in the side loads with the board</b>, since the board reads full passages and sends changes to GitHub through it. Until it has loaded, a few seconds, the cards show the words My topics kept.</li>
+  <li><b>A preview link sees no topics.</b> A preview copy of a change is on another address, so it has its own empty My topics there. That makes it a safe place to try a change, with a topic made for the purpose, but not a place to see your own boards.</li>
+</ul>
+</div>
+
+<h2>For the session that builds it</h2>
+<div class="tech">
+<ul>
+  <li><b>Start from the study’s page</b> as it stands on <code>main</code>, copied into place, then cut: the shared board (<code>SH</code>, the lock, the setup, polling, expiry), requests, Reflexion cards, the study’s kinds and <code>STUDY_BOARD</code>. Keep its data shape and its <code>merge3</code>.</li>
+  <li><b>The store’s key, <code>kantlab-topics-v1</code>, its fields and the GitHub file stay as they are.</b> <code>boards</code> is a new field; <code>clean()</code> must keep it, and an older copy of the portal, open in another tab, must not drop it when it saves. That needs checking before merging, by saving from an unchanged copy of today’s <code>topics.js</code>.</li>
+  <li><b>Checks:</b> a syntax check of both scripts; then, in the browser, a scratch topic: make its board, move cards, draw an arrow, annotate, photograph, go back with <i>← Passages</i>, put another passage under the topic from the portal on the right and see it arrive, take one off and see what its card does, Save to file and open it again. The console should be clean. GitHub syncing is tried with a folder of its own in <code>kant-lab-seminar/queues</code>, <code>topics-test/</code>, deleted afterwards, never your real file.</li>
+</ul>
+</div>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li><b>A passage taken off the topic:</b> does its card stay where it is, drawn dashed and labelled <i>no longer under this topic</i>, with <i>Put back</i> and <i>Remove from the board</i> (recommended, so the arrows and notes around it are not lost without your saying so), or does it leave the board at once, with its arrows?</li>
+    <li><b>Annotations:</b> does an annotation belong to the passage, and so show on every one of your boards where that passage stands (recommended, the study’s rule), or to the one board it was made on?</li>
+    <li><b>Photographs:</b> keep them (recommended), or leave them out for now, to keep the store small?</li>
+    <li><b>Where it opens:</b> in the same tab, with <i>← Passages</i> to go back (recommended), or in a tab of its own, leaving the portal where it was?</li>
+  </ol>
+</div>
+
+<p class="note"><b>Effort:</b> one session: the new page, about 150 lines in <code>topics.js</code>, and a paragraph in the portal’s README. Nothing to set up on GitHub. Nothing has been built yet.</p>
+
+</div>
+</body>
+</html>

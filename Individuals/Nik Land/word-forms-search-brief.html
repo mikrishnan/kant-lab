@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — searching every form of a word</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --hl:#f1d98c; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  p { margin:0 0 8px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; white-space: nowrap; }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  table.gaps col.c1 { width:14%; } table.gaps col.c2 { width:27%; } table.gaps col.c3 { width:33%; } table.gaps col.c4 { width:26%; }
+  table.gaps { table-layout:fixed; }
+  .miss { color:var(--warn); }
+  .pct { display:inline-block; margin-left:4px; padding:0 6px; border-radius:9px; font-size:13px; background:var(--warntint); color:var(--warn); }
+  .note { font-size:14px; color:var(--soft); margin-top:6px; }
+  .three { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .box { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .box h3 { margin:0 0 6px; font:600 15.5px/1.25 Georgia, serif; color:var(--accent); }
+  .box p { font-size:15.5px; margin:0; }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+
+  /* the mock-up, in the portal's own look */
+  .mock { background:var(--paper); border:1px solid var(--rule); border-radius:6px; padding:16px 18px; box-shadow:0 1px 3px rgba(60,40,20,.08); }
+  .qrow { display:flex; gap:8px; align-items:center; }
+  .qbox { flex:1; border:1px solid var(--rule); border-radius:4px; background:#fff; padding:6px 10px; font-size:17px; }
+  .pill { display:inline-flex; border:1px solid var(--rule); border-radius:999px; overflow:hidden; flex:none; }
+  .pill span { font-size:14px; padding:3px 11px; color:var(--faded); }
+  .pill span.on { background:var(--accent); color:#fff; }
+  .ask { background:var(--accent); color:#fff; border-radius:4px; padding:5px 14px; font-size:15px; flex:none; }
+  .formsrow { display:flex; align-items:center; gap:10px; margin:10px 0 12px; font-size:14px; color:var(--faded); }
+  .new { font:600 10.5px/1 Cinzel, Georgia, serif; letter-spacing:.08em; color:var(--auto); border:1px solid var(--auto); background:var(--autotint); border-radius:8px; padding:3px 6px; }
+  .strip { border:1px solid var(--rule); border-left:4px solid var(--accent-l, #8b5e3c); background:var(--card); padding:9px 12px; margin:0 0 8px; }
+  .strip .head { font-size:15px; margin-bottom:6px; }
+  .strip .mach { font-size:13.5px; color:var(--faded); font-style:italic; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--rule); background:#fff; border-radius:999px; padding:1px 10px 1px 7px; font-size:15px; }
+  .chip .tick { display:inline-block; width:13px; height:13px; border:1px solid var(--accent); border-radius:2px; background:var(--accent); position:relative; }
+  .chip .tick::after { content:""; position:absolute; left:3.5px; top:0.5px; width:3px; height:7px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .chip.off { color:var(--faded); text-decoration:line-through; }
+  .chip.off .tick { background:#fff; } .chip.off .tick::after { display:none; }
+  .chip .n { color:var(--faded); font-size:13px; }
+  .chip.add { border-style:dashed; color:var(--accent); }
+  .lang { font:600 10.5px/1 Cinzel, Georgia, serif; letter-spacing:.08em; color:var(--faded); margin-right:4px; }
+  ul.points { margin:10px 0 0; padding-left:20px; } ul.points li { margin:0 0 5px; }
+
+  table.build col.c1 { width:17%; } table.build col.c2 { width:65%; } table.build col.c3 { width:18%; }
+  table.build { table-layout:fixed; }
+  .size { font-size:14px; color:var(--soft); }
+  .asks { background:var(--warntint); border:1px solid var(--warn); padding:12px 16px; }
+  .asks ol { margin:4px 0 0; padding-left:22px; } .asks li { margin:0 0 6px; }
+  .foot { margin-top:26px; font-size:13.5px; color:var(--soft); border-top:1px solid var(--rule); padding-top:8px; }
+  @media (max-width: 760px) { .three { grid-template-columns:1fr; } table.gaps { font-size:14px; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Searching every form of a word</h1>
+  <p class="sub">Executive brief · 29 October 2026 · declension and conjugation, Latin and German, in the Logic Portal’s search</p>
+
+  <h2>Bottom line</h2>
+  <div class="bottom">
+    <p><b>Recommended: a switch beside the search box, <i>Exact form | All forms</i>.</b> <i>Exact form</i> is the search as it works today. <i>All forms</i> looks the word up in a table that files every word form in the texts under its dictionary word, and searches for all of them: <i>Satz</i> finds <i>Sätze</i>, <i>schließen</i> finds <i>geschlossen</i>, <i>ens</i> finds <i>entis</i>. Above the results it lists the forms it included, each with its count and a tick the reader can remove. The machine’s grouping is on screen for the reader to check, as the seminar’s attested-vs-inferred rule requires.</p>
+    <p><b>Today, the <code>*</code> wildcard does part of the job and fails on the words that matter most.</b> <code>satz*</code> misses a third of the occurrences of <i>Satz</i>, because the umlaut of <i>Sätze</i> falls inside the word. <code>ens</code> misses half of Baumgarten’s <i>ens</i>. <code>grund*</code> pulls in <i>Grundsatz</i> and some fifty other forms. A paragraph in “How to ask” can explain the workarounds now, before the switch is built.</p>
+  </div>
+
+  <h2>Where the search falls short today</h2>
+  <p>A plain word finds that one form in every spelling the texts use: <i>Urtheil</i> matches <i>Urteil</i>, and <i>Schluß</i> matches <i>Schluss</i>. A <code>*</code> finds every word that begins with what was typed. Counted across the portal’s texts:</p>
+  <table class="gaps">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+    <thead><tr><th>You type</th><th>It finds</th><th>It misses</th><th>It also brings in</th></tr></thead>
+    <tbody>
+      <tr><td><code>satz*</code></td><td>Satz, Satze, Satzes — 961</td><td class="miss">Sätze, Sätzen — 457 <span class="pct">32%</span></td><td>Satzung</td></tr>
+      <tr><td><code>grund*</code></td><td>Grund, Grunde, Grundes — 1,505</td><td class="miss">Gründe, Gründen — 844 <span class="pct">36%</span></td><td>Grundsatz, Grundsätze, Grundbegriff and 48 other forms</td></tr>
+      <tr><td><code>schließ*</code></td><td>schließen, schließt, schließe — 277</td><td class="miss">geschlossen, schloßen — 82 <span class="pct">23%</span></td><td>schließlich</td></tr>
+      <tr><td><code>urtheil*</code></td><td>every form of <i>Urtheil</i> and <i>urtheilen</i></td><td>—</td><td>Urtheilskraft, 104 times, which is a different concept</td></tr>
+      <tr><td><code>ens*</code></td><td>ens — 185, in Baumgarten</td><td class="miss">entis, ente, entia, enti, entibus, entium — 180 <span class="pct">49%</span></td><td>—</td></tr>
+      <tr><td><code>judic*</code></td><td>judicium, judicia, judicii — 115, in Kant’s notes and lectures</td><td class="miss">iudicium, iudicia, iudicii — 146 <span class="pct">56%</span></td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p class="note">The percentage is the share of the word’s occurrences that the search misses. Rows 1–5 are cases of inflection. The last row is a spelling problem, covered under the third cause below.</p>
+
+  <h2>Three causes</h2>
+  <div class="three">
+    <div class="box"><h3>The word changes inside</h3><p>German umlaut plurals (<i>Satz–Sätze</i>, <i>Grund–Gründe</i>, <i>Schluss–Schlüsse</i>), strong verbs (<i>schließen–schloß–geschlossen</i>), Latin stems that change (<i>ens–entis</i>, <i>lex–legis</i>, <i>genus–generis</i>), and irregular verbs (<i>est, sunt, fuit</i>). A <code>*</code> can only add letters at the end.</p></div>
+    <div class="box"><h3>The <code>*</code> doesn’t stop</h3><p>It runs on into compounds and unrelated words: <i>Grundsatz</i>, <i>Urtheilskraft</i> and <i>Schlusssatz</i>, and with <code>gründ*</code> or <code>schlüss*</code>, <i>gründlich</i> and <i>Schlüssel</i>. The longer the stem typed, the fewer of these, but the more forms are lost.</p></div>
+    <div class="box"><h3>The search treats i and j as different letters</h3><p>Kant’s notes and lectures spell the word both <i>iudicium</i> and <i>judicium</i>, roughly half and half, so the search sees two different words. This one is a matter of spelling, not of forms, and it is the easiest of the three to fix.</p></div>
+  </div>
+
+  <h2>Three ways to do it</h2>
+  <div class="three">
+    <div class="card">
+      <h3>A · A guide to asking</h3>
+      <span class="verdict meh">Now, as a stopgap</span>
+      <ul>
+        <li class="plus">Nothing to build: one paragraph in “How to ask”, with recipes such as <code>satz* OR sätz*</code> and <code>ens OR ente OR enti*</code>.</li>
+        <li class="plus">Exact: the reader chooses every form.</li>
+        <li class="minus">The reader has to know the forms already, and the irregular ones, such as Latin third declension and German strong verbs, are the ones readers are least likely to know.</li>
+        <li class="minus">Queries get long and easy to get wrong; <code>gründ*</code> brings in <i>gründlich</i>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>B · Cut the endings off</h3>
+      <span class="verdict no">Not on its own</span>
+      <ul>
+        <li class="plus">The portal already has a stemmer, built for Compare, so no data file is needed.</li>
+        <li class="plus">Handles regular endings: <i>iudicium, iudicii, iudicio</i>.</li>
+        <li class="minus">Cannot handle changes inside a word, so it misses <i>Sätze</i>, <i>geschlossen</i>, <i>entis</i> and <i>est</i>.</li>
+        <li class="minus">As built, it leaves short words alone, so <i>Satz</i> and <i>Sätze</i> stay apart, and it lumps together words that only look alike.</li>
+      </ul>
+    </div>
+    <div class="card pick">
+      <h3>C · A table of forms</h3>
+      <span class="verdict yes">Recommended</span>
+      <ul>
+        <li class="plus">Every form in the texts, about 30,000, is filed once under its dictionary word by lemmatisers, tools built for Latin and for 18th-century German.</li>
+        <li class="plus">Handles umlauts, strong verbs, stem changes and irregular verbs.</li>
+        <li class="plus">Comes with a corrections file the seminar can edit by pull request, so fixes survive the next run.</li>
+        <li class="minus">A one-off job and a data file of a few hundred KB, re-run whenever a text is added.</li>
+        <li class="minus">Machine-made, so it will be wrong in places. That is why the forms are shown and can be unticked.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>What the reader would see</h2>
+  <div class="mock" role="img" aria-label="Mock-up of the search box with an Exact form or All forms switch, and the forms of Satz and of ens listed with ticks">
+    <div class="qrow">
+      <div class="qbox">Satz</div>
+      <span class="pill"><span class="on">German</span><span>English</span></span>
+      <span class="ask">Ask</span>
+    </div>
+    <div class="formsrow">
+      <span class="pill"><span>Exact form</span><span class="on">All forms</span></span>
+      <span class="new">New</span>
+      <span>Options · How to ask</span>
+    </div>
+    <div class="strip">
+      <div class="head"><span class="lang">German</span> <b>All forms of <i>Satz</i></b> · 6 forms · 1,417 times · <span class="mach">grouped by machine; untick any that don’t belong</span></div>
+      <div class="chips">
+        <span class="chip"><span class="tick"></span>Satz <span class="n">787</span></span>
+        <span class="chip"><span class="tick"></span>Sätze <span class="n">369</span></span>
+        <span class="chip"><span class="tick"></span>Satze <span class="n">108</span></span>
+        <span class="chip"><span class="tick"></span>Sätzen <span class="n">87</span></span>
+        <span class="chip"><span class="tick"></span>Satzes <span class="n">61</span></span>
+        <span class="chip"><span class="tick"></span>Satzen <span class="n">5</span></span>
+        <span class="chip add">+ in compounds: Grundsatz, Grundsätze, Vernunftsatz, Schlusssatz …</span>
+      </div>
+    </div>
+    <div class="strip">
+      <div class="head"><span class="lang">Latin</span> <b>All forms of <i>ens</i></b> · 7 forms · 365 times in Baumgarten · <span class="mach">grouped by machine</span></div>
+      <div class="chips">
+        <span class="chip"><span class="tick"></span>ens <span class="n">185</span></span>
+        <span class="chip"><span class="tick"></span>entis <span class="n">75</span></span>
+        <span class="chip"><span class="tick"></span>ente <span class="n">58</span></span>
+        <span class="chip"><span class="tick"></span>entia <span class="n">23</span></span>
+        <span class="chip"><span class="tick"></span>enti <span class="n">11</span></span>
+        <span class="chip"><span class="tick"></span>entibus <span class="n">8</span></span>
+        <span class="chip off"><span class="tick"></span>entium <span class="n">5</span></span>
+      </div>
+    </div>
+  </div>
+  <p class="note">A mock-up, not yet built. Each count already merges the form’s spellings (<i>Satz</i> + <i>Saz</i>, <i>Sätze</i> + <i>Säzze</i>). The last chip shows a form the reader has unticked.</p>
+  <ul class="points">
+    <li><b>Exact form</b> is today’s search, unchanged, so links people have already shared give the same results. Both modes still merge spellings, since a spelling is not a form.</li>
+    <li><b>All forms</b> searches the word’s whole group. Unticking a form updates the results, and the page’s link remembers the choice, as it already does for German or English.</li>
+    <li><b>Phrases work too.</b> <code>"satz des widerspruchs"</code> also finds <i>Satze des Widerspruchs</i> and <i>Satzes des Widerspruchs</i>. Short words such as <i>des, der, et, est</i> stay exactly as typed, or a phrase would match almost anything.</li>
+    <li><b>Exceptions.</b> <code>=Sätze</code> finds that form alone, even with All forms on, and <code>*</code> works as it does now. A form that belongs to two dictionary words, like <i>Gründen</i> (from <i>Grund</i> and from <i>gründen</i>), is listed under both, and the strip says so.</li>
+  </ul>
+
+  <h2>How it would be built</h2>
+  <table class="build">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+    <thead><tr><th>Step</th><th>What</th><th>Size</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 · Now</b></td><td>Add a paragraph on word forms to “How to ask”, with two or three recipes. Teach the spelling rules to treat i and j as one letter, so <i>iudicium</i> = <i>judicium</i>, after checking that this merges no words that should stay apart.</td><td class="size">Small</td></tr>
+      <tr><td><b>2 · The table</b></td><td>A script beside the portal, like its <code>build-pins.py</code>, lists every word form in the texts and runs it through a lemmatiser. For Latin, Collatinus or LatinCy; for German, the Deutsches Textarchiv’s CAB, which was made for historical spelling, with a modern tool for whatever CAB can’t place. The output is a form-to-dictionary-word data file, plus a corrections file kept by hand. Someone with Latin and someone with German check the commonest 200 groups before it goes live.</td><td class="size">Medium; most of it is checking</td></tr>
+      <tr><td><b>3 · The switch</b></td><td>Add <i>Exact form | All forms</i> beside the box, the forms strip with its ticks, the <code>=</code> exception, the setting in the link, and a paragraph in “How to ask”.</td><td class="size">Medium</td></tr>
+    </tbody>
+  </table>
+  <p class="note">The portal belongs to the whole seminar, so any member other than the author can approve the pull request. The Meier and Baumgarten readers’ own search boxes could use the same table later; that decision belongs to their owners.</p>
+
+  <h2>Decisions for the seminar</h2>
+  <div class="asks">
+    <ol>
+      <li><b>Which is the default?</b> I recommend <i>Exact form</i> until the table has been checked, as German stayed the default when English was added. <i>All forms</i> can become the default once the groupings are trusted.</li>
+      <li><b>Compounds:</b> leave them out of <i>All forms</i>, with an optional “+ in compounds” chip as in the mock-up (recommended), or include them automatically?</li>
+      <li><b>Who checks the groupings?</b> One reader for the Latin and one for the German.</li>
+    </ol>
+  </div>
+
+  <p class="foot">The counts were taken on 29 October 2026 from the portal’s data files: Meier, Baumgarten, the Reflexionen on both, the Blomberg, Wiener and Busolt lectures, and Jäsche, but not the uncorrected OCR lectures. They were matched with the portal’s own spelling rules. This was a quick count made outside the portal, so the figures are close but not exact. The lemmatisers named in step 2 are candidates to try, not tools already tested on these texts.</p>
+</div>
+</body>
+</html>

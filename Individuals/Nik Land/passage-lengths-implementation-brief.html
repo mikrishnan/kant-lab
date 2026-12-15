@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — a passage the length you want, on a topic’s board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  p { margin:0 0 8px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; margin:4px 0 10px; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  td.n { font-variant-numeric: tabular-nums; }
+  table.need col.c1 { width:30%; } table.need col.c2 { width:16%; } table.need col.c3 { width:54%; }
+  .cards { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .card p { font-size:15px; margin:0 0 6px; } .card p:last-child { margin:0; }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  .three { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .box { background:var(--card); border:1px solid var(--rule); padding:10px 13px; }
+  .box h3 { margin:0 0 4px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  .box p { font-size:15px; margin:0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two ul { margin:0; padding-left:18px; font-size:15.5px; } .two li { margin:0 0 5px; }
+  .two h3 { margin:0 0 6px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  .de { font-style:italic; }
+  svg text { font-family: Georgia, serif; }
+  @media print { body { background:#fff; font-size:16px; } .page { padding:12px 18px; } h2 { break-after:avoid; } .cards, .two, .three, .decide, svg, .card, tr, li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>A passage the length you want, on a topic’s board</h1>
+<p class="sub">Executive brief · 16 November 2026 · for My topics and the topic boards in the Logic Portal, <code>logic-portal/topics.js</code> and <code>topic-board.html</code> · how a passage kept under a topic, and its card on the board, could quote just the stretch of text you want: less than the transcription’s paragraph, or several of its paragraphs in a row</p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Yes, and the texts don’t need to be cut up again.</b> The passages stay as they are, because the rest of the portal depends on them: their addresses, the search, the annotations and every passage anyone has kept. What changes is what a <i>kept</i> passage can be. It becomes a <b>stretch</b> of one text that starts and ends where you choose, inside one passage or across several in a row.</p>
+  <p><b>On the board, a passage card can do three new things.</b> <b>Trim</b>: move its two edges in to the words you want. <b>Split</b>: make two cards of it where the passage turns to something else. <b>Join</b>: make one card of cards whose passages follow one another. Each card cites the pages its words are on: <i>AA 24:882</i>, not <i>AA 24:880–885</i>.</p>
+  <p><b>The same works while you read.</b> <i>Keep these words</i> can select across passages, and on a lecture, ☆ Topic offers the piece you are looking at as well as the whole paragraph. Nothing in <code>data/</code> changes, so this is all portal work, and it needs nobody’s approval.</p>
+</div>
+
+<h2>Where the problem comes from</h2>
+<p>A passage is whatever the extractor made into one block. In the lecture transcripts that is a paragraph as the transcription sets it, and those run from a single line to six pages. The nine lecture transcripts the portal reads hold 6,361 passages:</p>
+<table class="need">
+  <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+  <tr><th>Passages</th><th>How many</th><th>What happens to them now</th></tr>
+  <tr><td>Under 140 characters, a line or two</td><td class="n">2,499</td><td>A sentence can be split across two or more passages. <i>Keep these words</i> won’t take a selection that runs from one passage into the next: it says <i>Select within one passage</i>. (Some of these are title pages and tables of contents.)</td></tr>
+  <tr><td>900 characters or more</td><td class="n">690</td><td>The portal shows them in pieces of about 600 characters, but ☆ Topic keeps the whole paragraph, and its card opens with the paragraph’s first 240 characters. The longest are Pölitz (12,104), <i>Metaphysik Mrongovius</i> (11,774) and the Wiener Logik (11,474).</td></tr>
+  <tr><td>Running over a page break</td><td class="n">709</td><td>Cited by their whole page range, even when the words you kept are all on one page.</td></tr>
+</table>
+<p>The portal already hides this while you read. It shows long lecture paragraphs in pieces and runs short ones together (<code>CHUNK</code> and <code>SHORT</code> in <code>index.html</code>). But that only changes how they are drawn, so what looks like one piece isn’t what ☆ Topic keeps. Press it on one piece of a long paragraph and you keep all six pages. Press it on one line of a run of short ones and you keep that line.</p>
+
+<h2>The two worst cases, and what a stretch makes of them</h2>
+<svg viewBox="0 0 860 346" width="100%" role="img" aria-label="Left: the Wiener Logik passage at AA 24:880 to 885 is one bar of six pages; a short stretch on page 882 becomes a card cited AA 24:882, part of AA 24:880 to 885. Right: in Logik Blomberg, AA 24:31, one sentence is cut across six short passages; joined, they become one card cited AA 24:31, six passages joined, with the paragraph breaks kept.">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c3d1e"/></marker></defs>
+  <!-- Too long -->
+  <rect x="10" y="14" width="415" height="270" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="24" y="38" font-size="14" font-weight="600" fill="#5c3d1e">Too long · Wiener Logik, AA 24:880–885</text>
+  <text x="24" y="56" font-size="11.5" fill="#7a6a52">one passage, 11,474 characters; its card now opens with its first words</text>
+  <rect x="30" y="72" width="19" height="20" fill="#fff" stroke="#b8a88a"/>
+  <rect x="49" y="72" width="83" height="20" fill="#fff" stroke="#b8a88a"/>
+  <rect x="132" y="72" width="83" height="20" fill="#fff" stroke="#b8a88a"/>
+  <rect x="215" y="72" width="83" height="20" fill="#fff" stroke="#b8a88a"/>
+  <rect x="298" y="72" width="83" height="20" fill="#fff" stroke="#b8a88a"/>
+  <rect x="381" y="72" width="19" height="20" fill="#fff" stroke="#b8a88a"/>
+  <rect x="166" y="67" width="18" height="30" fill="#5c3d1e" opacity="0.85"/>
+  <g font-size="10.5" fill="#7a6a52" text-anchor="middle"><text x="39" y="108">880</text><text x="90" y="108">881</text><text x="173" y="108">882</text><text x="256" y="108">883</text><text x="339" y="108">884</text><text x="391" y="108">885</text></g>
+  <path d="M186,96 C200,112 214,128 232,144" fill="none" stroke="#5c3d1e" stroke-width="1.4" marker-end="url(#ar)"/>
+  <text x="218" y="124" font-size="11" fill="#5c3d1e">your stretch</text>
+  <rect x="80" y="148" width="320" height="94" rx="3" fill="#fff" stroke="#5c3d1e" stroke-width="1.5"/>
+  <text x="94" y="170" font-size="13" font-weight="600" fill="#5c3d1e">AA 24:882</text>
+  <text x="94" y="189" font-size="11" fill="#2b2118">“Probabilitas ist Wahrscheinlichkeit,</text>
+  <text x="94" y="204" font-size="11" fill="#2b2118">verisimilitudo, Scheinbarkeit. Eine Erkenntniß</text>
+  <text x="94" y="219" font-size="11" fill="#2b2118">als Erkenntniß kann Scheinbarkeit heißen …”</text>
+  <text x="94" y="235" font-size="10.5" font-style="italic" fill="#7a6a52">part of AA 24:880–885</text>
+  <text x="24" y="270" font-size="11" fill="#7a6a52">Now: “Was die Wahrscheinlichkeit der Erkenntniß betrift …”, AA 24:880–885</text>
+  <!-- Too short -->
+  <rect x="435" y="14" width="415" height="270" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="449" y="38" font-size="14" font-weight="600" fill="#5c3d1e">Too short · Logik Blomberg, AA 24:31</text>
+  <text x="449" y="56" font-size="11.5" fill="#7a6a52">one division of philosophy in six passages; no card can hold it now</text>
+  <g font-size="10.5" fill="#2b2118">
+    <rect x="462" y="66" width="252" height="15" fill="#fff" stroke="#b8a88a"/><text x="468" y="77">… vom Gebrauch des Verstandes handelet, ist die</text>
+    <rect x="462" y="84" width="262" height="15" fill="#fff" stroke="#b8a88a"/><text x="468" y="95">Logica die von den allgemeinen Objecten … ist die</text>
+    <rect x="462" y="102" width="250" height="15" fill="#fff" stroke="#b8a88a"/><text x="468" y="113">Metaphysica die von den körperlichen Objecten …</text>
+    <rect x="462" y="120" width="190" height="15" fill="#fff" stroke="#b8a88a"/><text x="468" y="131">Physica die vom Gefühl handelet, ist</text>
+    <rect x="462" y="138" width="236" height="15" fill="#fff" stroke="#b8a88a"/><text x="468" y="149">Aesthetica und die Wißenschaft, … heißt die</text>
+    <rect x="462" y="156" width="172" height="15" fill="#fff" stroke="#b8a88a"/><text x="468" y="167">Moral oder Philosophia practica.</text>
+  </g>
+  <path d="M736,68 L744,68 L744,170 L736,170" fill="none" stroke="#5c3d1e" stroke-width="1.3"/>
+  <path d="M744,119 C790,128 792,170 740,196" fill="none" stroke="#5c3d1e" stroke-width="1.4" marker-end="url(#ar)"/>
+  <text x="766" y="112" font-size="11" fill="#5c3d1e">joined</text>
+  <rect x="490" y="198" width="345" height="78" rx="3" fill="#fff" stroke="#5c3d1e" stroke-width="1.5"/>
+  <text x="504" y="218" font-size="13" font-weight="600" fill="#5c3d1e">AA 24:31 · six passages joined</text>
+  <text x="504" y="236" font-size="11" fill="#2b2118">“Die wißenschaft, welche vom Gebrauch des Verstandes</text>
+  <text x="504" y="251" font-size="11" fill="#2b2118">handelet, ist die ¶ Logica die von den allgemeinen …”</text>
+  <text x="504" y="268" font-size="10.5" font-style="italic" fill="#7a6a52">the transcription’s paragraph breaks still shown, ¶</text>
+  <rect x="10" y="296" width="840" height="40" rx="4" fill="#e9dcc0"/>
+  <text x="24" y="321" font-size="13.5" fill="#5a4a3a">The passages stay as they are. A card quotes a stretch of them: you choose its edges; its words and pages are the AA’s.</text>
+</svg>
+
+<div class="three">
+  <div class="box"><h3>Trim</h3><p>Move a card’s two edges in to the sentence you want. The card shows that sentence, cites its page, and says which passage it comes from. <b>The whole passage again</b> puts it back.</p></div>
+  <div class="box"><h3>Split</h3><p>Cut one card into two where the passage moves on, for example on AA 24:882, where the Wiener Logik turns from <i class="de">Zweifel</i> to <i class="de">probabilitas</i> and <i class="de">Scheinbarkeit</i>. Each part is then a card of its own, with its own arrows and its own note.</p></div>
+  <div class="box"><h3>Join</h3><p>Select cards whose passages follow one another in one text, and make them one card. The passages between them come in too. The card still shows where one paragraph ended and the next began.</p></div>
+</div>
+
+<h2>Ways to fix it</h2>
+<div class="cards">
+  <div class="card pick"><span class="verdict yes">Recommended</span><h3>A · Stretches of your own</h3>
+    <ul>
+      <li class="plus">A kept passage gets a start and an end, anywhere in one text, inside one passage or across several</li>
+      <li class="plus">The passages, their addresses and everything already kept stay as they are</li>
+      <li class="plus">The words, pages and paragraph breaks are still the AA’s; only the edges are yours</li>
+      <li class="minus">Each kept passage carries a little more: two places in the text</li>
+    </ul></div>
+  <div class="card pick"><span class="verdict yes">As well</span><h3>B · ☆ Topic offers the piece you see</h3>
+    <ul>
+      <li class="plus">On a long lecture paragraph: <i>only this part, AA 24:882</i> beside <i>the whole passage, AA 24:880–885</i></li>
+      <li class="plus">On a run of short ones shown together: <i>the whole run, AA 24:31, six passages</i></li>
+      <li class="plus">One click, using pieces the portal already works out to draw the page</li>
+      <li class="minus">The pieces are just even lengths cut at sentence breaks, not the joints of the argument. They are somewhere to start trimming from</li>
+    </ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>C · Cut the texts up again</h3>
+    <ul>
+      <li class="minus">Changing the extractor’s paragraphs, or making the drawn pieces into passages, changes every address, and with them every kept passage, annotation, card, link and handout</li>
+      <li class="minus">The transcription’s own paragraphing, which is attested, would be lost, and the search’s counts would change</li>
+      <li class="minus">No one way of cutting suits every question, and <code>data/</code> belongs to its owners</li>
+    </ul></div>
+  <div class="card"><span class="verdict meh">Not for this</span><h3>D · One card quoting passages from different places</h3>
+    <ul>
+      <li class="minus">For example Blomberg and the Wiener Logik on the same point. A group already does this, and it keeps each passage a card of its own, with its own arrows and annotations</li>
+      <li class="plus">So Join is only for passages that follow one another. The page offers a group for any others</li>
+    </ul></div>
+</div>
+
+<h2>On the board</h2>
+<div class="two">
+  <div>
+    <h3>Trimming and splitting a card</h3>
+    <ul>
+      <li><b>Change what it quotes</b>, in a passage card’s side panel. The side shows the passage in full with the stretch highlighted, the passages before and after it in faint type, and a handle at each end. Drag a handle, or press <b>to the sentence before</b> or <b>after</b>; small marks show where each sentence starts. <b>Take in the next passage</b> and <b>the one before</b> reach across the paragraph break.</li>
+      <li><b>Split here</b>: click between two sentences in the side, and the card becomes two, side by side, each quoting its own part. Your note stays with the first part, and the second starts without one. Each of the card’s arrows stays with the first part unless you move it while splitting. Annotations go with the part their words are in.</li>
+      <li><b>The card’s citation</b> gives the exact pages. The side says <i>part of AA 24:880–885</i>, and marks any page break inside the stretch, <i>|882</i>.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Joining cards</h3>
+    <ul>
+      <li><b>Select two or more cards</b> (⇧-click) whose passages follow one another in one text, and the side offers <b>Join into one card</b>. Any passages between them come in whole, and the side lists them.</li>
+      <li><b>The joined card</b> keeps the first card’s place, group and heading, and the arrows of all the cards joined. It keeps both notes, the second after a line that says <i>— from the next part —</i>, and the annotations on every passage in it. An arrow between two of the joined cards would now point from the card to itself, so it is removed, and the side says so.</li>
+      <li><b>Cards that don’t follow one another</b> can’t be joined. The side offers to put them in a group instead.</li>
+      <li><b>⌘Z</b> undoes a trim, split or join on the board and in My topics together.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>While reading, and in My topics</h2>
+<div class="tech">
+<ul>
+  <li><b>Keep these words across passages</b>: select from one passage into the next, within one text, and the selection is kept as one stretch. Today the button says <i>Select within one passage to keep its words</i>.</li>
+  <li><b>☆ Topic on a piece</b> (B above): the picker opens with a line asking what to keep, <i>only this part</i>, <i>the whole run</i> or <i>the whole passage</i>, and remembers the one you used last.</li>
+  <li><b>The list in My topics</b> shows a stretch’s words and its exact citation. <b>▾ the whole passage</b> shows the passage or passages with the stretch highlighted. ★ shows on every passage a stretch covers, not only the first.</li>
+  <li><b>Under Passages</b>, beside the board, a passage waiting to go on can be trimmed first, with the same <b>Change what it quotes</b>, so that its card is the right size from the start.</li>
+</ul>
+</div>
+
+<h2>What a stretch keeps</h2>
+<div class="tech">
+<ul>
+  <li><b>On the kept passage in My topics</b>, a <code>span: { from: [address, offset], to: [address, offset] }</code> is added to what it keeps now. <code>ref</code> stays the first passage’s address, so everything that opens a passage still opens it. <code>excerpt</code> keeps a copy of the words, as <i>Keep these words</i> does now, so the list still reads if a text is re-extracted. A short run of text before and after the words is kept too, the way annotations find their words (<code>findWords()</code>). <code>cite</code> is worked out from the pages. A passage with no <code>span</code> is the whole passage, as now, so nothing already kept changes.</li>
+  <li><b>Words already kept</b> with <i>Keep these words</i> have no position recorded, only a copy. The first time the board or the list reads one, it looks for those words in their passage. If they are there exactly once, the span is filled in. If not, they stay a copy, as now.</li>
+  <li><b>Pages.</b> The lecture data already records where each AA page begins inside a paragraph (<code>pages: [{ p, i }]</code>, from <code>parse_logik.py</code>). But the portal’s reader for the lectures (<code>ADAPT.logik</code> in <code>index.html</code>) throws that away, which is why a lecture passage can only be cited by its whole range. Keeping it takes a few lines in <code>index.html</code> and nothing in <code>data/</code>. The published works keep theirs already (<code>pb</code>).</li>
+  <li><b>The card on the board doesn’t change shape</b>: <code>{ kind: 'passage', mt, quotes: [{ ref, cite }] }</code>, still named after the kept passage, so its arrows, links and annotations stay attached. It reads its stretch from My topics each time it is drawn (<code>hydrate()</code>). A split makes a second kept passage and a second card. A join widens one stretch and takes the other cards’ passages off the topic.</li>
+  <li><b>The sentence marks</b> come from the portal’s own rule (<code>sentenceStarts()</code> in <code>index.html</code>: a sentence starts after a . ? or ! that ends a word of three letters or more). That function, and the piece boundaries (<code>chunkBreaks()</code>), are passed through <code>window.PORTAL</code>.</li>
+</ul>
+</div>
+
+<h2>Safeguards and limits</h2>
+<div class="tech">
+<ul>
+  <li><b>Attested vs. inferred.</b> The words are the AA’s and are never altered, and so are the pages. Where a stretch starts and ends is your choice, and the card makes that plain: its citation gives the exact pages, and its side names the passage or passages it was cut from. A joined stretch shows the transcription’s paragraph breaks inside it, ¶, so joining never erases them. The sentence marks are only the page’s suggestions, and nothing snaps to them unless you choose it.</li>
+  <li><b>One passage under several topics.</b> A kept passage is a single passage, with a single note, under all its topics. So changing its stretch on one board would change it on the others too. Where it also stands under another topic, the side asks: change it under all of them, or keep this stretch for this topic only, as a second kept passage (decision 2).</li>
+  <li><b>A text re-extracted.</b> If the recorded positions no longer give the words kept, the page looks for the words in the passage and the passages next to it, as it does for annotations now. If it finds them once, the stretch follows them. If not, the card keeps its copy, drawn dashed, and says <i>these words are no longer where they were kept</i>. It never guesses a new place.</li>
+  <li><b>Annotations</b> belong to the passage, as now. A card shows the ones whose words fall in its stretch, and its side lists the passage’s others, in faint type, under <i>elsewhere in the passage</i>. Trimming never deletes an annotation.</li>
+  <li><b>Merging</b> (two computers, or a file opened): a stretch is part of the kept passage and merges like the rest of it, the later change winning. Two different stretches of one passage are two kept passages, as two lots of kept words are now.</li>
+  <li><b>Reflexionen</b>: each is a note of its own, with its own phase and siglum, so a stretch never runs from one Reflexion into the next (decision 3). Meier’s and Baumgarten’s §§ can be joined, cited <i>§§ 92–93</i>.</li>
+  <li><b>Size</b>: two positions and a few words of context per kept passage, too little to matter.</li>
+</ul>
+</div>
+
+<h2>What it needs</h2>
+<div class="tech">
+<ul>
+  <li><b><code>index.html</code></b>: <code>ADAPT.logik</code> keeps each block’s pages, and <code>window.PORTAL</code> passes on <code>sentenceStarts()</code> and the piece boundaries. About 20 lines.</li>
+  <li><b><code>topics.js</code></b>: <code>span</code> in <code>clean()</code> and the merge; <i>Keep these words</i> across passages; ☆ Topic’s <i>only this part</i> and <i>the whole run</i>; exact citations in the list, the highlighted stretch in <i>▾ the whole passage</i>, and ★ on every passage a stretch covers. About 200 lines.</li>
+  <li><b><code>topic-board.html</code></b>: stretches in <code>hydrate()</code>; <i>Change what it quotes</i>, with handles and sentence marks; <i>Split here</i>; <i>Join into one card</i>; arrows, notes and annotations as above; ⌘Z covering both the board and My topics, which the board’s undo doesn’t do now. About 400 lines.</li>
+  <li><b>The portal’s README</b>: a paragraph under <i>My topics</i>.</li>
+  <li>Tested as the boards were: first a syntax check (with <code>osascript</code>, since this Mac has no <code>node</code>). Then a test copy in headless Chrome: the Wiener Logik’s AA 24:880–885 trimmed to 882, split and joined back; Blomberg’s AA 24:31 joined from six cards; a passage under two topics; a file with stretches in it merged; and a text whose positions have been shifted on purpose.</li>
+</ul>
+</div>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li><b>Where a stretch can be changed:</b> on the board and while reading (recommended), or on the board only, to begin with?</li>
+    <li><b>A passage under several topics:</b> should the page ask each time whether to change it under all of them or keep a separate stretch for this topic (recommended)? Or always change it everywhere?</li>
+    <li><b>How far a stretch may reach:</b> across passages in a row of any one text, but never from one Reflexion into the next (recommended)? Or only in the lectures?</li>
+    <li><b>Splitting:</b> should your note and each arrow stay with the first part unless you move them as you split (recommended)? Or should the note be copied to both parts?</li>
+    <li><b>Page breaks in the lectures:</b> this brings them into the portal. Should they also be drawn in the reading view, <i>|882</i>, as the published works’ are? Recommended, but as a small change of its own, after this one.</li>
+  </ol>
+</div>
+
+<p class="note"><b>Effort:</b> one or two sessions, all inside <code>logic-portal/</code>, which needs no approval. Nothing in <code>data/</code> changes, so its owners have nothing to approve. It doesn’t depend on the other board briefs, and goes well with <a href="board-annotations-implementation-brief.html">annotations</a>, which already find their words the same way. Nothing has been built yet.</p>
+
+</div>
+</body>
+</html>

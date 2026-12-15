@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — saving passages into topics of your own</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  p { margin:0 0 8px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  pre { font-family: Menlo, monospace; font-size: 12.5px; line-height:1.5; background:var(--card); border:1px solid var(--rule); padding:10px 12px; margin:0 0 10px; white-space:pre-wrap; }
+  pre .c { color:var(--faded); }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  table.need col.c1 { width:27%; } table.need col.c2 { width:53%; } table.need col.c3 { width:20%; }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .cards.four { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  .three { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .box { background:var(--card); border:1px solid var(--rule); padding:10px 13px; }
+  .box h3 { margin:0 0 4px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  .box p { font-size:15px; margin:0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two ul { margin:0; padding-left:18px; font-size:15.5px; } .two li { margin:0 0 5px; }
+  .two h3 { margin:0 0 6px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  ol.steps { margin:0; padding-left:20px; font-size:15.5px; } ol.steps li { margin:0 0 4px; }
+  .join { background:var(--card); border:1px solid var(--rule); padding:12px 16px; }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  .status { margin:8px 0 0; padding:0; list-style:none; font-size:15px; }
+  .status li { margin:0 0 5px; padding:3px 10px; background:var(--paper); border:1px solid var(--rule); border-radius:4px; }
+  .status .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; vertical-align:1px; }
+  .status .ok { background:var(--auto); } .status .wait { background:var(--faded); } .status .lock { background:var(--warn); }
+  .status i { color:var(--faded); }
+  svg text { font-family: Georgia, serif; }
+  svg text.mono { font-family: Menlo, monospace; }
+  @media print { body { background:#fff; font-size:16px; } .page { padding:12px 18px; } h2 { break-after:avoid; } .cards, .two, .three, pre, .decide, svg, .card, tr, li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Saving passages into topics of your own</h1>
+<p class="sub">Executive brief · 13 November 2026 · for the Logic Portal at mikrishnan.github.io/kant-lab · how each participant could keep the passages they find, sorted by topic, where nobody else sees them</p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Yes, and the hard part is already in the portal.</b> The Handouts tray (<code>logic-portal/handout-tray.js</code>) already lets you collect a passage, or a few of its words, while you read. It records each one’s address in the portal and keeps them in your own browser, which the site and the repository never see. What it doesn’t give you is topics. It is built for teaching: it opens only with the class password, each passage sits in one place in one handout, and it is shaped around exporting handouts and showing them to the class.</p>
+  <p><b>Recommended:</b> a small <b>My topics</b> feature beside Handouts, off until you turn it on, as handout mode is. Press <b>☆ Topic</b> on any passage and tick one or more of your topics, or type a new one. A <b>My topics</b> page lists each topic’s passages, and each one opens where it stands in the reader. Everything is kept in your own browser, with <b>Save to file</b> for a copy.</p>
+  <p><b>On GitHub too, if wanted, the queue’s way:</b> one file per person in a private repository of the seminar’s, saved with that person’s own token, as the kinds-of-nothing queue keeps its flags. GitHub decides who may read a whole repository, never a single file, so each file is locked in the browser with its owner’s own passphrase before it is saved. Nobody else can read it then, the organisation’s owners included. It runs on top of the browser’s copy as one store, not as a second system, and can be added later without changing the design.</p>
+</div>
+
+<h2>How it works</h2>
+<svg viewBox="0 0 860 268" width="100%" role="img" aria-label="In your browser, the portal saves the passages you file under topics into its own storage. Save to file keeps a copy; optionally, GitHub keeps another, as your own locked file in the seminar's repository or in a repository of your own. Another participant's browser has only their own topics. GitHub Pages only serves the page.">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c3d1e"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5a2a"/></marker>
+  </defs>
+  <!-- your browser -->
+  <rect x="10" y="14" width="520" height="164" rx="6" fill="none" stroke="#5c3d1e" stroke-width="1.5"/>
+  <text x="24" y="36" font-size="15" font-weight="600" fill="#5c3d1e">Your browser, on your computer</text>
+  <rect x="24" y="50" width="220" height="112" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="38" y="72" font-size="14.5" font-weight="600" fill="#2b2118">The Logic Portal</text>
+  <text x="38" y="92" font-size="13.5" fill="#5a4a3a">☆ Topic on any passage:</text>
+  <text x="38" y="110" font-size="13.5" fill="#5a4a3a">a search hit, a § of Meier,</text>
+  <text x="38" y="128" font-size="13.5" fill="#5a4a3a">a lecture, a note of Kant’s</text>
+  <text x="38" y="150" font-size="13.5" fill="#5a4a3a">My topics page: read, sort</text>
+  <rect x="300" y="50" width="214" height="112" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="314" y="72" font-size="14.5" font-weight="600" fill="#2b2118">The browser’s storage</text>
+  <text x="314" y="94" font-size="12.5" class="mono" fill="#2b2118">kantlab-topics-v1</text>
+  <text x="314" y="116" font-size="13.5" fill="#5a4a3a">your topics, and each</text>
+  <text x="314" y="134" font-size="13.5" fill="#5a4a3a">passage’s address, words,</text>
+  <text x="314" y="152" font-size="13.5" fill="#5a4a3a">topics and note</text>
+  <path d="M244,92 L296,92" fill="none" stroke="#5c3d1e" stroke-width="1.6" marker-end="url(#ar)"/>
+  <path d="M300,130 L248,130" fill="none" stroke="#5c3d1e" stroke-width="1.6" marker-end="url(#ar)"/>
+  <!-- file -->
+  <rect x="600" y="14" width="250" height="66" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="614" y="37" font-size="14.5" font-weight="600" fill="#2b2118">A file you keep</text>
+  <text x="614" y="56" font-size="13" class="mono" fill="#2b2118">my-topics.json</text>
+  <text x="614" y="73" font-size="13" fill="#5a4a3a">Save to file · Open file</text>
+  <path d="M514,70 C560,70 560,47 596,47" fill="none" stroke="#5c3d1e" stroke-width="1.6" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <!-- private repo, optional -->
+  <rect x="600" y="92" width="250" height="94" rx="5" fill="#fbf8ef" stroke="#2f5a2a" stroke-dasharray="5 4"/>
+  <text x="614" y="114" font-size="14.5" font-weight="600" fill="#2f5a2a">Only if wanted: on GitHub</text>
+  <text x="614" y="134" font-size="13" fill="#5a4a3a">the same topics on every computer,</text>
+  <text x="614" y="152" font-size="13" fill="#5a4a3a">in your own locked file (2)</text>
+  <text x="614" y="170" font-size="13" fill="#5a4a3a">or your own repository (3)</text>
+  <path d="M514,140 C560,140 560,138 596,138" fill="none" stroke="#2f5a2a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ag)" marker-start="url(#ag)"/>
+  <!-- other participant -->
+  <rect x="10" y="194" width="840" height="34" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="24" y="216" font-size="13.5" fill="#5a4a3a"><tspan font-weight="600" fill="#2b2118">Another participant’s browser</tspan> holds their own topics. Neither of you sees the other’s.</text>
+  <!-- pages -->
+  <rect x="10" y="236" width="840" height="28" rx="4" fill="#e9dcc0"/>
+  <text x="24" y="255" font-size="13.5" fill="#5a4a3a">mikrishnan.github.io/kant-lab serves the page and stores nothing. No topic or note is ever sent to the kant-lab repository.</text>
+</svg>
+
+<div class="three">
+  <div class="box"><h3>A passage, many topics</h3><p>Topics work like labels, not folders. Refl. 3720, on contradiction and real conflict, can stand under <i>Nihil negativum</i> and under <i>Real opposition</i> at once, as one passage with one note of yours, not two copies to keep in step.</p></div>
+  <div class="box"><h3>Saved by its address</h3><p>Each passage keeps its portal address (<code>refl-meta:r3720</code>, <code>meier:p92</code>), as handouts and <code>#p=</code> links do. So it opens at its place in the reader, with Kant’s notes beside it, from any topic.</p></div>
+  <div class="box"><h3>Its words come too</h3><p>A short copy of its words and its citation is saved with it. The list still reads if a text is later re-extracted, and a passage whose address no longer opens is shown as such, never quietly dropped.</p></div>
+</div>
+
+<h2>Where it goes in the portal</h2>
+<div class="cards">
+  <div class="card pick">
+    <h3>A · My topics, beside Handouts</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">Built for research: many topics per passage, a filter across them, a note per passage</li>
+      <li class="plus">No class password. That guards the class’s handouts; your topics are nobody’s but yours</li>
+      <li class="plus">One new file, <code>logic-portal/topics.js</code>, joined to the portal the way the tray is</li>
+      <li class="plus">A topic can be sent into a handout when it is time to teach from it</li>
+      <li class="minus">One building session</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>B · The Handouts tray as it is</h3>
+    <span class="verdict meh">Works today</span>
+    <ul>
+      <li class="plus">Nothing to build. Make one handout per topic and file passages into it</li>
+      <li class="minus">Needs the class password, and its buttons and Class view are made for teaching</li>
+      <li class="minus">A passage in two topics means two copies (⧉ <i>Show it twice</i> links them only inside one handout)</li>
+      <li class="minus">Your research topics sit among your class handouts</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>C · A page in <code>Individuals/</code> or a study</h3>
+    <span class="verdict no">Not advised</span>
+    <ul>
+      <li class="plus">Entirely the owner’s own; no portal change</li>
+      <li class="minus">It can’t put a button on the portal’s passages: a study never changes the portal, and neither does a participant’s page</li>
+      <li class="minus">So every passage would be copied across by hand, by its address</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Where the topics are kept</h2>
+<p>This is what makes them personal. A page on GitHub Pages can keep things only in the browser that opens it, or send them somewhere with a key. GitHub decides who may read a whole repository, never a single file in it. So a file for each person in a shared repository is kept apart from the others’, but not hidden from them unless it is locked. Four ways to do it:</p>
+<div class="cards four">
+  <div class="card pick">
+    <h3>1 · This browser, plus a file</h3>
+    <span class="verdict yes">Recommended to start</span>
+    <ul>
+      <li class="plus">Nothing leaves your computer unless you save a file. No account, token or password</li>
+      <li class="plus">The same as the handouts and the Method Log, so nothing new to explain</li>
+      <li class="plus"><b>Save to file</b> writes everything to one <code>.json</code>; <b>Open file</b> merges one back in, or moves it to another browser</li>
+      <li class="minus">One browser on one computer. A file carries it to another, by hand</li>
+      <li class="minus">Clearing the browser’s site data deletes it, and Safari can clear it by itself (see Limits)</li>
+    </ul>
+  </div>
+  <div class="card pick">
+    <h3>2 · Your own file in the seminar’s repository, locked</h3>
+    <span class="verdict yes">Recommended for GitHub</span>
+    <ul>
+      <li class="plus">The queue’s way: a private repository in <code>kant-lab-seminar</code>, one file per person, <code>topics/&lt;login&gt;.json</code>, saved with that person’s own token and signed with their name</li>
+      <li class="plus">Locked in your browser before it leaves, with a passphrase only you know, as the board locks its key. Others with access, the organisation’s owners included, see that the file exists and when it changed, but not a word of it</li>
+      <li class="plus">The same topics on every computer and tablet, and every save a commit. It runs on top of 1 as one store (see <i>Running 1 and 2 together</i>)</li>
+      <li class="plus">Whoever joined the queue already has a token, and at most adds one repository to it</li>
+      <li class="minus">A passphrase to type once per visit, unless remembered on your own computer</li>
+      <li class="minus">Forget it, and nobody can open the file, you included. So keep a file too, as in 1</li>
+      <li class="minus">Anyone with write access could overwrite or delete your file by mistake. The history brings it back</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>3 · A private repository of your own</h3>
+    <span class="verdict meh">Also private, more setup</span>
+    <ul>
+      <li class="plus">GitHub itself keeps it apart, so no passphrase is needed</li>
+      <li class="plus">Say <code>&lt;you&gt;/kant-lab-topics</code>, under your own account, with the same syncing and history as 2</li>
+      <li class="minus">Each person who wants it makes the repository and a token once (about 10 minutes)</li>
+      <li class="minus">Made in the seminar’s organisation instead of your own account, it can be read by the organisation’s owners</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>4 · Your own file in the seminar’s repository, unlocked</h3>
+    <span class="verdict no">Separate, not private</span>
+    <ul>
+      <li class="plus">Exactly the queue as it stands, so there is nothing new to build but the saving</li>
+      <li class="plus">Your file is yours to write: the page reads and writes only it, and signs every save</li>
+      <li class="minus">Anyone whose token reaches the repository can read every file in it, through GitHub’s API or on github.com, and so can the organisation’s owners</li>
+      <li class="minus">The queue’s rule that others’ ticks show only after your own is kept by the page, not by GitHub, in just this way</li>
+    </ul>
+  </div>
+</div>
+<p class="note"><b>Ruled out:</b> kant-lab itself, which is public, so every topic and note would be on the site and each save a pull request; a secret gist, which is only unlisted, so anyone with its link can read it; and a server or database, which breaks the portal’s no-server design and is one more thing to run.</p>
+
+<h2>What a participant does</h2>
+<div class="join">
+  <ol class="steps">
+    <li>Turn on <b>My topics</b> in the portal’s header. Like handout mode and the English, it stays off until asked for, and the browser remembers the choice.</li>
+    <li>Point at a passage — a search hit, a paragraph of a full text, a § in Meier or Baumgarten, the passage open on the right — and press <b>☆ Topic</b>. A small list opens with your topics, those it is already under ticked, and a line to type a new one.</li>
+    <li>Or select a few of its words and press <b>☆ Save these words</b>: the excerpt is saved with the passage’s address, as handout excerpts are.</li>
+    <li>Open <b>My topics</b>: your topics down the left, with counts. Each passage shows its citation, its opening words and your note. Press <b>Read it where it stands</b> to open it in the reader. Passages can be dragged into order within a topic, renamed topics keep their passages, and a filter shows the passages under two topics at once.</li>
+    <li>Now and then, <b>Save to file</b>. With option 2 or 3, saving happens by itself and the page says when it last did.</li>
+  </ol>
+</div>
+
+<h2>Joining option 2, once</h2>
+<div class="join">
+  <ol class="steps">
+    <li>Accept the invitation to <code>kant-lab-seminar</code>, if you haven’t already for the queue.</li>
+    <li><b>The token.</b> If the topics go into the queue’s own repository, the token you made for the queue serves as it is. If they get a repository of their own, add it to that token, or make a second one in the same way: <i>Resource owner</i> <b>kant-lab-seminar</b>, <i>Only select repositories</i>, <b>Contents: Read and write</b>, and nothing else.</li>
+    <li>On the My topics page, press <b>Keep on GitHub</b>, paste the token, and choose a passphrase, typed twice. The page reads your GitHub name from the token and makes your file.</li>
+    <li>On another computer, give the same token and passphrase, and your topics appear there.</li>
+  </ol>
+</div>
+
+<h2>Running 1 and 2 together</h2>
+<p>They are not two systems to keep in step. With GitHub turned on, the copy in your browser is still the one you work on, exactly as in 1. GitHub keeps a locked copy behind it, and the page keeps the two the same.</p>
+<div class="three" style="margin-top:4px">
+  <div class="box"><h3>One store, not two</h3><p>Every change goes into the browser at once, and into your locked file a few seconds later. You never choose where to save, and the My topics page shows one list, whichever copy a passage came from.</p></div>
+  <div class="box"><h3>One line, not more buttons</h3><p>A single status line says how things stand. While GitHub is on, <b>Save to file</b> and <b>Open file</b> move into a small ⋯ menu, since a file is then only a spare copy. While it is off they stay in view, with a reminder when the last file is old.</p></div>
+  <div class="box"><h3>The passphrase once</h3><p>Asked only while GitHub is on: once a visit, or never on your own computer with <b>remember</b>. Dismiss it and everything still works on that computer. It just doesn’t sync until you give the passphrase.</p></div>
+</div>
+<p class="note" style="margin:12px 0 0">The status line, as it might read:</p>
+<ul class="status">
+  <li><span class="dot ok"></span>Saved · on GitHub at 14:06</li>
+  <li><span class="dot wait"></span>Saved on this computer · GitHub catches up when you’re back online</li>
+  <li><span class="dot lock"></span>Saved on this computer · <i>locked: give your passphrase to sync</i></li>
+  <li><span class="dot wait"></span>Saved on this computer · last saved to a file on 20 October <i>(GitHub off)</i></li>
+</ul>
+<div class="join" style="margin-top:12px">
+  <h3 style="margin:0 0 6px; font:600 15px/1.25 Georgia, serif; color:var(--accent)">When two copies meet</h3>
+  <p style="font-size:15.5px">This is where clutter would really come from: a second computer, or an old file opened. So it is settled in how the data is kept, not on the screen.</p>
+  <ul style="margin:0; padding-left:18px; font-size:15.5px">
+    <li style="margin:0 0 5px"><b>Each passage and topic carries an id, and each change a time.</b> The same passage in both copies is one passage, and the later change to it wins.</li>
+    <li style="margin:0 0 5px"><b>The same passage saved on two computers before they synced</b>, with the same address and the same words, becomes one entry, under the topics of both. Two topics given the same name become one, and the page says it merged them. If both copies changed a note, both versions are kept, one under the other, so that nothing written is lost.</li>
+    <li style="margin:0 0 5px"><b>Deleting leaves a one-line marker</b> of what was deleted, and when. Without it, a passage cleared on the laptop would come back from the iPad’s older copy at every sync. This is the main thing to get right.</li>
+    <li style="margin:0 0 5px"><b>Open file goes through the same merge</b>, and what it brings goes on to GitHub with everything else.</li>
+    <li style="margin:0"><b>The page speaks only when a merge did something you might not expect</b>, such as joining two topics or keeping two notes. An ordinary sync says nothing beyond the status line.</li>
+  </ul>
+</div>
+
+<h2>What it needs</h2>
+<table class="need">
+  <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+  <thead><tr><th>Piece</th><th>What it does</th><th>Who approves</th></tr></thead>
+  <tbody>
+    <tr><td><code>logic-portal/topics.js</code></td>
+        <td>The feature, built like <code>handout-tray.js</code>: one closed function that reads the portal only through <code>window.PORTAL</code>. It adds <b>☆ Topic</b> where the tray adds <b>+ Handout</b>, the picker, the My topics page, Save to file and Open file. About 600 lines, much smaller than the tray, since it has no exports, views or marking up.</td>
+        <td>Nobody: <code>logic-portal/</code> needs no approval</td></tr>
+    <tr><td><code>logic-portal/index.html</code></td>
+        <td>One <code>&lt;script src&gt;</code> tag after the tray’s, and the header’s switch. <code>window.PORTAL</code> already gives everything the tray uses.</td>
+        <td>Same</td></tr>
+    <tr><td><code>logic-portal/README.md</code></td>
+        <td>A short <i>My topics</i> section beside <i>Handouts</i>, saying where they are kept and what clears them.</td>
+        <td>Same</td></tr>
+    <tr><td>Option 2 or 3, later</td>
+        <td>About 300 more lines in <code>topics.js</code>: saving to GitHub, merging copies, and, for 2, the lock, reusing the code the board and <code>lock.js</code> already have. A how-to for joining in the README. Nothing in kant-lab’s settings changes.</td>
+        <td>Same</td></tr>
+    <tr><td>For 2, the repository</td>
+        <td>A private repository <code>topics</code> in <code>kant-lab-seminar</code>, members given write access as for <code>queues</code>. Or a <code>topics/</code> folder in <code>queues</code> itself, which needs no new token.</td>
+        <td>The organisation’s owner</td></tr>
+  </tbody>
+</table>
+
+<h2>Where the topics sit</h2>
+<pre><span class="c">// in the browser, under one key: localStorage["kantlab-topics-v1"]
+// and, unchanged, in my-topics.json, or in topics.json in your own repository</span>
+{ "v": 1,
+  "topics": [
+    { "id": "t-k3x9", "name": "Nihil negativum", "note": "",
+      "made": "2026-11-13T15:02:11Z" },
+    { "id": "t-p2m4", "name": "Real opposition", "note": "for Negative Größen",
+      "made": "2026-11-13T15:03:40Z" } ],
+  "items": [
+    { "id": "i-8f2a", "ref": "refl-meta:r3720", "topics": ["t-k3x9", "t-p2m4"],
+      "cite": "Refl. 3720, AA 17:267",
+      "words": "Der Wiederspruch ist die zusammennehmung zweyer contradictorie …",
+      "excerpt": null, "at": "2026-11-13T15:04:40Z",
+      "note": "contradiction gives nihil negativum; real conflict gives =0" },
+    { "id": "i-9c1b", "ref": "meier:p92", "topics": ["t-k3x9"],
+      "cite": "§ 92", "words": "…", "excerpt": "the words selected, as printed",
+      "note": "", "at": "2026-11-13T15:06:02Z" } ],
+  "gone": { "i-77d0": "2026-11-12T10:00:00Z" } }</pre>
+<div class="note">
+  <code>ref</code> is the passage’s address, <code>textKey:id</code>, as in a handout or a <code>#p=</code> link. An item with an <code>excerpt</code> is a few words of that passage, so one passage can be saved whole and as several excerpts. Deleting a topic takes it off its passages, and a passage left under no topic goes to <i>Unsorted</i>, not away. <code>gone</code> records what was deleted, and when, so that an older copy can’t bring it back.
+</div>
+<pre style="margin-top:10px"><span class="c">// option 2: topics/nikolasland.json in the seminar’s repository, written only by its owner’s page.
+// Inside "lock", the same JSON as above, locked: PBKDF2-SHA-256 from the passphrase, then AES-GCM</span>
+{ "v": 1, "login": "nikolasland", "saved": "2026-11-13T15:06:05Z",
+  "lock": { "iter": 600000, "salt": "(random, kept here)", "iv": "(new at every save)",
+            "data": "(the topics, locked)" } }</pre>
+
+<h2>Safeguards and limits</h2>
+<div class="two">
+  <div>
+    <h3>Safeguards built in</h3>
+    <ul>
+      <li>Nothing is sent anywhere with storage 1. The repository, the site and other participants never see a topic.</li>
+      <li>Your words and notes are shown as text, never run as HTML (<code>esc()</code>, as the portal does).</li>
+      <li>A store that won’t read is set aside under its own key, never written over, as the tray does.</li>
+      <li><b>Open file</b> merges rather than replaces, unless you ask it to replace, so opening an old file can’t wipe newer work.</li>
+      <li>With option 2 or 3, the token is one you make that reaches the one repository and nothing else, with <i>Contents: read and write</i> only. It goes only to <code>api.github.com</code>, and is kept past closing the tab only if you tick <b>remember on this computer</b>.</li>
+      <li>With option 2, your topics are locked in your browser before they leave it, and the passphrase is never saved or sent. <b>Remember on this computer</b> keeps a key made from it that can’t be copied out of the browser, as the class password’s lock does.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Limits to know</h3>
+    <ul>
+      <li><b>Every page on mikrishnan.github.io shares one browser storage.</b> A page in <code>Individuals/</code>, which goes up unreviewed, could read your topics if you opened it in the same browser. The handouts are kept the same way today. A passphrase of your own could lock them, at the cost of typing it each visit; not worth it unless the notes are sensitive.</li>
+      <li><b>Safari</b> deletes a site’s stored data once you have used Safari for seven days without using that site. The page asks the browser to keep its storage, but only a saved file, or option 2 or 3, is sure.</li>
+      <li><b>On a shared computer</b>, whoever uses that browser next sees your topics. Use a private window there, which forgets them on closing.</li>
+      <li>A topic made in one browser is not in another until you open the file there, or use option 2 or 3.</li>
+      <li><b>With option 2</b>, a forgotten passphrase can’t be recovered by anyone, so keep a saved file as well. Others with access see your file’s name, its size and when you saved, though not what is in it. The lock guards the copy on GitHub; the copy in your browser is as in storage 1.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>For the session that builds it</h2>
+<div class="tech">
+  <ul>
+    <li><b>Pattern:</b> follow <code>handout-tray.js</code>. Address a passage as <code>TEXTS[P[i].t].key + ':' + P[i].id</code> (the tray’s <code>refOf</code>), and open one with <code>PORTAL.openRead</code>, as its <b>Read it where it stands</b> does. Keep everything under one <code>localStorage</code> key, <code>kantlab-topics-v1</code>, and the on/off switch under its own.</li>
+    <li><b>Where the button goes:</b> the tray’s hover covers search hits (<code>.hit[data-open]</code>) and full-text paragraphs, §§ in the study view included (<code>.fp[data-fp]</code>), and its rail button the passage open on the right. Check the closed-up one-line rows (<code>.frow[data-fp]</code>) and Kant’s note cards beside the textbook as well. When both modes are on, the two buttons must sit side by side, not on top of each other.</li>
+    <li><b>Keeping it:</b> call <code>navigator.storage.persist()</code> once when the feature is turned on. On the My topics page say plainly where the topics are kept and when they were last saved to a file, as the tray does.</li>
+    <li><b>Options 2 and 3, saving:</b> GitHub’s contents API, <code>GET</code> and <code>PUT</code> with the file’s current <code>sha</code>. For 2 the path is <code>topics/&lt;login&gt;.json</code> in the seminar’s repository, the login coming from <code>GET /user</code> as in the queue, and the page reads and writes that path and no other. For 3 it is <code>topics.json</code> in <code>&lt;login&gt;/kant-lab-topics</code>. Save a few seconds after the last change, one save at a time. Re-read when the tab comes back into view. On a conflict, from a second computer, re-read, merge item by item with the later <code>at</code> winning, and save again. Unsaved changes wait in <code>localStorage</code>. Token in <code>sessionStorage</code> by default, as the queue does.</li>
+    <li><b>Merging two copies:</b> one function, used for GitHub, a second computer and <b>Open file</b> alike. Take the union of items and topics by id. An item whose <code>gone</code> time is later than its own <code>at</code> stays deleted, and the markers are kept, a line each. Items with different ids but the same <code>ref</code> and the same excerpt (whitespace aside) become one, keeping the earlier id and both sets of topics. Topics whose names match, case and accents aside, become one. Where both sides changed a note since they last matched, keep both. Report only those last three to the reader.</li>
+    <li><b>Option 2, the lock:</b> PBKDF2-SHA-256, 600,000 rounds, from the passphrase and a random salt kept in the file; then AES-GCM with a new IV at every save. Reuse the board’s and <code>lock.js</code>’s code rather than writing it again. The first time, ask for the passphrase twice. A wrong passphrase fails AES-GCM’s check: say so, and <b>never save over the file</b> with an empty store. <b>Remember</b> keeps the key, made non-extractable, in IndexedDB, as <code>lock.js</code> does. Changing the passphrase locks the file again under the new one. A conflict is merged only after both versions are unlocked.</li>
+    <li><b>Into a handout:</b> if chosen, a topic’s <b>Send to handout</b> adds its passages, by address, to the handout on screen, through the tray’s own adding so that the English comes too. This needs the tray to expose one function, or the class password at that moment.</li>
+    <li><b>Checking the build:</b> a syntax check of <code>topics.js</code> (see CLAUDE.md for the engines), then click through: file a passage under two topics, reload, rename a topic, delete one, save to a file, clear the storage, open the file. Check the console for errors.</li>
+  </ul>
+</div>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li>Build <b>My topics</b> as a feature of its own (A), or use one handout per topic for now (B)?</li>
+    <li>Start with this browser plus a file (1), and add GitHub later as a locked copy behind it, one file for each person in the seminar’s repository (2)?</li>
+    <li>For 2, a <code>topics</code> repository of its own in <code>kant-lab-seminar</code>, or a <code>topics/</code> folder in <code>queues</code>, which needs no new token? This one is for the organisation’s owner.</li>
+    <li>Should a topic be able to send its passages into a handout?</li>
+  </ol>
+</div>
+
+<p class="note" style="margin-top:20px">Effort: one session for A with storage 1, about 600 lines and a README section, all inside <code>logic-portal/</code>. Option 2 or 3, with the merging, is a second, shorter session, about 300 lines. Nothing has been built yet. Read against the portal as it stands on <code>main</code> on 13 November 2026, with the Handouts tray of pull requests 99–114.</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — getting people onto a shared board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  p { margin:0 0 8px; }
+  a { color:var(--accent); }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  pre { font-family: Menlo, monospace; font-size: 12px; line-height:1.5; background:var(--card); border:1px solid var(--rule); padding:10px 12px; margin:0 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  pre .c { color:var(--faded); }
+  table { width:100%; border-collapse:collapse; font-size:15px; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+  table.chain col.c1 { width:23%; } table.chain col.c2 { width:9%; } table.chain col.c3 { width:22%; } table.chain col.c4 { width:23%; } table.chain col.c5 { width:23%; }
+  td.gone { color:var(--auto); } td.yours { color:var(--warn); }
+  .cards { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card p { font-size:15px; margin:0 0 6px; } .card p:last-child { margin:0; }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  ol.steps { margin:0; padding-left:22px; font-size:15.5px; } ol.steps > li { margin:0 0 8px; }
+  ol.steps ul { margin:4px 0 0; padding-left:18px; } ol.steps ul li { margin:0 0 3px; }
+  .who { display:inline-block; font:600 11px/1.6 Cinzel, Georgia, serif; letter-spacing:.08em; padding:0 6px; border-radius:3px; margin-right:4px; vertical-align:1px; }
+  .who.you { background:var(--warntint); color:var(--warn); } .who.me { background:var(--autotint); color:var(--auto); } .who.them { background:var(--tint); color:var(--accent); }
+  .warnbox { background:var(--warntint); border:1px solid #d9b7aa; border-left:5px solid var(--warn); padding:10px 16px; margin:12px 0 0; font-size:15.5px; }
+  .warnbox p:last-child { margin:0; }
+  .msg { background:#fff; border:1px dashed var(--faded); padding:10px 14px; font-size:15px; margin:8px 0 0; }
+  .msg p { margin:0 0 6px; } .msg p:last-child { margin:0; }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  @media print { body { background:#fff; font-size:16px; } .page { padding:12px 18px; } h2 { break-after:avoid; } .cards, pre, .decide, .card, tr, li, .msg, .warnbox { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Getting people onto a shared board</h1>
+<p class="sub">Executive brief · 18 November 2026 · for the shared topic boards of the Logic Portal (<code>logic-portal/topic-board.html</code>, <code>topics.js</code>) and the seminar’s GitHub organisation, <code>kant-lab-seminar</code> · a fix for today that needs no code, and the changes that would make sharing, and Keep on GitHub, easy for good</p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Sharing is hard because it lets nobody in who isn’t already in <code>kant-lab-seminar</code>, and today only you and @mikrishnan are.</b> Before Share… can even name someone, you have to invite them to the organisation, they have to accept, make a token with four settings right, and then wait for you to approve the token. GitHub asks organisations to approve every fine-grained token unless they turn that off, and you are the organisation’s only owner. That makes seven steps, three of them yours, for each person.</p>
+  <p><b>Today, with no code:</b> turn off token approval (you, one minute). Claude then invites the seminar and puts each person on the board from the terminal, and you send everyone one message with three links. Each person accepts, makes their token from a link that fills in the settings, and pastes it. That takes them about two minutes, and you do nothing per person.</p>
+  <p><b>Longer term, in code:</b> (A) <b>a look-only link with a passcode.</b> Anyone in the seminar can look at a board with a short board number and the class password, and needs no GitHub account at all. (B) <b>Who has it… does the inviting</b>, organisation included, and writes the message for you. (C) <b>One key, checked:</b> My topics makes the token from a filled-in link and says in plain words what’s wrong with it. (D) Possibly, <b>a link that carries your key to another computer</b>, for Keep on GitHub.</p>
+</div>
+
+<div class="warnbox">
+  <p><b>Something to know first: “can look” isn’t enforced yet.</b> The organisation still gives every member <i>write</i> access to every repository. That is GitHub’s <i>base permission</i>, which <a href="topic-board-sharing-brief.html">the sharing brief</a> said to lower before anyone else joined. So once someone joins, they can open <b>and change every shared board</b>, and each board shows up in their <i>Shared with me</i>, whatever Who has it… says. Step 3 below fixes that, and should be done before anyone is invited only to look.</p>
+</div>
+
+<h2>What it takes to let one person in</h2>
+<table class="chain">
+  <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+  <tr><th>Step</th><th>Who</th><th>Today</th><th>With today’s fix</th><th>With A–C built</th></tr>
+  <tr><td>1 · Join <code>kant-lab-seminar</code></td><td class="yours">you</td><td>invite each by hand on GitHub</td><td class="gone">Claude invites the whole seminar at once</td><td class="gone">Add, in Who has it…, invites them too</td></tr>
+  <tr><td>2 · Accept the invitation</td><td>them</td><td>from the email</td><td>one click, from the link in your message</td><td>the same</td></tr>
+  <tr><td>3 · Make a token</td><td>them</td><td>four settings to get right, from a long how-to</td><td class="gone">a link fills them in. One choice left: <i>All repositories</i></td><td class="gone">the same, and My topics checks the token</td></tr>
+  <tr><td>4 · Approve the token</td><td class="yours">you</td><td>each one, on GitHub</td><td class="gone">gone: approval off</td><td class="gone">gone</td></tr>
+  <tr><td>5 · Paste the token</td><td>them</td><td>into the board page</td><td>the same, once per computer</td><td>the same, or carried by a link (D)</td></tr>
+  <tr><td>6 · Put them on the board</td><td class="yours">you</td><td>Who has it…, once they’ve joined</td><td class="gone">Claude does it once they’ve joined</td><td class="gone">done with step 1, in one Add</td></tr>
+  <tr><td><b>Only to look</b></td><td>them</td><td>all of the above</td><td>all of the above</td><td class="gone"><b>A: board number and passcode, nothing else</b></td></tr>
+</table>
+
+<h2>Right now: the fix for today, no code</h2>
+<ol class="steps">
+  <li><span class="who you">You · 1 min</span> <b>Turn off token approval.</b> On GitHub, open <code>kant-lab-seminar</code> → <i>Settings</i>. In the left sidebar, under <i>Personal access tokens</i>, choose <i>Settings</i>, then the <i>Fine-grained tokens</i> tab. Under <i>Require approval of fine-grained personal access tokens</i>, choose <b>Do not require administrator approval</b>, and <i>Save</i>. GitHub requires approval unless you turn it off, and there is no way to turn it off from the terminal. Turning it off is safe: a token still reaches only what its owner has been let into.</li>
+  <li><span class="who you">You · 30 s</span> <b>Let the terminal manage the organisation.</b> Run <code>gh auth refresh -h github.com -s admin:org</code> in a terminal and approve it in the browser. Your <code>gh</code> login can see the organisation now, but can’t invite people or make teams.</li>
+  <li><span class="who me">Claude · minutes</span> <b>Make “can look” real.</b> Claude makes a team, <i>Kant Lab</i>, gives it <i>Write</i> on <code>queues</code> and on <code>looks</code> (where A keeps the boards shown to the class), and puts @mikrishnan in it. The team comes first, so that nobody loses the queue or their topics file in between. Then Claude lowers the base permission to <b>No permission</b>. From then on, a member sees a board only if it has been shared with them, as GitHub’s reader or writer.</li>
+  <li><span class="who me">Claude · minutes</span> <b>Invite the seminar, in one go.</b> Claude invites each person by GitHub name into <code>kant-lab-seminar</code> and the <i>Kant Lab</i> team, and GitHub emails each of them. Once they have accepted, Claude puts each on your board as <i>can look</i> or <i>can work on it</i> (ask “who has joined?” and “put them on the board”). If Claude added someone before they had joined, GitHub would send a second, separate invitation. The GitHub names the repository already knows are @Benzenberg, @jweirich-globus, @yizu6201, @qianxun-blip, @zelleznick, @Alexynli, @AidanC973, @sophia-wyatt and @mari637-pixel. Anyone else, you name.</li>
+  <li><span class="who you">You · 1 min</span> <b>Send one message</b>, to everyone at once:
+    <div class="msg">
+      <p>You’ve been given the board <i>Verum Unum Bonum</i> in the Logic Portal. Three steps, once:</p>
+      <p><b>1. Accept the invitation:</b> <a href="https://github.com/orgs/kant-lab-seminar/invitation">github.com/orgs/kant-lab-seminar/invitation</a></p>
+      <p><b>2. Make your key:</b> <a href="https://github.com/settings/personal-access-tokens/new?name=Kant+Lab+portal&amp;description=My+topics+and+shared+boards+in+the+Logic+Portal&amp;target_name=kant-lab-seminar&amp;expires_in=366&amp;contents=write">this link</a> fills everything in. Under <i>Repository access</i> choose <b>All repositories</b>, then <i>Generate token</i>, and copy it. It starts <code>github_pat_</code>, and GitHub shows it only once.</p>
+      <p><b>3. Open the board:</b> <a href="https://mikrishnan.github.io/kant-lab/logic-portal/topic-board.html#s=board-transzendentale-einheit-e8wk">the board’s link</a>, paste the key, and tick <i>Remember</i> only on a computer of your own. After that it’s in My topics under <i>Shared with me</i>.</p>
+    </div>
+    <p class="note">The key link, in full: <code>https://github.com/settings/personal-access-tokens/new?name=Kant+Lab+portal&amp;description=My+topics+and+shared+boards+in+the+Logic+Portal&amp;target_name=kant-lab-seminar&amp;expires_in=366&amp;contents=write</code>. For someone who will share boards of their own, add <code>&amp;administration=write</code>. GitHub documents these parameters, but not one for <i>Repository access</i>, so that one click stays. Try the link once yourself before you send it.</p>
+  </li>
+</ol>
+<p class="note"><b>One thing Claude can’t do: make anyone’s token.</b> GitHub has no way for one person to make a token for another, by design. What Claude can take off your hands is everything on the organisation’s side: invitations, approvals (by turning them off), teams, the base permission, putting people on boards and taking them off, and saying who has what.</p>
+
+<h2>Longer term: what would make it easy</h2>
+<div class="cards">
+  <div class="card pick"><span class="verdict yes">Recommended, first</span><h3>A · A look-only link with a passcode</h3>
+    <p>On a shared board, <b>Show it to the class…</b> gives the board a short <b>number</b>, say <i>4827</i>. The board page puts a copy of the board, locked with the class password, in a small public repository of the organisation’s, <code>kant-lab-seminar/looks</code>, and sends it again a few seconds after each save. Anyone opens <code>topic-board.html#look=4827</code>, or types the number into My topics’ <i>Open a board</i>, gives the class password, and sees the board read only: cards, groups, arrows, drawing and annotations, with the passages’ words from the portal, as now.</p>
+    <ul>
+      <li class="plus">No GitHub account, no invitation, no token: “board 4827” can be said aloud in seminar</li>
+      <li class="plus">It reuses what is built: the handouts’ class password (<code>handouts/lock.js</code>), which works the same way for <i>Shown to the class</i>, and the board’s own read-only mode</li>
+      <li class="plus">The sharer’s token already reaches <code>looks</code>: no new token, no new permission</li>
+      <li class="minus">It isn’t live: without a token, GitHub’s file server can be up to five minutes behind. A classroom on one wifi shares GitHub’s 60 untokened requests an hour, so the page mustn’t poll the API</li>
+      <li class="minus">Anyone with the class password can look at any board given a number. <b>Stop showing it</b> takes the copy away, but the repository’s history keeps the old copies, still locked</li>
+    </ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended</span><h3>B · Who has it… does the inviting</h3>
+    <p>For an owner of the organisation, <b>Add</b> takes any GitHub name. If that person isn’t in <code>kant-lab-seminar</code> yet, the page invites them to it and to the <i>Kant Lab</i> team, and puts them on the board once they’ve joined. Their row says <i>invited, not joined yet</i> until then. <b>Copy the invitation</b> gives the three-link message above, with this board’s name and address in it. Someone who isn’t an owner is told who can invite.</p>
+    <ul>
+      <li class="plus">Steps 1 and 6 become one Add, and nobody needs to know the organisation exists</li>
+      <li class="minus">The owner’s token needs <i>Members: Read and write</i>, an organisation permission, to invite</li>
+    </ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended</span><h3>C · One key, checked</h3>
+    <p>My topics gets <b>Your GitHub key</b>: the filled-in link, a box to paste the token into, and a check that says in plain words what’s missing. It might be an invitation not yet accepted, a token made for your own account, only <code>queues</code> chosen instead of all repositories, no <i>Administration</i> to share with, or a token about to run out (GitHub sends the expiry date with each answer). A board that asks for a token links there instead of to the README.</p>
+    <ul>
+      <li class="plus">The errors people hit now (“can’t reach”, a 404) each come with what to do about them</li>
+      <li class="plus">Keep on GitHub, the boards and ☆ Topic already use the same token. This makes it one thing to get right, once</li>
+      <li class="minus">The queue is a study’s page and keeps its own setup: a change to the portal never touches a study. The portal goes on accepting the queue’s token, as it does now</li>
+    </ul></div>
+  <div class="card"><span class="verdict meh">Possible, for Keep on GitHub</span><h3>D · A link that brings your key to another computer</h3>
+    <p>GitHub shows a token only once, so on a second computer people make a new one. <b>Bring to another computer…</b>, in My topics, would show a link and a QR code that carry the token, locked with your Keep on GitHub passphrase. You open it on the iPad, type the passphrase, and the token and your topics are both there.</p>
+    <ul>
+      <li class="plus">A token made once lasts the year, on every computer</li>
+      <li class="minus">The link is as safe as the passphrase, the same as the topics file. It belongs in a message to yourself, not anywhere public</li>
+    </ul></div>
+  <div class="card"><span class="verdict no">Ruled out</span><h3>“Sign in with GitHub”</h3>
+    <ul>
+      <li class="minus">GitHub’s sign-in can’t be finished from a static page: its token endpoints don’t answer pages on other sites, and the app’s secret can’t be published. It needs a server, and the lab has none on purpose</li>
+    </ul></div>
+  <div class="card"><span class="verdict no">Ruled out</span><h3>Classic tokens</h3>
+    <ul>
+      <li class="minus">One checkbox (<i>repo</i>), but the token then reaches every private repository its owner has anywhere, not just the seminar’s. Not something to ask of participants</li>
+    </ul></div>
+</div>
+<p class="note">Keep on GitHub’s passphrase stays, even with the base permission lowered. The organisation’s owners, you today, can always read every repository in it, and the passphrase is what keeps a person’s topics from them.</p>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li><b>Today: lower the base permission</b>, with the <i>Kant Lab</i> team for <code>queues</code>, so that “can look” means it (recommended)? Or leave it, and let everyone you invite change every shared board?</li>
+    <li><b>Who to invite now:</b> the nine GitHub names above, or only the people you name? And who gets <i>can look</i> and who <i>can work on it</i> on <i>Verum Unum Bonum</i>?</li>
+    <li><b>A’s passcode:</b> the class password (recommended: nothing new to tell anyone), a passcode for each board (a short one keeps out casual eyes, not a determined guesser, since the locked copy is public), or a key carried in the link itself, so that anyone with the link can look?</li>
+    <li><b>What A shows:</b> the board and its annotations, with the drawing but without the photographs (recommended, to keep the copy small)? Or the photographs too?</li>
+    <li><b>The key’s lifetime</b> in the filled-in link: a year (366 days, the most GitHub allows, recommended), or the end of term?</li>
+  </ol>
+</div>
+
+<h2>For the sessions that do it</h2>
+<div class="tech">
+<ul>
+  <li><b>Today’s fix</b> is terminal work, after steps 1 and 2. Check each step’s answer before the next:
+<pre><span class="c"># the team first, so that nobody loses queues</span>
+gh api orgs/kant-lab-seminar/teams -f name='Kant Lab' -f privacy=closed
+gh api -X PUT orgs/kant-lab-seminar/teams/kant-lab/repos/kant-lab-seminar/queues -f permission=push
+gh api -X PUT orgs/kant-lab-seminar/teams/kant-lab/repos/kant-lab-seminar/looks -f permission=push   <span class="c"># A: boards shown to the class</span>
+gh api -X PUT orgs/kant-lab-seminar/teams/kant-lab/memberships/mikrishnan -f role=member
+<span class="c"># then the base permission</span>
+gh api -X PATCH orgs/kant-lab-seminar -f default_repository_permission=none
+<span class="c"># each person: into the organisation and the team</span>
+gh api orgs/kant-lab-seminar/invitations -F invitee_id=&lt;their id&gt; -F 'team_ids[]=&lt;the team’s id&gt;'
+<span class="c"># once they have joined: onto the board, pull to look, push to work on it</span>
+gh api -X PUT repos/kant-lab-seminar/board-transzendentale-einheit-e8wk/collaborators/&lt;name&gt; -f permission=pull</pre></li>
+  <li><b>A</b>: one session. Make <code>kant-lab-seminar/looks</code> (public, <i>Kant Lab</i> with <i>Write</i>). In <code>topic-board.html</code>, add <i>Show it to the class…</i> beside Who has it…, which writes <code>looks/&lt;number&gt;.json</code> as <code>{ kind, v, iv, ct }</code>, sealed with <code>KANTLAB_LOCK</code>, and a <code>#look=</code> mode that opens it with the board’s existing read-only rendering. Read through <code>raw.githubusercontent.com</code>, and use the API only for an explicit <i>Check now</i>. Copy the handout tray’s class-copy code (<code>handout-tray.js</code>, “The class’s copy”) rather than sharing it. A passcode for each board, if chosen, needs a derivation with its own salt, not <code>lock.js</code>’s.</li>
+  <li><b>B</b> and <b>C</b>: one session together, in <code>topic-board.html</code>’s share dialog and <code>topics.js</code>. Work out which signals GitHub’s answers actually give (404 against 403, <code>X-Accepted-GitHub-Permissions</code>, <code>GitHub-Authentication-Token-Expiration</code>) before promising a message for each case.</li>
+  <li><b>In passing:</b> <i>Shared with me</i> takes a board’s name from its repository’s description, which still says <i>Transzendentale Einheit</i>. Renaming a shared topic should update the description too.</li>
+  <li><b>READMEs:</b> the portal’s <i>Sharing a board</i> and <i>Keep on GitHub</i>, and the queue’s <i>Joining, once</i> for the filled-in link. Testing B needs a second GitHub account, as the sharing brief said.</li>
+</ul>
+</div>
+
+<p class="note"><b>Effort:</b> today’s fix takes about ten minutes, your two steps included. A is one session, and B and C together another, D half of one. <b>A is built</b> (18 November), on the branch <code>board-look-only-link</code>, with <code>kant-lab-seminar/looks</code> made. Today’s fix and B–D are not done yet.</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — getting a board into a handout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  p { margin:0 0 8px; }
+  a { color:var(--accent); }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  pre { font-family: Menlo, monospace; font-size: 12px; line-height:1.5; background:var(--card); border:1px solid var(--rule); padding:10px 12px; margin:6px 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  pre .c { color:var(--faded); }
+  table { width:100%; border-collapse:collapse; font-size:15px; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+  table.chain col.c1 { width:19%; } table.chain col.c2 { width:31%; } table.chain col.c3 { width:24%; } table.chain col.c4 { width:26%; }
+  td.gone { color:var(--auto); } td.yours { color:var(--warn); }
+  .cards { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card p { font-size:15px; margin:0 0 6px; } .card p:last-child { margin:0; }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  ol.steps { margin:0; padding-left:22px; font-size:15.5px; } ol.steps > li { margin:0 0 8px; }
+  .warnbox { background:var(--warntint); border:1px solid #d9b7aa; border-left:5px solid var(--warn); padding:10px 16px; margin:12px 0 0; font-size:15.5px; }
+  .warnbox p:last-child { margin:0; }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  .two { display:grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap:16px; align-items:start; }
+
+  /* The mock-ups: the board's own look */
+  .mock { background:#fff; border:1px solid var(--rule); box-shadow:0 2px 8px rgba(60,40,20,.12); font-size:14.5px; }
+  .mock .mh { font:600 12px/1 Cinzel, Georgia, serif; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 14px 8px; border-bottom:1px solid var(--rule); }
+  .mock .mb { padding:10px 14px 12px; }
+  .mock .row { display:flex; gap:8px; align-items:baseline; margin:0 0 6px; flex-wrap:wrap; }
+  .mock .k { color:var(--faded); font-size:12.5px; min-width:44px; }
+  .mock .opt { white-space:nowrap; } .mock .opt.on { color:var(--accent); font-weight:600; }
+  .mock .opt::before { content:"○ "; color:var(--faded); } .mock .opt.on::before { content:"● "; color:var(--accent); }
+  .mock .tick::before { content:"☑ "; color:var(--accent); } .mock .untick::before { content:"☐ "; color:var(--faded); }
+  .mock .tick, .mock .untick { white-space:nowrap; margin-right:10px; font-size:13.5px; }
+  .mock .list { border:1px solid var(--rule); background:var(--card); margin:8px 0; max-height:none; }
+  .mock .li { display:flex; gap:7px; padding:4px 8px; border-bottom:1px solid #eee3cc; align-items:baseline; }
+  .mock .li:last-child { border-bottom:0; }
+  .mock .li .g { color:var(--faded); cursor:grab; }
+  .mock .li .bx { color:var(--accent); } .mock .li.off .bx { color:var(--faded); } .mock .li.off { color:var(--faded); }
+  .mock .li .cite { font-weight:600; white-space:nowrap; } .mock .li .w { color:var(--soft); font-style:italic; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:1; }
+  .mock .li .tag { font-size:11.5px; border:1px solid var(--rule); border-radius:8px; padding:0 6px; color:var(--faded); white-space:nowrap; }
+  .mock .li .tag.lab { color:var(--accent); border-color:var(--accent); }
+  .mock .li.hd { background:var(--tint); font:600 11.5px/1.6 Cinzel, Georgia, serif; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+  .mock .li.nt .w { font-style:normal; color:var(--ink); }
+  .mock .left { color:var(--faded); font-size:13px; margin:4px 0 10px; }
+  .mock .btns { display:flex; gap:8px; align-items:center; }
+  .mock .btn { border:1px solid var(--accent); color:var(--accent); background:#fff; padding:3px 10px; border-radius:3px; font-size:13.5px; }
+  .mock .btn.solid { background:var(--accent); color:#fff; }
+  .mock .lk { color:var(--accent); text-decoration:underline; font-size:13.5px; }
+  .side .sec { font-size:11.5px; color:var(--faded); text-transform:uppercase; letter-spacing:.06em; margin:8px 0 2px; }
+  .side .q { font-size:14px; border-left:3px solid var(--tint); padding-left:8px; margin:2px 0 8px; }
+  .side .toast { margin-top:10px; background:var(--ink); color:#f5efe0; padding:7px 10px; font-size:13px; border-radius:3px; }
+  .side .toast u { color:#e9dcc0; }
+  @media print { body { background:#fff; font-size:16px; } .page { padding:12px 18px; } h2 { break-after:avoid; } .cards, pre, .decide, .card, tr, li, .warnbox, .mock, .two { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Getting a board into a handout</h1>
+<p class="sub">Executive brief · 18 November 2026 · for the topic boards (<code>logic-portal/topic-board.html</code>) and the handout tray (<code>logic-portal/handout-tray.js</code>) of the Logic Portal · why it is slow now, a way round it until it is fixed, and a bridge from the board to the tray</p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>It is slow because the board and the handout tray know nothing of each other.</b> Nothing on a board can be sent to a handout. The only way across is one passage at a time, through the portal beside the board: click the card, find its passage under <i>Reading</i>, and press <i>+ Handout</i> there. Then everything else the board knew has to be redone in the tray by hand. That means the words the card quotes, since the tray takes the whole passage. It also means the card’s heading, the groups as section headings, the notes and questions, and the order.</p>
+  <p><b>Recommended: one bridge, going one way, built in two steps.</b> (A) <b>+ Handout on a card.</b> A button in the card’s side sends the card as it stands: just the words it quotes, cited by their own pages, with its heading as the label. It works for several selected cards too. (B) <b>To a handout…</b> for the whole board, one view, one group or a selection. It shows a list in the board’s reading order, with each group as a section heading and the notes and questions in their places. You untick what students shouldn’t get and send the rest to a new handout named after the topic. Either way the handout is a copy. You make it ready for class in the tray as you do now, and the board is never changed.</p>
+  <p><b>What it takes:</b> one new function in the tray, which the board calls through the portal beside it. The tray stays the only thing that writes handouts, so the English, the class password and Undo all work as they do now. A takes one session, about 200 lines, and B a second, about 250. All of it is inside <code>logic-portal/</code>, which needs no approval.</p>
+</div>
+
+<h2>What crosses today, and what would</h2>
+<table class="chain">
+  <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+  <tr><th>On the board</th><th>Today, by hand</th><th>With A · + Handout on a card</th><th>With B · To a handout…</th></tr>
+  <tr><td>The passage</td><td class="yours">click the card, open <i>Reading</i>, press <i>+ Handout</i> on the passage there</td><td class="gone">one button in the card’s side</td><td class="gone">ticked in the list</td></tr>
+  <tr><td>The words the card quotes, if not the whole passage</td><td class="yours">the whole passage comes. Select the words again in the reader (one passage at most). For a stretch over several passages, add each one, <i>Join</i> them, and ✂ cut both ends</td><td class="gone">just the words the card quotes, cited by their pages, <i>AA 24:882</i> rather than <i>AA 24:880–885</i></td><td class="gone">the same</td></tr>
+  <tr><td>The card’s heading</td><td class="yours">typed again as the label</td><td class="gone">the label</td><td class="gone">the same</td></tr>
+  <tr><td>A group</td><td class="yours">a section heading typed, its passages dragged under it</td><td>goes where the tray is collecting, as now</td><td class="gone">a section heading, named as the group is</td></tr>
+  <tr><td>A passage in two groups</td><td class="yours">added, then <i>⧉ Show it twice…</i></td><td>sent from each card on its own</td><td class="gone">two linked copies, <i>⧉ shown twice</i></td></tr>
+  <tr><td>Notes and questions</td><td class="yours">typed again with <i>+ Note</i></td><td class="gone">+ Handout on a note or question card</td><td class="gone">notes, in their places. A question’s note is titled <i>Question</i></td></tr>
+  <tr><td>Your note on a passage</td><td>copied by hand, if wanted</td><td>left behind unless ticked</td><td>the same</td></tr>
+  <tr><td>The order</td><td class="yours">dragged into order in the tray</td><td>the order you send them in</td><td class="gone">the board’s reading order, which you can change in the list before sending</td></tr>
+  <tr><td>The English</td><td>comes</td><td>comes</td><td>comes</td></tr>
+  <tr><td>Tables, parallels, echoes, annotations, arrows, drawing</td><td>nothing</td><td>nothing</td><td>nothing yet, and the list says so (C and D below)</td></tr>
+</table>
+<p class="note">For a board of 25 cards in four groups, today’s column comes to four or five steps a card, and more than a dozen for a card that quotes a stretch. On top of that come four headings typed and the whole order rebuilt. The board’s side shows either the portal or the board’s own tabs, never both, so most of it is done with the handout out of sight.</p>
+
+<h2>What it would look like</h2>
+<div class="two">
+  <div class="mock">
+    <div class="mh">To a handout · Nihil negativum</div>
+    <div class="mb">
+      <div class="row"><span class="k">Send</span><span class="opt on">the whole board</span><span class="opt">this view</span><span class="opt">the 6 selected</span></div>
+      <div class="row"><span class="k">Into</span><span class="opt on">a new handout, “Nihil negativum”</span><span class="opt">“Week 9”, the one on screen ▾</span></div>
+      <div class="row"><span class="k">With</span><span class="tick">notes and questions</span><span class="untick">your notes on the passages</span></div>
+      <div class="list">
+        <div class="li nt"><span class="g">⠿</span><span class="bx">☑</span><span class="w">Note: What does each author mean by “nothing”?</span></div>
+        <div class="li hd"><span class="g">⠿</span>Nihil negativum</div>
+        <div class="li"><span class="g">⠿</span><span class="bx">☑</span><span class="cite">Baumgarten § 7</span><span class="w">Nihil negativum, cf. §. 54, irrepraesentabile, impossibile…</span></div>
+        <div class="li"><span class="g">⠿</span><span class="bx">☑</span><span class="cite">R 3711 · AA 17:252</span><span class="w">Nihil negativum ist gantz und gar nichts…</span><span class="tag lab">the definition</span></div>
+        <div class="li"><span class="g">⠿</span><span class="bx">☑</span><span class="cite">KrV A 292 / B 348</span><span class="w">Leerer Gegenstand ohne Begriff…</span><span class="tag">part of the passage</span></div>
+        <div class="li hd"><span class="g">⠿</span>Nihil privativum</div>
+        <div class="li"><span class="g">⠿</span><span class="bx">☑</span><span class="cite">R 3711 · AA 17:252</span><span class="w">Nihil negativum ist gantz und gar nichts…</span><span class="tag">⧉ also in Nihil negativum</span></div>
+        <div class="li"><span class="g">⠿</span><span class="bx">☑</span><span class="cite">KrV A 291 / B 347</span><span class="w">Realität ist Etwas, Negation ist Nichts…</span></div>
+        <div class="li"><span class="g">⠿</span><span class="bx">☑</span><span class="cite">Negative Größen · AA 2:172</span><span class="w">Die Folge davon ist auch Nichts, aber in einem andern Verstande…</span><span class="tag">part of the passage</span></div>
+        <div class="li nt off"><span class="g">⠿</span><span class="bx">☐</span><span class="w">Question: does Kant ever call the privative “absurd”?</span></div>
+      </div>
+      <div class="left">Not sent: 1 table and 3 parallels, which a handout can’t hold yet; arrows, annotations and drawing.</div>
+      <div class="btns"><span class="btn solid">Send 6 passages, 2 headings, 1 note</span><span class="lk">Cancel</span></div>
+    </div>
+  </div>
+  <div class="mock side">
+    <div class="mh">A passage card’s side</div>
+    <div class="mb">
+      <div class="sec">The words this card quotes</div>
+      <div class="q">“Leerer Gegenstand ohne Begriff …”</div>
+      <div class="btns"><span class="btn">+ Handout</span><span class="lk">▾ where</span></div>
+      <div class="note" style="margin-top:6px">Sends the card as it stands: these words, cited by their pages, its heading as the label. With several cards selected, it reads <i>+ Handout, these 6</i>.</div>
+      <div class="toast">Sent to “Week 9”, at the end of “Part two”. &nbsp;<u>Undo</u> &nbsp;<u>Open the handout</u></div>
+    </div>
+  </div>
+</div>
+
+<h2>Until it’s built: a way round</h2>
+<ol class="steps">
+  <li><b>Put the handout beside the board.</b> Open the portal full size in a second window (the board’s <i>open it full size ↗</i>), give the class password, and open the handout. Tick <i>Remember on this computer</i> if the computer is your own, so that the portal beside the board doesn’t ask for the password again.</li>
+  <li><b>Type the section headings first</b>, one for each group, and press <b>Add passages here</b> on the first.</li>
+  <li><b>Click through that group’s cards.</b> For each card, press <i>+ Handout</i> on its passage under <i>Reading</i>. Each passage lands at the end of that section in the order you click, and shows up in the other window at once, since the two windows share the handouts.</li>
+  <li><b>Then the next heading’s Add passages here</b>, and so on. The cuts, labels and notes are still done afterwards, in the tray.</li>
+</ol>
+<p class="note">This saves you the headings and the order. It doesn’t save the stretches, the labels or the notes, which is most of what A and B are for.</p>
+
+<h2>The options</h2>
+<div class="cards">
+  <div class="card pick"><span class="verdict yes">Recommended, first</span><h3>A · + Handout on a card</h3>
+    <p>In the side of a passage card, a note or a question, and in the side of several cards selected. It sends what is selected to the handout on screen. It goes where the tray is collecting already, under a note or into a section, and otherwise to the end. <b>▾ where</b> beside it offers the tray’s own choices: the end of a section, or a new heading. A toast says where it went, with <i>Undo</i> and <i>Open the handout</i>.</p>
+    <ul>
+      <li class="plus">It fixes the worst of it, the stretches and the labels, with a small change</li>
+      <li class="plus">It works the way the tray’s <i>+ Handout</i> already works, so there is nothing new to learn</li>
+      <li class="minus">The groups and the order are still yours to build: one card, or one selection, at a time</li>
+    </ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended, second</span><h3>B · To a handout… for the board</h3>
+    <p>In the board’s top bar, beside <i>Export</i>, and in a group’s side, for that group alone. It shows the list in the mock-up above, in the board’s reading order. The cards outside any group come first. Then each group follows, ordered as its frames stand (row by row, left to right), and inside a group the cards are read top to bottom, then left to right. Cards hidden in the view shown are left out. Drag a line to change the order, untick what students shouldn’t get, and send.</p>
+    <ul>
+      <li class="plus">A board becomes a first draft of a handout in one step, already divided into sections</li>
+      <li class="plus">A passage in two groups becomes two linked copies, as <i>⧉ Show it twice</i> makes them, so a label or a cut made in one shows in both</li>
+      <li class="minus">Reading order on a two-dimensional board is a guess at what you meant, so the list shows it before anything is sent</li>
+    </ul></div>
+  <div class="card"><span class="verdict meh">Possible, later</span><h3>C · A table as a table in the handout</h3>
+    <p>The tray has no table yet, so a board’s tables are left out and the list says so. For now, <i>Copy the table</i> on the board pastes into the handout’s Word file. Building C means a table in the tray: drawn on the Handouts page and in Class view, and written out in Word, the PDF and the Handout tool’s text, with each passage in a cell as its citation.</p>
+    <ul>
+      <li class="plus">A synopsis, such as the kinds of nothing by author, is often exactly what a handout wants</li>
+      <li class="minus">About 250 lines in the tray, and it depends on whether Maya’s Handout tool has a markup for tables</li>
+    </ul></div>
+  <div class="card"><span class="verdict meh">Possible, later</span><h3>D · Parallels into the handout</h3>
+    <p>As <a href="board-parallels-compiling-brief.html">the brief on compiling parallels</a> proposed (its 9): a parallel becomes a note named with its letter, <i>(a) nihil negativum · same term</i>, and its places become excerpts under that note. Or, more simply, a parallel’s words are underlined in each passage already sent.</p>
+    <ul>
+      <li class="plus">The comparison you made on the board reaches the class as you made it</li>
+      <li class="minus">The tray has one colour of highlight and no letters. A handout with several parallels needs the note form</li>
+    </ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>The board writing the handouts itself</h3>
+    <ul>
+      <li class="minus">It would mean two pages writing one store. The board would have to learn the tray’s shapes for English, cuts, joins and linked copies, and keep them in step as the tray changes</li>
+      <li class="minus">It would go round the class password, which only the tray checks</li>
+    </ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>A handout that follows the board</h3>
+    <ul>
+      <li class="minus">A handout gets cut, marked, labelled and reordered for class. Following the board’s later changes would undo that work, or fight with it</li>
+      <li class="minus">What you send is a copy, dated by the tray like anything added. To send again after the board has changed, send to a new handout, or tick only what is new</li>
+    </ul></div>
+</div>
+
+<h2>How a stretch comes across</h2>
+<p>This is the one real design question. A card can quote part of a passage, or a stretch running over several passages in a row (<i>Change what it quotes</i>). The tray already has a way to hold each of these, so nothing new is needed in the handout, only a choice between two ways of holding them:</p>
+<div class="cards">
+  <div class="card pick"><span class="verdict yes">Recommended</span><h3>The passages whole, the rest left out</h3>
+    <p>The card’s passage comes whole, or its passages come joined as <i>Join with the next passage</i> joins them, with everything outside the stretch ✂ left out. Students see <i>[…]</i> where words were left out. On the Handouts page the words stay, struck through, and a click puts them back. The citation is the stretch’s own pages.</p>
+    <ul>
+      <li class="plus">One way of doing it, for one passage or for several</li>
+      <li class="plus">The words around the stretch are there to put back, which is often wanted in class</li>
+      <li class="plus">The English follows the cuts clause by clause, as it does for any cut now</li>
+    </ul></div>
+  <div class="card"><span class="verdict meh">Possible</span><h3>The words alone, as an excerpt</h3>
+    <p>As the tray’s <i>+ Add these words to handout</i> does: just the words, with the same sentences of the English beside them.</p>
+    <ul>
+      <li class="plus">Shorter on the Handouts page, with no struck-through words to look past</li>
+      <li class="minus">It only works within one passage: the tray can’t join excerpts. So a stretch over several passages would still need the first way, and the two would look different in one handout</li>
+    </ul></div>
+</div>
+<p class="note">Words kept from the English, which My topics allows, come as the tray brings English words whose German it can’t match: the English alone, marked so. Nothing is dropped without being reported: a passage whose address the portal no longer knows stays in the list, unticked, with the reason given.</p>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li><b>Order of work:</b> A first, then B (recommended), or both in one longer session?</li>
+    <li><b>Where B sends:</b> to a new handout named after the topic (recommended, so that nothing lands in the middle of a handout already in use), or to the handout on screen?</li>
+    <li><b>A stretch:</b> the passages whole with the rest left out (recommended), or the words alone as an excerpt where the stretch is inside one passage?</li>
+    <li><b>Your notes on the passages:</b> left behind unless ticked (recommended, since a handout’s notes reach the students), or brought along by default?</li>
+    <li><b>Who can send:</b> anyone who can open the board, including someone only looking at it or looking at a board shown to the class, since it only copies and the handout still needs the class password (recommended)? Or only the board’s owner and those who can work on it?</li>
+    <li><b>Tables and parallels:</b> are C and D worth building? For C, does Maya’s Handout tool have a markup for tables?</li>
+  </ol>
+</div>
+
+<h2>For the sessions that build it</h2>
+<div class="tech">
+<ul>
+  <li><b>The tray’s side: one function, both steps.</b> Add <code>receive(packet, opts)</code> to <code>window.HANDOUTS</code> in <code>handout-tray.js</code>. The board knows nothing of the tray’s shapes. It hands over a plain list, and the tray builds every item with its own code:
+<pre>HANDOUTS.receive({
+  name: 'Nihil negativum',                <span class="c">// for a new handout; omitted: the one on screen</span>
+  from: 'board of “Nihil negativum”, 18 November 2026',   <span class="c">// kept with a new handout: what it was made from, and when</span>
+  items: [
+    { kind: 'note', title: '', text: 'What does each author mean by “nothing”?' },
+    { kind: 'heading', text: 'Nihil negativum' },
+    { kind: 'passage', from: ['baumgarten:p7', 0], to: ['baumgarten:p7', 412],
+      cite: '§ 7', label: '', note: '', link: 'g-…' },   <span class="c">// link: the same on each card of one passage</span>
+    { kind: 'note', title: 'Question', text: '…' },
+  ] }, { into: 'new' | 'current', at: { section: id } | { newHeading: '…' } | null })
+<span class="c">// → { added: [ids], skipped: [{ item, why }] }, for the board's toast, its Undo and the list</span></pre>
+    For each passage, the function runs <code>itemFor</code> on each passage the stretch covers, so that the author, work, date and English come as they do now. A stretch over several passages is joined as <code>joinNext</code> joins two. Make <code>joinNext</code>’s building step a helper of its own and call it from both. The words outside <code>[from, to]</code> are left out with <code>addCut(it, 'text', …)</code>, placed against the words as the card draws them, exactly as <i>✂ Leave out</i> places them. <code>pairCuts</code> then carries the cuts into the English, as it does for any cut. Copies sharing a <code>link</code> become the tray’s linked copies. The function calls <code>gate()</code> first, skips what the handout already has as it would be sent and says so (compare the address <i>and</i> the stretch’s edges: <code>has()</code> alone would also turn away a second stretch of the same passage), and makes one <code>save()</code> and one Undo for the lot. Handout mode needn’t be on.</li>
+  <li><b>The class password, once, in the board.</b> <code>topic-board.html</code> already loads <code>handouts/lock.js</code> and has a lock dialog for boards shown to the class. Ask for the password there, then unlock the portal frame’s own <code>KANTLAB_LOCK</code> with it. The frame is on the same origin, so the board can call it. That way the password is typed once, on the board, and not in the narrow side. <i>Remember on this computer</i> works as it does in the tray.</li>
+  <li><b>The board’s side.</b> For A: <i>+ Handout</i> in the side of a passage card, a note and a question, and in the side of a selection, calling <code>FW.HANDOUTS.receive</code> with <code>into: 'current'</code>. For each passage card, take the stretch from <code>stretchNow(it)</code> and the label from the card’s heading. On a shared board, the passage’s note is the note on the board; your own note is the one from My topics. For B: <i>To a handout…</i> in the top bar and in a group’s side, with the list in the mock-up. The reading order puts ungrouped cards first, because in the tray everything after a heading belongs to its section. Groups go by their frame’s top-left corner, row by row; cards inside a group go by <code>y</code>, then <code>x</code>, with rows about half a card deep. Use the positions of the view shown, and leave out cards hidden in it.</li>
+  <li><b>Open the handout:</b> the toast’s button opens the portal full size at the Handouts page, which needs a small <code>#handouts</code> address in <code>index.html</code> that calls <code>openPage</code>. It has none today.</li>
+  <li><b>Two windows:</b> the tray already reloads its store when another tab changes it (its <code>storage</code> listener), so a Handouts page open in another window shows what was sent at once, and nothing is written over.</li>
+  <li><b>Checking it:</b> a syntax check of both files (see <code>CLAUDE.md</code> for the engines). Then click through, on a board with two groups, a card cut to part of a passage, one stretch over two passages, one passage in two groups, a note and a question. Look at the Handouts page, Class view (the cuts as …), the Word and PDF exports, Undo, sending the same cards twice, and the console. Do it once with the password remembered and once without.</li>
+  <li><b>README:</b> a few lines under <i>A board for a topic</i>, and one under <i>Handouts</i> (<i>Add a passage</i>).</li>
+</ul>
+</div>
+
+<p class="note"><b>Effort:</b> A is one session: about 120 lines in the tray, for <code>receive</code> and the join helper, and about 80 in the board. B is a second session, about 250 lines in the board, for the list and the order. C is about 250 lines in the tray, and D about 100. <b>A and B are built</b> (18 November). A, + Handout on a card, is merged (pull request 163). B, To a handout… under Board ▾ and in a group’s side, is merged too (pull request 169, 24 November). Both take the recommended answers to decisions 2 to 5. C and D are not built. This was read against the portal as it stands on 18 November 2026: <code>main</code> as of pull request 156, plus the look-only link on the branch <code>board-look-only-link</code>.</p>
+
+</div>
+</body>
+</html>
