@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — collaboration without tokens</title>
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --ink:#2b2118; --soft:#5a4a3a; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 900px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 24px/1.2 Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:28px 0 10px; font:600 13px/1 Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  h3.run { margin:18px 0 6px; font:600 16px/1.25 Georgia, serif; color:var(--accent); }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p { margin:0 0 6px; } .bottom p:last-child { margin:0; }
+  svg text { font-family: Georgia, serif; }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .card .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 3px; }
+  .plus::marker { content: "+  "; color: var(--auto); } .minus::marker { content: "–  "; color: var(--warn); }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:13px; letter-spacing:.06em; text-transform:uppercase; }
+  td.gone { color:var(--auto); } td.pain { color:var(--warn); }
+  .who { font-size:14px; color:var(--soft); }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  pre { background:var(--card); border:1px solid var(--rule); border-left:3px solid var(--accent); padding:10px 14px; overflow-x:auto; font:13px/1.5 Menlo, monospace; }
+  pre .cm { color:var(--soft); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .box { background:var(--card); border:1px solid var(--rule); padding:12px 16px; }
+  .box h3 { margin:0 0 6px; font:600 15px/1.2 Georgia, serif; color:var(--accent); }
+  .box ul { margin:0; padding-left:18px; font-size:15.5px; } .box li { margin:0 0 4px; }
+  .ask { background:var(--warntint); border:1px solid var(--warn); padding:12px 16px; }
+  .ask ol { margin:6px 0 0; padding-left:22px; } .ask li { margin:0 0 6px; }
+  .cap { font-size:13.5px; color:var(--soft); margin:2px 0 0; }
+  .foot { margin-top:24px; font-size:13.5px; color:var(--soft); border-top:1px solid var(--rule); padding-top:10px; }
+  @media print { body { background:#fff; } .page { max-width:none; padding:0 10mm; } h2 { break-after:avoid; } .cards, .two, table, pre, svg { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Collaboration without tokens</h1>
+  <p class="sub">Executive brief · 15 December 2026 · for the Logic Portal’s My topics, topic boards, handout tray and the kinds-of-nothing queue · how the seminar could sign in, share, show and work together with nobody ever making a fine-grained token</p>
+
+  <h2>Bottom line</h2>
+  <div class="bottom">
+    <p><b>The token is the whole problem, and it can go.</b> Every tool that saves anything — My topics, the boards, the handouts’ class copy, the queue — asks each person for a fine-grained token: seven steps, four settings to get right, and your approval on each one. That is why nobody but you is using them. No amount of better wording fixes it, because the work is GitHub’s, not the portal’s.</p>
+    <p><b>Recommended: one small relay, and then “Sign in with GitHub”.</b> The sharing brief ruled that sign-in out, for two reasons: GitHub’s token endpoints will not answer a page on another site, and an app’s secret cannot be published. <i>Both objections are the same objection — no server.</i> A relay of about 150 lines on Cloudflare’s free plan is that server. With it, joining is one click: press <b>Sign in with GitHub</b>, approve once, and you are in, on every tool, on every computer. No settings, no approval, nothing to copy, nothing to expire.</p>
+    <p><b>Three doors, by what the person has.</b> Signed in with GitHub: read and write, with GitHub proving who they are. The class password: look and annotate, no account at all. A plain link: look only, nothing to type. The same board, three ways in.</p>
+    <p><b>The portal barely changes.</b> Every GitHub call in the portal already goes through one constant and a single wrapper function — <b>four authenticated call sites in 12,000 lines</b>. Point the constant at the relay, drop the token header, and the existing saving, polling and merging code works unchanged. About 250 lines in the portal, plus the relay itself.</p>
+  </div>
+
+  <h2>Why it is a nightmare now</h2>
+  <p>What one person must do before they can save a single card, and what is left with the relay:</p>
+  <table>
+    <colgroup><col style="width:5%"><col style="width:13%"><col style="width:46%"><col style="width:36%"></colgroup>
+    <thead><tr><th>#</th><th>Who</th><th>Today</th><th>With the relay</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="who">you</td><td>Invite them to <code>kant-lab-seminar</code> by hand</td><td class="gone">Gone — the relay decides who may write, from a list you keep</td></tr>
+      <tr><td>2</td><td class="who">them</td><td>Find the email, accept the invitation</td><td class="gone">Gone</td></tr>
+      <tr><td>3</td><td class="who">them</td><td class="pain">Make a fine-grained token: resource owner, repository access, <i>Contents: read and write</i>, expiry — four settings, from a long how-to</td><td class="gone">Gone. They press <b>Sign in with GitHub</b> and approve one screen</td></tr>
+      <tr><td>4</td><td class="who">you</td><td class="pain">Approve their token, one at a time, on GitHub</td><td class="gone">Gone</td></tr>
+      <tr><td>5</td><td class="who">them</td><td>Copy the token, paste it into the page — again on every computer they use</td><td class="gone">Gone. Signing in on the iPad is the same one click</td></tr>
+      <tr><td>6</td><td class="who">you</td><td>Add them to the board</td><td>One <b>Add</b> in <i>Who has it…</i>, or they are in the seminar list already</td></tr>
+      <tr><td>7</td><td class="who">them</td><td class="pain">In a year, the token expires and it all starts again</td><td class="gone">Gone — nothing expires that a person has to renew</td></tr>
+      <tr><td>—</td><td class="who">a guest</td><td class="pain">All of the above, or they see nothing</td><td>The class password, or a plain link. No account</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">Rows 3, 4, 5 and 7 are the ones people actually fail at. All four are GitHub’s doing, and all four are the relay’s to absorb.</p>
+
+  <h2>What a relay changes</h2>
+  <p>A static page cannot keep a secret: anything it holds, its reader holds. That single fact is behind every awkward thing in the briefs so far — the per-person tokens, the passphrase on your topics file, the class password on the handouts, and “Sign in with GitHub” being ruled out. A relay is a place to keep a secret, and once there is one, the awkwardness unwinds:</p>
+  <table>
+    <colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>
+    <thead><tr><th>What the briefs said</th><th>Why</th><th>With a relay</th></tr></thead>
+    <tbody>
+      <tr><td>“Sign in with GitHub” is ruled out</td><td>Its endpoints refuse pages on other sites, and the app’s secret can’t be published</td><td class="gone">The relay holds the secret and makes the call. Sign-in works, and is the easiest way in</td></tr>
+      <tr><td>Everyone needs their own token</td><td>Only a token can write, and the page can’t hold a shared one</td><td class="gone">The relay holds one credential and writes on everyone’s behalf, after checking who they are</td></tr>
+      <tr><td>Lower the organisation’s base permission, make a team, turn off token approval</td><td>GitHub is the only thing that can tell a reader from a writer</td><td class="gone">The relay enforces roles per board. GitHub never sees the participants at all</td></tr>
+      <tr><td>Asking every 5 seconds is 720 requests an hour <i>per open board</i></td><td>Every browser asks GitHub separately</td><td class="gone">The relay asks GitHub once and answers everyone. Ten people cost what one costs</td></tr>
+      <tr><td>A look-only copy can be 5 minutes stale, and a classroom shares 60 requests an hour</td><td>Without a token, you read through the file server</td><td class="gone">The relay serves the look-only copy itself, fresh, with no limit worth counting</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How it works</h2>
+  <svg viewBox="0 0 860 330" width="100%" role="img" aria-labelledby="relt reld">
+    <title id="relt">Three ways in, through one relay, to GitHub</title>
+    <desc id="reld">Three doors on the left — signing in with GitHub, the class password, and a plain link — all reach one small relay in the middle. The relay checks who the person is and what they may do, then talks to GitHub with its own credential. The participants never hold a token.</desc>
+    <defs>
+      <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5a4a3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    </defs>
+
+    <text x="6" y="16" font-size="12.5" letter-spacing="1.4" fill="#5c3d1e">THE PERSON</text>
+    <text x="330" y="16" font-size="12.5" letter-spacing="1.4" fill="#2f5a2a">THE RELAY · ~150 LINES, FREE</text>
+    <text x="648" y="16" font-size="12.5" letter-spacing="1.4" fill="#2f5a2a">GITHUB</text>
+
+    <g>
+      <rect x="6" y="26" width="212" height="78" rx="8" fill="#e9dcc0" stroke="#5c3d1e" stroke-width="1.5"/>
+      <text x="20" y="48" font-size="15.5" font-weight="600" fill="#2b2118">Sign in with GitHub</text>
+      <text x="20" y="68" font-size="13" fill="#5a4a3a">one click, approve once</text>
+      <text x="20" y="86" font-size="13" fill="#5c3d1e">reads · writes · is named</text>
+    </g>
+    <g>
+      <rect x="6" y="120" width="212" height="78" rx="8" fill="#e9dcc0" stroke="#5c3d1e" stroke-width="1.5"/>
+      <text x="20" y="142" font-size="15.5" font-weight="600" fill="#2b2118">The class password</text>
+      <text x="20" y="162" font-size="13" fill="#5a4a3a">no account at all</text>
+      <text x="20" y="180" font-size="13" fill="#5c3d1e">reads · annotates, as a guest</text>
+    </g>
+    <g>
+      <rect x="6" y="214" width="212" height="78" rx="8" fill="#e9dcc0" stroke="#5c3d1e" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <text x="20" y="236" font-size="15.5" font-weight="600" fill="#2b2118">A plain link</text>
+      <text x="20" y="256" font-size="13" fill="#5a4a3a">nothing to type</text>
+      <text x="20" y="274" font-size="13" fill="#5c3d1e">looks only</text>
+    </g>
+
+    <rect x="312" y="60" width="222" height="200" rx="8" fill="#e3ecd9" stroke="#2f5a2a" stroke-width="1.8"/>
+    <text x="423" y="88" text-anchor="middle" font-size="16.5" font-weight="600" fill="#2b2118">The relay</text>
+    <text x="423" y="107" text-anchor="middle" font-size="13" fill="#5a4a3a">a Cloudflare Worker</text>
+    <line x1="330" y1="120" x2="516" y2="120" stroke="#2f5a2a" stroke-width="1"/>
+    <text x="330" y="141" font-size="13.5" fill="#2b2118">1 · finishes the sign-in</text>
+    <text x="330" y="163" font-size="13.5" fill="#2b2118">2 · says who you are</text>
+    <text x="330" y="185" font-size="13.5" fill="#2b2118">3 · says what you may do</text>
+    <text x="330" y="207" font-size="13.5" fill="#2b2118">4 · talks to GitHub for you</text>
+    <text x="330" y="229" font-size="13.5" fill="#2b2118">5 · asks once for everyone</text>
+    <text x="330" y="251" font-size="12.5" fill="#2f5a2a">holds the one secret · the page holds none</text>
+
+    <rect x="620" y="60" width="234" height="200" rx="8" fill="#e3ecd9" stroke="#2f5a2a" stroke-width="1.5"/>
+    <text x="737" y="88" text-anchor="middle" font-size="16.5" font-weight="600" fill="#2b2118">kant-lab-seminar</text>
+    <line x1="638" y1="100" x2="836" y2="100" stroke="#2f5a2a" stroke-width="1"/>
+    <text x="638" y="122" font-size="13.5" fill="#2b2118">queues/ — the queue’s flags</text>
+    <text x="638" y="144" font-size="13.5" fill="#2b2118">topics/ — each person’s topics</text>
+    <text x="638" y="166" font-size="13.5" fill="#2b2118">board-… — one per shared board</text>
+    <text x="638" y="188" font-size="13.5" fill="#2b2118">looks/ — boards shown to the class</text>
+    <text x="638" y="214" font-size="12.5" fill="#5a4a3a">every save a commit, as now:</text>
+    <text x="638" y="232" font-size="12.5" fill="#5a4a3a">the history and the recovery</text>
+    <text x="638" y="250" font-size="12.5" fill="#5a4a3a">are unchanged</text>
+
+    <line x1="220" y1="65" x2="308" y2="120" stroke="#5a4a3a" stroke-width="1.6" marker-end="url(#ar2)"/>
+    <line x1="220" y1="159" x2="308" y2="160" stroke="#5a4a3a" stroke-width="1.6" marker-end="url(#ar2)"/>
+    <line x1="220" y1="253" x2="308" y2="200" stroke="#5a4a3a" stroke-width="1.6" marker-end="url(#ar2)"/>
+    <line x1="536" y1="160" x2="616" y2="160" stroke="#5a4a3a" stroke-width="1.6" marker-end="url(#ar2)"/>
+    <text x="576" y="150" text-anchor="middle" font-size="12.5" fill="#2f5a2a">its own</text>
+    <text x="576" y="182" text-anchor="middle" font-size="12.5" fill="#2f5a2a">credential</text>
+
+    <text x="6" y="314" font-size="13" fill="#5a4a3a">Nobody in the seminar ever makes, copies, pastes or renews a token. The one credential lives in the relay and is never sent to a browser.</text>
+  </svg>
+
+  <h2>The three doors</h2>
+  <div class="cards">
+    <div class="card pick">
+      <h3>Sign in with GitHub</h3>
+      <span class="verdict yes">for the seminar</span>
+      <ul>
+        <li class="plus">One click. GitHub asks once, “let Kant Lab know who you are?”, and that is the whole of joining</li>
+        <li class="plus">Proves the name, so a card, arrow or annotation is signed by GitHub’s record and not by what someone typed</li>
+        <li class="plus">Works the same on a second computer and on an iPad, with nothing carried across</li>
+        <li class="plus">Nothing expires that a person has to renew</li>
+        <li class="minus">Needs a GitHub account, which everyone in the seminar already has</li>
+      </ul>
+    </div>
+    <div class="card pick">
+      <h3>The class password</h3>
+      <span class="verdict yes">for the room</span>
+      <ul>
+        <li class="plus">What the handouts already use (<code>handouts/lock.js</code>), so there is nothing new to tell anyone</li>
+        <li class="plus">No account, no invitation: “board 4827, the class password” can be said aloud</li>
+        <li class="plus">A guest can annotate and ask questions, signed with a name they give, marked as self-declared</li>
+        <li class="minus">The page cannot prove who a guest is, so a guest may never rearrange or delete</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>A plain link</h3>
+      <span class="verdict meh">for showing</span>
+      <ul>
+        <li class="plus">Nothing to type at all: the link opens the board, read only, live</li>
+        <li class="plus">For a colleague outside the seminar, or a projector in a room that isn’t yours</li>
+        <li class="plus">You make it and you end it, per board, in <i>Who has it…</i></li>
+        <li class="minus">Anyone with the link can look, so it is for links you choose to give out</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>What the relay is</h2>
+  <p>A Cloudflare Worker: one JavaScript file, uploaded once, which runs on Cloudflare’s machines when a request arrives. There is nothing to install, patch or restart, and the free plan allows 100,000 requests a day — far more than a seminar of ten can use. It holds one secret, a GitHub App’s private key, and does four jobs.</p>
+  <div class="two">
+    <div class="box">
+      <h3>1 · Signing in</h3>
+      <ul>
+        <li><code>/in</code> sends the person to GitHub. GitHub sends them back to <code>/back</code> with a one-time code.</li>
+        <li>The relay swaps that code for the person’s identity, using the app’s secret, which never leaves it.</li>
+        <li>It sets a cookie for <code>mikrishnan.github.io</code>, marked <i>HttpOnly</i>, so no page can read it — not even one in <code>Individuals/</code>.</li>
+      </ul>
+      <h3>2 · Saying who you are</h3>
+      <ul>
+        <li><code>/me</code> answers with the login and what boards they may read and write.</li>
+        <li>The portal calls it once on load, in place of today’s <code>GET /user</code> with a token.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>3 · Talking to GitHub for you</h3>
+      <ul>
+        <li><code>/gh/…</code> takes the same path the portal sends today, checks the cookie and the role, and passes it on with the app’s own installation token.</li>
+        <li>A write to a board the person may only read is refused by the relay, with a reason.</li>
+        <li>A path outside the seminar’s data repositories is refused flatly: the relay is not a general proxy.</li>
+      </ul>
+      <h3>4 · Asking once for everyone</h3>
+      <ul>
+        <li>It keeps each board’s last answer for a few seconds, so twelve browsers asking at once cost GitHub one request.</li>
+        <li>It serves the look-only copy itself, so a classroom is not sharing 60 untokened requests an hour.</li>
+      </ul>
+    </div>
+  </div>
+  <p>In outline, the part that matters:</p>
+<pre><span class="cm">// the whole of the write path, in essence</span>
+const who = await session(request);              <span class="cm">// from the cookie; null for a guest</span>
+const can = await role(who, board);              <span class="cm">// 'write' | 'read' | null</span>
+if (method !== 'GET' &amp;&amp; can !== 'write')
+  return deny(403, 'You can look at this board, but not change it.');
+if (!allowedPath(path))
+  return deny(400, 'That is not one of the seminar’s files.');
+
+const token = await installationToken(env);      <span class="cm">// minted by the relay, expires hourly</span>
+return fetch('https://api.github.com' + path, withAuth(request, token, who));
+</pre>
+
+  <h2>What changes in the portal</h2>
+  <p>This is the part that makes it worth doing. The portal’s whole GitHub surface is one constant and one wrapper per file. I checked each:</p>
+  <table>
+    <colgroup><col style="width:38%"><col style="width:20%"><col style="width:42%"></colgroup>
+    <thead><tr><th>File</th><th>Where</th><th>What changes</th></tr></thead>
+    <tbody>
+      <tr><td><code>logic-portal/topics.js</code></td><td class="who">line 50, 471</td><td>The <code>API</code> constant, and the <code>headers</code> in its one <code>fetch</code>: the token header becomes <code>credentials: 'include'</code></td></tr>
+      <tr><td><code>logic-portal/topic-board.html</code></td><td class="who">line 885, 1931</td><td>The same two. Its other two <code>fetch</code> calls are look-only reads, which move to the relay and get fresher</td></tr>
+      <tr><td><code>logic-portal/handout-tray.js</code></td><td class="who">line 2522, 2549</td><td>The same two, for the class copy</td></tr>
+      <tr><td><code>studies/kinds-of-nothing/board.html</code></td><td class="who">line 475, 693</td><td>The same two. The study keeps its own copy, as its CLAUDE.md requires</td></tr>
+      <tr><td><code>studies/kinds-of-nothing/queue.html</code></td><td class="who">line 234</td><td>The same</td></tr>
+      <tr><td>All five, the join dialogs</td><td class="who">—</td><td>“Paste your token”, and every how-to around it, becomes one <b>Sign in with GitHub</b> button. This deletes more lines than it adds</td></tr>
+    </tbody>
+  </table>
+  <p><b>What does not change at all:</b> the saving, the polling, the three-way merge, the signatures, the file shapes in <code>board.json</code> and <code>topics/&lt;login&gt;.json</code>, the commit history, the offline queue in <code>localStorage</code>. The relay speaks GitHub’s own contents API, so the code above it cannot tell the difference.</p>
+
+  <h3 class="run">One sign-in, every tool</h3>
+  <p>Today each tool has its own token setup, and <code>topics.js</code> already has a special case to borrow the queue’s token if it happens to be in the browser (<code>QUEUE_TOKEN_KEY</code>). With the relay there is one cookie for <code>mikrishnan.github.io</code>, so signing in on the queue signs you in on the boards, My topics and the handouts. That special case, and the explaining that goes with it, can go.</p>
+
+  <h2>Everyone on one board, live</h2>
+  <p>The boards poll every 5 seconds and merge entry by entry, which is what makes two people’s work survive. That stays exactly as it is, and through the relay it gets cheaper rather than dearer — the relay asks GitHub once and answers everyone from the same few seconds of cache.</p>
+  <p>Once the relay exists, though, genuinely instant collaboration is a small further step, and worth knowing about before you choose the shape:</p>
+  <table>
+    <colgroup><col style="width:22%"><col style="width:52%"><col style="width:26%"></colgroup>
+    <thead><tr><th>Stage</th><th>What it does</th><th>Size</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 · As now</b><br><span class="who">recommended first</span></td><td>Polling every 5 seconds, through the relay. Nothing about the board’s own code changes. 5 to 20 seconds, as today, but no longer getting slower as more people open it</td><td>Included in the 250 lines</td></tr>
+      <tr><td><b>2 · Instant</b><br><span class="who">later, if wanted</span></td><td>The relay keeps one live connection per board and pushes each save to everyone on it within a second, saving to GitHub behind that. Cards move as the other person moves them. Also gives <i>who is here now</i>, and a cursor each</td><td>About 150 lines in the relay, 120 in the board</td></tr>
+      <tr><td><b>3 · Nothing lost</b><br><span class="who">with 2</span></td><td>Because the relay sees every save, it can hold the last few in memory and hand them to someone who reconnects, so a dropped wifi costs nothing at all</td><td>About 60 lines</td></tr>
+    </tbody>
+  </table>
+  <p>Stage 1 is the recommendation to build. Stage 2 is the thing you cannot have at all without a relay, and is the honest reason the relay is worth its cost.</p>
+
+  <h2>Safeguards and limits</h2>
+  <div class="two">
+    <div class="box">
+      <h3>Safeguards built in</h3>
+      <ul>
+        <li><b>No page ever holds a credential.</b> The cookie is <i>HttpOnly</i>, so a page in <code>Individuals/</code>, which goes up unreviewed, cannot read it. That is strictly better than today, where a remembered token sits in <code>localStorage</code> for any such page to find.</li>
+        <li><b>The relay is not a general proxy.</b> It refuses any path outside the seminar’s data repositories, so even a stolen cookie cannot reach <code>kant-lab</code> or anyone’s own account.</li>
+        <li><b>Your locked topics stay locked.</b> <i>Keep on GitHub</i> encrypts in the browser before saving. The relay carries ciphertext and cannot read a word of it, exactly as GitHub cannot now.</li>
+        <li><b>Roles are enforced, not hidden.</b> A reader’s save is refused by the relay with a reason, as GitHub refuses one today.</li>
+        <li><b>Every save is still a commit</b>, signed with the person’s login, so the history and the recovery are untouched.</li>
+        <li><b>Attested vs. inferred.</b> A name proved by GitHub and a name a guest typed are different things, and the board must draw them differently — a guest’s signature marked as self-declared, as the lab marks anything it cannot attest.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Limits to know</h3>
+      <ul>
+        <li><b>It is a server, and the lab had none on purpose.</b> This is the real cost. It is one file, on a free plan, with nothing to patch — but it is a thing that can be down, and when it is, nobody saves. The pages keep working on <code>localStorage</code> and sync when it returns, as they do offline now.</li>
+        <li><b>It is one more account to not lose.</b> A Cloudflare account and a GitHub App, both yours. If the private key is lost, you make a new one and upload it; nothing in the data depends on it.</li>
+        <li><b>The relay could read what passes through it.</b> It is your code on your account, so this is the same trust as the repository itself — but it is worth stating, and it is why the locked topics stay locked end to end.</li>
+        <li><b>Still GitHub underneath.</b> A file past 1 MB is read through its blob, as now, and the organisation’s owners can still read every repository in it.</li>
+        <li><b>Free plan terms can change.</b> 100,000 requests a day at the time of writing; worth checking before the seminar depends on it. The whole relay is ~150 lines, so moving it elsewhere is an afternoon.</li>
+        <li><b>It does not do the handouts’ class password.</b> That stays as it is; the relay sits beside it.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Setting it up, once</h2>
+  <p>About half an hour, all yours, none of it per person:</p>
+  <table>
+    <colgroup><col style="width:5%"><col style="width:25%"><col style="width:70%"></colgroup>
+    <tbody>
+      <tr><td><b>1</b></td><td>A GitHub App</td><td>On <code>kant-lab-seminar</code>: a new App, with <i>Contents: read and write</i> on the data repositories and nothing else. Install it on the organisation. Download its private key. This replaces every participant’s token.</td></tr>
+      <tr><td><b>2</b></td><td>A Cloudflare account</td><td>Free. Upload the Worker; paste the App’s id, client secret and private key as its secrets. They are write-only once set, and never appear in the code.</td></tr>
+      <tr><td><b>3</b></td><td>A name for it</td><td>Something like <code>relay.kant-lab.workers.dev</code>, which is what the portal’s <code>API</code> constant becomes.</td></tr>
+      <tr><td><b>4</b></td><td>The seminar list</td><td>A file in <code>queues</code> giving each GitHub login and what they may do. You edit it in the web UI, or from <i>Who has it…</i> once that is wired to the relay. No invitations, no approvals.</td></tr>
+      <tr><td><b>5</b></td><td>Tell everyone once</td><td>One message: “open the portal, press Sign in with GitHub.” That is the whole of it.</td></tr>
+    </tbody>
+  </table>
+  <p>Notably <i>not</i> needed any more: lowering the organisation’s base permission, the <i>Kant Lab</i> team, turning off token approval, and the filled-in token link — the four things the board-access brief asked of you. Nobody but you needs to be in the organisation at all, since the relay is what decides access.</p>
+
+  <h2>Decisions for you</h2>
+  <div class="ask">
+    <ol>
+      <li><b>The relay at all</b>, against the lab’s no-server rule (recommended, and what you chose)? The rule has earned its keep, and this is the one thing it genuinely forbids that you want.</li>
+      <li><b>Guests who are not signed in:</b> may they annotate and ask questions with a self-declared name (recommended, it is what makes a seminar room useful), or only look?</li>
+      <li><b>Where it runs:</b> Cloudflare Workers (recommended — free, no cold starts, nothing to maintain), or somewhere you already have an account?</li>
+      <li><b>Stage 2, instant collaboration:</b> build it now while the relay is being written, or wait and see whether 5 seconds is in fact fine?</li>
+      <li><b>The study’s queue and board:</b> move them to the relay in the same change (recommended — it is the same two lines, and the queue is where people first hit the token wall), or leave the study alone for now?</li>
+      <li><b>Keep on GitHub’s passphrase:</b> keep it, so that not even you can read someone’s topics (recommended), or drop it now that the relay could carry them in the clear?</li>
+    </ol>
+  </div>
+
+  <h2>Effort</h2>
+  <p>Two sessions. The first writes the relay (about 150 lines) and points one tool at it — My topics, as the smallest — to prove the whole path end to end. The second moves the other four and deletes the token dialogs and their how-tos. Your half-hour of setup comes between them. Stage 2, instant collaboration, is a third session if you want it.</p>
+  <p>Everything in the portal is inside <code>logic-portal/</code>, which needs nobody’s approval; the study’s two files are inside its own folder, under its CLAUDE.md. The relay itself lives outside the repository, or in a folder of its own with a README, as you prefer. Nothing in <code>data/</code>, <code>scripts/</code> or <code>Textfiles/</code> is touched, so the data owners have nothing to approve.</p>
+
+  <p class="foot">Read against the portal as it stands on <code>origin/main</code> at 6e9c0f1, 15 December 2026. Line numbers are from that commit. The token counts and call sites were read from the files, not from the earlier briefs. This brief supersedes the token-related parts of <i>Sharing a topic’s board</i> (16 November) and most of <i>Getting people onto a shared board</i> (18 November); their A, the look-only link, survives and gets simpler. Nothing here has been built.</p>
+</div>
+</body>
+</html>
