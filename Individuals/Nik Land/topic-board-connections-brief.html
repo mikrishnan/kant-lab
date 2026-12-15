@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — connections between topics’ boards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc;
+          --k-prob:#8a3b12; --k-rel:#2f5d8a; --k-int:#5c6e3a; --k-com:#9a6a1e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  p { margin:0 0 8px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  pre { font-family: Menlo, monospace; font-size: 12.5px; line-height:1.5; background:var(--card); border:1px solid var(--rule); padding:10px 12px; margin:0 0 10px; white-space:pre-wrap; }
+  pre .c { color:var(--faded); }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  table.need col.c1 { width:24%; } table.need col.c2 { width:58%; } table.need col.c3 { width:18%; }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .cards.four { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .card p { font-size:15px; margin:0 0 6px; } .card p:last-child { margin:0; }
+  .kind { border-left:5px solid; }
+  .kind.prob { border-left-color:var(--k-prob); } .kind.prob h3 { color:var(--k-prob); }
+  .kind.rel { border-left-color:var(--k-rel); } .kind.rel h3 { color:var(--k-rel); }
+  .kind.int { border-left-color:var(--k-int); } .kind.int h3 { color:var(--k-int); }
+  .kind.com { border-left-color:var(--k-com); } .kind.com h3 { color:var(--k-com); }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  .three { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .box { background:var(--card); border:1px solid var(--rule); padding:10px 13px; }
+  .box h3 { margin:0 0 4px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  .box p { font-size:15px; margin:0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two ul { margin:0; padding-left:18px; font-size:15.5px; } .two li { margin:0 0 5px; }
+  .two h3 { margin:0 0 6px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  ol.steps { margin:0; padding-left:20px; font-size:15.5px; } ol.steps li { margin:0 0 4px; }
+  .join { background:var(--card); border:1px solid var(--rule); padding:12px 16px; }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  ul.plain { margin:0; padding-left:18px; font-size:15.5px; } ul.plain li { margin:0 0 5px; }
+  svg text { font-family: Georgia, serif; }
+  svg text.mono { font-family: Menlo, monospace; }
+  @media print { body { background:#fff; font-size:16px; } .page { padding:12px 18px; } h2 { break-after:avoid; } .cards, .two, .three, pre, .decide, svg, .card, tr, li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Connections between topics’ boards</h1>
+<p class="sub">Executive brief · 16 November 2026 · for the topic boards in the Logic Portal, <code>logic-portal/topic-board.html</code> · how a card on one topic’s board could point to another topic as a whole, or to a particular card or group on that topic’s board, and be joined to the rest by arrows like any other card</p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Yes, and it is the cheaper of the two briefs.</b> All of a reader’s boards are already kept in one store, so one board can name a card on another by two ids, the topic’s and the card’s, and read what is there now without asking anything of GitHub.</p>
+  <p><b>Recommended: a link card.</b> It stands on one board for another topic, or for one card or group on another topic’s board. It shows what it points to, as it is now. Arrows join it to the board’s own cards like any card: <i>§ 7 contradicts → [Real opposition: KrV A 273]</i>. Click it to see the card it points to in the side, without leaving; press <b>Open that board</b> to go there, at that card.</p>
+  <p><b>The other board isn’t changed, and nothing is put on it by itself.</b> The card pointed to carries a small mark, <b>↖ 1</b>, and the side lists the boards that link to it. You can link back from there, one card at a time, as passages go on a board.</p>
+</div>
+
+<h2>How it works</h2>
+<svg viewBox="0 0 860 280" width="100%" role="img" aria-label="On the board of Nihil negativum, a link card stands for a card on the board of Real opposition, with an arrow named contradicts from a passage to it. On the board of Real opposition, the card pointed to carries a mark: linked from one board.">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c3d1e"/></marker>
+  <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/></marker></defs>
+  <rect x="10" y="14" width="400" height="200" rx="5" fill="#fbf8ef" stroke="#5c3d1e" stroke-width="1.5"/>
+  <text x="24" y="38" font-size="14" font-weight="600" fill="#5c3d1e">Board: Nihil negativum</text>
+  <rect x="30" y="60" width="120" height="44" rx="3" fill="#fff" stroke="#b8a88a"/><text x="40" y="80" font-size="12.5" fill="#5c3d1e">Baumgarten § 7</text><text x="40" y="96" font-size="11" fill="#7a6a52">Nihil negativum …</text>
+  <rect x="230" y="60" width="160" height="56" rx="3" fill="#eef3f8" stroke="#2f5d8a" stroke-width="1.4"/>
+  <text x="240" y="78" font-size="11" fill="#2f5d8a">↗ Real opposition</text><text x="240" y="95" font-size="12.5" fill="#2b2118">KrV A 273</text><text x="240" y="109" font-size="11" fill="#7a6a52">Realrepugnanz …</text>
+  <path d="M150,82 C185,82 195,86 228,86" fill="none" stroke="#5c3d1e" stroke-width="1.4" marker-end="url(#ar)"/><text x="160" y="74" font-size="11" fill="#5c3d1e">contradicts</text>
+  <rect x="230" y="140" width="160" height="44" rx="3" fill="#eef3f8" stroke="#2f5d8a" stroke-width="1.4"/>
+  <text x="240" y="158" font-size="11" fill="#2f5d8a">↗ the whole topic</text><text x="240" y="175" font-size="12.5" fill="#2b2118">Contradiction · 9 passages</text>
+  <rect x="30" y="140" width="120" height="44" rx="2" fill="#fff6c9" stroke="#e6d58a"/><text x="38" y="160" font-size="11.5" fill="#5a4a3a">is this Kant’s</text><text x="38" y="174" font-size="11.5" fill="#5a4a3a">first answer?</text>
+  <path d="M150,162 C185,162 195,162 228,162" fill="none" stroke="#8a3b12" stroke-width="1.3" stroke-dasharray="7 4" marker-end="url(#ar)"/>
+  <rect x="450" y="14" width="400" height="200" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="464" y="38" font-size="14" font-weight="600" fill="#2b2118">Board: Real opposition</text>
+  <rect x="490" y="70" width="150" height="56" rx="3" fill="#fff" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="500" y="90" font-size="12.5" fill="#5c3d1e">KrV A 273</text><text x="500" y="106" font-size="11" fill="#7a6a52">Realrepugnanz …</text>
+  <rect x="605" y="60" width="38" height="18" rx="9" fill="#2f5d8a"/><text x="624" y="73" font-size="11" text-anchor="middle" fill="#fff">↖ 1</text>
+  <rect x="670" y="70" width="160" height="96" rx="3" fill="#fff" stroke="#d6c9a8"/>
+  <text x="680" y="90" font-size="11.5" font-weight="600" fill="#5c3d1e">In the side: linked from</text>
+  <text x="680" y="110" font-size="11.5" fill="#2b2118">Nihil negativum:</text>
+  <text x="680" y="126" font-size="11.5" fill="#2b2118">§ 7 contradicts it</text>
+  <text x="680" y="150" font-size="11.5" fill="#2f5d8a">open there · link back</text>
+  <path d="M390,88 C430,88 440,98 488,98" fill="none" stroke="#2f5d8a" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#ab)"/>
+  <text x="400" y="122" font-size="11" fill="#2f5d8a">points to</text>
+  <rect x="10" y="230" width="840" height="40" rx="4" fill="#e9dcc0"/>
+  <text x="24" y="255" font-size="13.5" fill="#5a4a3a">A link names its target by ids, kept in the same store as both boards: it reads what is there now, and says so when it has gone.</text>
+</svg>
+
+<div class="three">
+  <div class="box"><h3>To a whole topic</h3><p>A link card for another topic shows its name, its note and how many passages and cards it has. Opening it opens that topic’s board; its list in My topics is a click away.</p></div>
+  <div class="box"><h3>To one card or group</h3><p>A passage, note, question or box on another board, or a whole group there. The link card shows its words as they stand now, and its group’s colour, and opens that board centred on it, lit for a moment.</p></div>
+  <div class="box"><h3>Joined like any card</h3><p>Arrows go to and from a link card as to any card, named on the spot, so that one board can say how its passages bear on another topic’s. <i>Relevant to…</i>, in an annotation, can name a card on another board too.</p></div>
+</div>
+
+<h2>How the links are made</h2>
+<div class="cards">
+  <div class="card pick"><span class="verdict yes">Recommended</span><h3>A · From the side: Other boards</h3>
+    <ul>
+      <li class="plus">A tab beside <i>Passages</i>: choose one of your topics, and its board’s cards are listed, by group, with a search</li>
+      <li class="plus"><b>+ Link here</b>, or drag one onto the board, as passages go on it now; at the top, <i>the whole topic</i></li>
+      <li class="plus">Nothing to remember, and the same gesture as the Passages panel</li>
+    </ul></div>
+  <div class="card pick"><span class="verdict yes">As well</span><h3>B · Copy a link, paste it on a board</h3>
+    <ul>
+      <li class="plus"><b>Copy a link to this card</b> in a card’s side, and on any other board ⌘V, or the double-click box, makes the link card</li>
+      <li class="plus">The link is an address, <code>topic-board.html#t=…&amp;at=…</code>, which opens that board at that card from anywhere: a note, an email to yourself, an annotation</li>
+    </ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>C · Arrows drawn straight from board to board</h3>
+    <ul>
+      <li class="minus">An arrow needs both its ends on one board to be drawn; two boards side by side would make one board out of two</li>
+      <li class="minus">The link card does the same work and keeps each board readable on its own</li>
+    </ul></div>
+</div>
+
+<h2>Following a link, and being linked to</h2>
+<div class="two">
+  <div>
+    <h3>On the board that links</h3>
+    <ul>
+      <li><b>Click a link card</b>: the side shows what it points to, the passage in full, or the note, or the group’s cards, with that card’s arrows on its own board, and <b>Open that board at it</b>.</li>
+      <li><b>Opened</b>, the other board centres on the card and lights it for a moment. The browser’s Back button returns.</li>
+      <li><b>A link card is a card</b>: it goes in groups, views and photographs, takes arrows and annotations, and can be given a heading of its own.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>On the board linked to</h3>
+    <ul>
+      <li><b>Nothing is put on it by itself.</b> A card pointed to from elsewhere carries a small mark, <b>↖ 2</b>, and its side lists each link: from which board, and the names of the arrows there.</li>
+      <li><b>Link back</b>, from that list, puts a link card for the other side here, one at a time.</li>
+      <li><b>The board’s own side</b> lists the boards that link to it, and those it links to, as a way about your topics.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>What a link keeps</h2>
+<div class="tech">
+<ul>
+  <li><b>A new kind of card</b>, <code>{ kind: 'link', to: { t: topic id, item: card or group id, or none for the whole topic }, label, model, date }</code>, kept in the board like the rest and merged like the rest. <code>label</code> is a copy of what it pointed to when it was made, so that the card still reads if that has gone.</li>
+  <li><b>An address</b> for a card on a board: <code>topic-board.html#t=&lt;topic&gt;&amp;at=&lt;card&gt;</code>, which the board opens at that card. <code>&amp;v=&lt;view&gt;</code> chooses a view. A topic merged into another of the same name is followed, as it is now.</li>
+  <li><b>A passage’s card has the same id on every board</b> (it is named after the passage kept in My topics), so a link to it finds it on whichever board it is asked for.</li>
+  <li><b>Where it is worked out:</b> the marks and lists of what links where are read from the boards in the store each time a board is drawn. Nothing about them is saved, so they can’t go out of date.</li>
+</ul>
+</div>
+
+<h2>Safeguards and limits</h2>
+<div class="tech">
+<ul>
+  <li><b>Attested vs. inferred.</b> A link you made is yours, and is drawn solid. One whose card has gone from the other board is drawn dashed, says <i>no longer on that board</i>, and keeps its copy of what it was. One whose topic was deleted says so. The page never re-points a link to something else by guessing.</li>
+  <li><b>The same passage on two boards</b> is a connection the page can see for itself. It could say so on the card, <i>also on Real opposition</i>, drawn dashed as its own finding (decision 3).</li>
+  <li><b>With sharing</b> (the other brief): a link on a shared board to a board of yours that isn’t shared shows the others only <i>a board not shared with you</i>. Its copied title is in the shared file, though, so <b>Share…</b> lists such links and offers to blank their titles first. A link to a card on a shared board names that board’s repository as well as the card.</li>
+  <li><b>Undo, photographs, Export</b> take link cards like any card. An exported board keeps its links, which open only where those topics are.</li>
+  <li><b>Size</b>: a link card is a few hundred characters. Links add nothing worth counting to the store.</li>
+</ul>
+</div>
+
+<h2>What it needs</h2>
+<div class="tech">
+<ul>
+  <li><b><code>topic-board.html</code></b>: the link card (drawing it, the side for it, its dashed states); the <i>Other boards</i> tab, on the pattern of <i>Passages</i>; <i>Copy a link to this card</i> and pasting one; opening at <code>&amp;at=</code> and <code>&amp;v=</code>; the <b>↖</b> marks and the <i>Linked from</i> lists; <i>Relevant to…</i> taking a card on another board. About 400 lines.</li>
+  <li><b><code>topics.js</code></b>: nothing needed. A topic’s heading could list the topics it is linked with, as chips (decision 4).</li>
+  <li><b>The portal’s README</b>: a paragraph under <i>A board for a topic</i>.</li>
+  <li>Checked as the boards were: a syntax check, then a test copy in headless Chrome with two topics, linking both ways, following, deleting the card linked to, and merging a file that has links in it.</li>
+</ul>
+</div>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li><b>What can be linked to:</b> cards (passages, notes, questions, boxes) and whole groups, besides a whole topic (recommended)? Or arrows and views as well?</li>
+    <li><b>The board linked to:</b> a mark on the card and a list in the side, with nothing put on that board by itself (recommended)? Or no sign there at all?</li>
+    <li><b>The same passage on several boards:</b> should its card say <i>also on …</i>, dashed, as the page’s own finding (recommended), or say nothing?</li>
+    <li><b>In My topics:</b> should a topic’s heading list the topics it is linked with (recommended, a small addition), and is a <b>map of all your boards</b>, each a point and each link a line, for later (recommended) or for now?</li>
+  </ol>
+</div>
+
+<p class="note"><b>Effort:</b> one session, inside <code>topic-board.html</code>, with nothing to set up. It doesn’t depend on <a href="topic-board-sharing-brief.html">sharing</a>, and either can be built first; built second, each takes account of the other as above. Nothing has been built yet.</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — tables on a topic’s board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  p { margin:0 0 8px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  pre { font-family: Menlo, monospace; font-size: 12.5px; line-height:1.5; background:var(--card); border:1px solid var(--rule); padding:10px 12px; margin:0 0 10px; white-space:pre-wrap; }
+  pre .c { color:var(--faded); }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  table.need col.c1 { width:24%; } table.need col.c2 { width:58%; } table.need col.c3 { width:18%; }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .card p { font-size:15px; margin:0 0 6px; } .card p:last-child { margin:0; }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  .three { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .box { background:var(--card); border:1px solid var(--rule); padding:10px 13px; }
+  .box h3 { margin:0 0 4px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  .box p { font-size:15px; margin:0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two ul { margin:0; padding-left:18px; font-size:15.5px; } .two li { margin:0 0 5px; }
+  .two h3 { margin:0 0 6px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  ol.steps { margin:0; padding-left:20px; font-size:15.5px; } ol.steps li { margin:0 0 4px; }
+  .join { background:var(--card); border:1px solid var(--rule); padding:12px 16px; }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  ul.plain { margin:0; padding-left:18px; font-size:15.5px; } ul.plain li { margin:0 0 5px; }
+  .heads { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+  .heads .box { text-align:center; }
+  .heads svg { display:block; margin:4px auto 6px; }
+  .heads p { font-size:14.5px; }
+  kbd { font-family: inherit; font-size: 14px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: #fff; }
+  svg text { font-family: Georgia, serif; }
+  svg text.mono { font-family: Menlo, monospace; }
+  @media print { body { background:#fff; font-size:16px; } .page { padding:12px 18px; } h2 { break-after:avoid; } .cards, .two, .three, .heads, pre, .decide, svg, .card, tr, li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Tables on a topic’s board</h1>
+<p class="sub">Executive brief · 16 November 2026 · for the Logic Portal’s topic board, <code>logic-portal/topic-board.html</code>, the board each topic in My topics has · how a reader could put a table on a topic’s board, choosing how many columns and rows it has, and whether its first row, its first column, both or neither are headings</p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Yes, and nothing new has to be set up.</b> A <b>Table</b> joins <i>Note</i>, <i>Question</i>, <i>Group</i> and <i>Box</i> among the things a board can hold. Press <i>Table</i>, sweep a small grid to choose its size (or type the numbers), tick <i>Headings across the top</i>, <i>Headings down the left side</i>, both or neither, and put it on the board. Type in its cells where they stand; <kbd>Tab</kbd> goes on to the next.</p>
+  <p><b>A table is a card like any other.</b> It moves, joins a group, takes arrows to and from it, has views, a layer of its own, Find, undo and photographs, and is kept with the board: in your topics in this browser, in <i>Save to file</i>, and in your locked file on GitHub if <i>Keep on GitHub</i> is on. Its size and its headings can be changed at any time, and turning headings off never loses their words.</p>
+  <p><b>One pull request, in <code>logic-portal/</code> alone,</b> which needs nobody’s approval: <code>topic-board.html</code> and a sentence in the portal’s README. <code>topics.js</code>, the store and the study’s board are not touched.</p>
+</div>
+
+<h2>How it works</h2>
+<svg viewBox="0 0 860 352" width="100%" role="img" aria-label="On the left, the side's form for a new table: a grid swept to three columns by five rows, the numbers 3 and 5, both heading boxes ticked, and Put it on the board. On the right, the table on the board: Kant's table of nothing, with a heading row and a heading column, a passage card with an arrow to it, and notes on how to type in it and resize it.">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c3d1e"/></marker>
+  </defs>
+  <!-- the side: a new table -->
+  <rect x="10" y="14" width="320" height="292" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="24" y="38" font-size="15" font-weight="600" fill="#5c3d1e">The side: A new table</text>
+  <text x="24" y="56" font-size="12.5" font-style="italic" fill="#7a6a52">sweep the grid, or type the numbers</text>
+  <!-- grid squares: 8 columns × 7 rows, the first 3 × 5 lit -->
+  <g stroke-width="1">
+    <rect x="24" y="68" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="44" y="68" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="64" y="68" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="84" y="68" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="104" y="68" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="124" y="68" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="144" y="68" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="164" y="68" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/>
+    <rect x="24" y="88" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="44" y="88" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="64" y="88" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="84" y="88" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="104" y="88" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="124" y="88" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="144" y="88" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="164" y="88" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/>
+    <rect x="24" y="108" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="44" y="108" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="64" y="108" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="84" y="108" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="104" y="108" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="124" y="108" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="144" y="108" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="164" y="108" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/>
+    <rect x="24" y="128" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="44" y="128" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="64" y="128" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="84" y="128" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="104" y="128" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="124" y="128" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="144" y="128" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="164" y="128" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/>
+    <rect x="24" y="148" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="44" y="148" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="64" y="148" width="16" height="16" rx="2" fill="#8b5e3c" fill-opacity="0.35" stroke="#5c3d1e"/><rect x="84" y="148" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="104" y="148" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="124" y="148" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="144" y="148" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="164" y="148" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/>
+    <rect x="24" y="168" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="44" y="168" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="64" y="168" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="84" y="168" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="104" y="168" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="124" y="168" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="144" y="168" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="164" y="168" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/>
+    <rect x="24" y="188" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="44" y="188" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="64" y="188" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="84" y="188" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="104" y="188" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="124" y="188" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="144" y="188" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/><rect x="164" y="188" width="16" height="16" rx="2" fill="#fff" stroke="#d6c9a8"/>
+  </g>
+  <!-- the numbers -->
+  <text x="200" y="84" font-size="15" font-weight="600" fill="#2b2118">3 × 5</text>
+  <text x="200" y="120" font-size="13" fill="#5a4a3a">Columns</text>
+  <rect x="262" y="106" width="40" height="20" rx="4" fill="#fff" stroke="#b8a88a"/><text x="282" y="121" font-size="13" text-anchor="middle" fill="#2b2118">3</text>
+  <text x="200" y="152" font-size="13" fill="#5a4a3a">Rows</text>
+  <rect x="262" y="138" width="40" height="20" rx="4" fill="#fff" stroke="#b8a88a"/><text x="282" y="153" font-size="13" text-anchor="middle" fill="#2b2118">5</text>
+  <text x="200" y="182" font-size="11.5" font-style="italic" fill="#7a6a52">up to 12 × 40</text>
+  <!-- the heading ticks -->
+  <rect x="24" y="220" width="13" height="13" rx="2" fill="#5c3d1e"/><path d="M27,226.5 L29.8,229.5 L34.5,223" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <text x="44" y="231" font-size="13" fill="#2b2118">Headings across the top</text>
+  <rect x="24" y="242" width="13" height="13" rx="2" fill="#5c3d1e"/><path d="M27,248.5 L29.8,251.5 L34.5,245" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <text x="44" y="253" font-size="13" fill="#2b2118">Headings down the left side</text>
+  <rect x="24" y="270" width="150" height="24" rx="12" fill="#5c3d1e"/><text x="99" y="286" font-size="13" text-anchor="middle" fill="#f5efe0">Put it on the board</text>
+  <text x="188" y="286" font-size="12.5" fill="#7a6a52" text-decoration="underline">Cancel</text>
+  <!-- arrow across -->
+  <path d="M332,150 C346,150 350,150 364,150" fill="none" stroke="#5c3d1e" stroke-width="1.6" marker-end="url(#ar)"/>
+  <!-- the board -->
+  <rect x="370" y="14" width="480" height="292" rx="5" fill="#f7f2e4" stroke="#d6c9a8"/>
+  <text x="384" y="34" font-size="12.5" fill="#7a6a52">The topic’s board</text>
+  <text x="384" y="58" font-size="13.5" font-weight="600" fill="#5c3d1e">Kant’s table of nothing, KrV A 292</text>
+  <!-- table: columns 118 + 190 + 140 = 448, x 382..830; rows of 26, y 66..196 -->
+  <rect x="382" y="66" width="448" height="130" rx="3" fill="#fff"/>
+  <rect x="382" y="66" width="448" height="26" fill="#e8dfc8"/>
+  <rect x="382" y="66" width="118" height="130" fill="#e8dfc8"/>
+  <rect x="382" y="66" width="118" height="26" fill="#ddd0b2"/>
+  <g stroke="#d9ccb0" stroke-width="1">
+    <line x1="382" y1="92" x2="830" y2="92"/><line x1="382" y1="118" x2="830" y2="118"/><line x1="382" y1="144" x2="830" y2="144"/><line x1="382" y1="170" x2="830" y2="170"/>
+    <line x1="500" y1="66" x2="500" y2="196"/><line x1="690" y1="66" x2="690" y2="196"/>
+  </g>
+  <rect x="382" y="66" width="448" height="130" rx="3" fill="none" stroke="#b8a88a" stroke-width="1.5"/>
+  <g font-size="12" fill="#5c3d1e" font-weight="600">
+    <text x="390" y="84">Kind</text><text x="508" y="84">Kant’s heading</text><text x="698" y="84">His example</text>
+  </g>
+  <g font-size="12" fill="#5c3d1e" font-weight="600" font-style="italic">
+    <text x="390" y="110">ens rationis</text><text x="390" y="136">nihil privativum</text><text x="390" y="162">ens imaginarium</text><text x="390" y="188">nihil negativum</text>
+  </g>
+  <g font-size="11" fill="#2b2118">
+    <text x="508" y="110">Leerer Begriff ohne Gegenstand</text><text x="698" y="110">Noumena</text>
+    <text x="508" y="136">Leerer Gegenstand eines Begriffs</text><text x="698" y="136">Schatten, Kälte</text>
+    <text x="508" y="162">Leere Anschauung ohne Gegenstand</text><text x="698" y="162">reiner Raum, reine Zeit</text>
+    <text x="508" y="188">Leerer Gegenstand ohne Begriff</text><text x="698" y="188">Figur von zwei Seiten</text>
+  </g>
+  <!-- the cell being typed in -->
+  <rect x="691.5" y="171.5" width="137" height="23" fill="none" stroke="#d9a441" stroke-width="2"/>
+  <!-- grip and knob -->
+  <path d="M830,182 L830,196 L816,196 z" fill="#8b5e3c" opacity="0.8"/>
+  <circle cx="839" cy="131" r="10" fill="#5c3d1e" stroke="#fff" stroke-width="2"/><text x="839" y="135.5" font-size="12" text-anchor="middle" fill="#fff">→</text>
+  <!-- a passage, with an arrow to the table -->
+  <rect x="382" y="236" width="172" height="54" rx="6" fill="#fbf8f1" stroke="#b8a88a" stroke-width="1.2"/>
+  <rect x="382" y="236" width="5" height="54" fill="#b8a88a"/>
+  <text x="394" y="254" font-size="12" font-style="italic" fill="#2b2118">“Nihil negativum, irrepraesen-</text>
+  <text x="394" y="268" font-size="12" font-style="italic" fill="#2b2118">tabile, impossibile …”</text>
+  <text x="394" y="283" font-size="11" fill="#7a6a52">Baumgarten, Metaphysica § 7</text>
+  <path d="M468,236 C468,224 458,214 444,200" fill="none" stroke="#5c3d1e" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="472" y="210" width="26" height="16" rx="8" fill="#fff" stroke="#5c3d1e" stroke-width="1"/><text x="485" y="222" font-size="11.5" text-anchor="middle" fill="#5c3d1e">cf.</text>
+  <!-- how to work it -->
+  <g font-size="12.5" fill="#5a4a3a">
+    <text x="576" y="226">Double-click a cell to type in it</text>
+    <text x="576" y="244">Tab: the next cell · in the last, a new row</text>
+    <text x="576" y="262">◢ the corner widens it; a column’s</text>
+    <text x="576" y="278">edge widens that column</text>
+    <text x="576" y="296">→ draws an arrow from it</text>
+  </g>
+  <!-- band -->
+  <rect x="10" y="316" width="840" height="30" rx="4" fill="#e9dcc0"/>
+  <text x="24" y="336" font-size="13.5" fill="#5a4a3a">A table is a card: it moves, joins a group, takes arrows, and is kept with the board, in your topics, your file and your GitHub copy.</text>
+</svg>
+
+<div class="three">
+  <div class="box"><h3>A card like any other</h3><p>Everything the board does with a note it does with a table: drag it, put it in a group, draw arrows to and from it, take it off a view, find its words with <i>Find on the board</i>, undo, photograph and export it. Nothing about keeping the board changes, since a table is one more card among its <code>items</code>.</p></div>
+  <div class="box"><h3>Headings are a choice, and can change</h3><p>The top row, the left column, both or neither. A heading is drawn shaded, in the board’s semibold brown, and is a real heading in the page (<code>&lt;th&gt;</code>), so that it reads as one aloud and when copied. Untick it later and its words stay, as an ordinary row or column.</p></div>
+  <div class="box"><h3>Your words only</h3><p>A cell holds plain text, as a note does, and is shown escaped like everything else on the board. The page never fills a cell, sorts, sums or suggests a heading: what is in the table is what you typed.</p></div>
+</div>
+
+<h2>The four kinds of heading</h2>
+<div class="heads">
+  <div class="box"><svg width="96" height="62" viewBox="0 0 96 62" aria-hidden="true"><rect x="1" y="1" width="94" height="60" rx="3" fill="#fff" stroke="#b8a88a"/><g stroke="#d9ccb0"><line x1="1" y1="21" x2="95" y2="21"/><line x1="1" y1="41" x2="95" y2="41"/><line x1="32" y1="1" x2="32" y2="61"/><line x1="64" y1="1" x2="64" y2="61"/></g></svg><h3>Neither</h3><p>Every cell alike: a grid to fill in.</p></div>
+  <div class="box"><svg width="96" height="62" viewBox="0 0 96 62" aria-hidden="true"><rect x="1" y="1" width="94" height="60" rx="3" fill="#fff" stroke="#b8a88a"/><rect x="1" y="1" width="94" height="20" fill="#e8dfc8"/><g stroke="#d9ccb0"><line x1="1" y1="21" x2="95" y2="21"/><line x1="1" y1="41" x2="95" y2="41"/><line x1="32" y1="1" x2="32" y2="61"/><line x1="64" y1="1" x2="64" y2="61"/></g></svg><h3>Across the top</h3><p>Each column named: Baumgarten · Meier · Kant. The form starts with this one.</p></div>
+  <div class="box"><svg width="96" height="62" viewBox="0 0 96 62" aria-hidden="true"><rect x="1" y="1" width="94" height="60" rx="3" fill="#fff" stroke="#b8a88a"/><rect x="1" y="1" width="31" height="60" fill="#e8dfc8"/><g stroke="#d9ccb0"><line x1="1" y1="21" x2="95" y2="21"/><line x1="1" y1="41" x2="95" y2="41"/><line x1="32" y1="1" x2="32" y2="61"/><line x1="64" y1="1" x2="64" y2="61"/></g></svg><h3>Down the left side</h3><p>Each row named: one row for each kind of nothing.</p></div>
+  <div class="box"><svg width="96" height="62" viewBox="0 0 96 62" aria-hidden="true"><rect x="1" y="1" width="94" height="60" rx="3" fill="#fff" stroke="#b8a88a"/><rect x="1" y="1" width="94" height="20" fill="#e8dfc8"/><rect x="1" y="1" width="31" height="60" fill="#e8dfc8"/><rect x="1" y="1" width="31" height="20" fill="#ddd0b2"/><g stroke="#d9ccb0"><line x1="1" y1="21" x2="95" y2="21"/><line x1="1" y1="41" x2="95" y2="41"/><line x1="32" y1="1" x2="32" y2="61"/><line x1="64" y1="1" x2="64" y2="61"/></g></svg><h3>Both</h3><p>A cross-table: kinds down the side, authors across the top. The corner cell can name the rows.</p></div>
+</div>
+
+<h2>What a reader does</h2>
+<div class="join">
+  <ol class="steps">
+    <li>Press <b>Table</b>, under <i>Add</i> in the tools. Or double-click the board where it should go, and choose <i>Table</i> beside <i>Note</i>, <i>Question</i> and <i>Box</i>.</li>
+    <li>In the side, <i>A new table</i>: move over the little grid and click to choose its size, or tap on an iPad, or type the number of columns and rows. Tick <i>Headings across the top</i>, <i>Headings down the left side</i>, both or neither. A small preview shows the table as it will be. Give it a name if you like, and a group.</li>
+    <li><b>Put it on the board.</b> It appears where you double-clicked, or in the middle of the view, with its first cell open for typing.</li>
+    <li>Type. <kbd>Tab</kbd> keeps the cell and opens the next, <kbd>⇧Tab</kbd> the one before; <kbd>Tab</kbd> in the last cell adds a row. <kbd>Enter</kbd> keeps it and stops, <kbd>⇧Enter</kbd> starts a new line in the cell, <kbd>Esc</kbd> leaves the cell as it was. Every cell kept is one step for undo.</li>
+    <li>Later, double-click any cell to change it, or tap a cell of a table that is already selected. Double-click the name above it to rename it.</li>
+    <li>Click the table, and the side shows its size and headings again, to change; and, for the cell last clicked, <i>Row: insert above · insert below · delete</i> and <i>Column: insert left · insert right · delete</i>.</li>
+    <li>Drag its corner <b>◢</b> to widen the whole table, or the line between two columns to widen one. Rows grow to fit what is written in them.</li>
+  </ol>
+</div>
+
+<h2>Where the size is chosen</h2>
+<div class="cards">
+  <div class="card pick">
+    <h3>A · In the side, a grid and the numbers</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">Where a new note or question is made now, so it is found where a reader looks</li>
+      <li class="plus">The grid is quick with a mouse or a finger; the numbers serve beyond it and for exact sizes</li>
+      <li class="plus">Room for the two heading ticks, a name, the group and a preview</li>
+      <li class="plus">The same form, opened on a table already made, changes its size and headings</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>B · A grid that drops down from the button</h3>
+    <span class="verdict meh">Possible</span>
+    <ul>
+      <li class="plus">One sweep and a click, as in Word</li>
+      <li class="minus">No room for headings: they would be set afterwards, in the side anyway</li>
+      <li class="minus">Small squares under a finger, and a pop-up the board’s other tools do not have</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>C · A Table tool: drag one out</h3>
+    <span class="verdict no">Not advised</span>
+    <ul>
+      <li class="plus">As the <i>Box</i> tool draws a box</li>
+      <li class="minus">The drag gives a size on the board, not a number of rows and columns, which would still have to be asked</li>
+      <li class="minus">Another letter on the keyboard and another tool in the palette, for what a button does</li>
+    </ul>
+  </div>
+</div>
+
+<h2>What it needs</h2>
+<table class="need">
+  <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+  <tr><th>Piece</th><th>What it does</th><th>Who</th></tr>
+  <tr><td><code>topic-board.html</code>: the card</td>
+      <td>A <code>table</code> kind: drawn as a real table, with its name above, its headings shaded, the corner grip and the arrow knob; a <i>Tables</i> layer; its title wherever a card is named (<i>Table: Kant’s table of nothing</i>, or <i>Table, 3 × 5</i>); its cells searched by <i>Find on the board</i>; laid out by <i>Tidy</i> as a note is.</td>
+      <td rowspan="4">Whoever makes it merges it: <code>logic-portal/</code> needs no approval</td></tr>
+  <tr><td><code>topic-board.html</code>: making one</td>
+      <td><i>Table</i> under <i>Add</i> and in the double-click chooser; the side’s <i>A new table</i>, with the grid, the two numbers, the two heading ticks, a name, the group and the preview.</td></tr>
+  <tr><td><code>topic-board.html</code>: changing one</td>
+      <td>Typing in a cell in place, with <kbd>Tab</kbd> from cell to cell; the side’s size, headings and row and column actions; the corner grip and the column edges.</td></tr>
+  <tr><td>The side’s introduction and the portal’s <code>README.md</code></td>
+      <td>A line on tables in the board’s introduction, beside <i>Boxes</i>, and a sentence under <i>A board for a topic</i>.</td></tr>
+</table>
+
+<h2>Where a table is kept</h2>
+<pre><span class="c">one more card in the board's "items", kept in My topics' store under boards[topic], as every card is</span>
+{"id":"t-mi3k2a9f","kind":"table","model":null,
+ "label":"Kant’s table of nothing, KrV A 292",
+ "head":{"top":true,"left":true},
+ "cells":[["Kind","Kant’s heading","His example"],
+          ["ens rationis","Leerer Begriff ohne Gegenstand","Noumena"],
+          ["nihil privativum","Leerer Gegenstand eines Begriffs","Schatten, Kälte"],
+          ["ens imaginarium","Leere Anschauung ohne Gegenstand","reiner Raum, reine Zeit"],
+          ["nihil negativum","Leerer Gegenstand ohne Begriff","Figur von zwei Seiten"]],
+ "cw":[150,250,190],"quotes":[],"date":"2026-11-16"}</pre>
+<ul class="plain">
+  <li><code>cells</code> holds the words, a row at a time. The numbers of rows and columns are its shape, never kept beside it, so that the two cannot disagree. A short row read from a file is filled out with empty cells, never cut.</li>
+  <li><code>head.top</code> and <code>head.left</code> say whether the first row and the first column are headings. They change only how those cells are drawn.</li>
+  <li><code>cw</code> is each column’s width on the board, and the table’s width is their sum. Missing, or the wrong length, each column takes 140. The height is never kept: the rows grow to fit their words.</li>
+  <li><code>label</code> is its name, as a box has. <code>quotes</code> is empty, as for a note or a box, so the code that reads every card’s passages passes over it.</li>
+</ul>
+<p class="note"><b>Nothing else changes.</b> The store’s key, <code>kantlab-topics-v1</code>, its <code>v</code>, its fields and the GitHub file stay as they are. Both <code>topics.js</code> and the board keep every card with an id whatever its kind, so an older copy of either, open in another tab, keeps a table and saves it back untouched; the board shows one as an empty note until it is reloaded.</p>
+
+<h2>Safeguards and limits</h2>
+<div class="two">
+  <div>
+    <h3>Safeguards built in</h3>
+    <ul>
+      <li>Your words are never lost without your saying so. Making a table smaller, or deleting a row or a column, asks first when there are words in what would go, and undo brings it back either way.</li>
+      <li>Turning a heading off keeps its words, and turning it on again makes them headings again.</li>
+      <li>Cells are text, escaped as everything else on the board is: nothing typed or pasted into one is ever read as HTML.</li>
+      <li>The page fills in nothing, as everywhere in the portal: no headings guessed, no cells completed.</li>
+      <li>Deleting a table asks, as deleting any card does, and takes its arrows with it.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Limits to know</h3>
+    <ul>
+      <li>A table is one card: an arrow goes to the table, not to one of its cells.</li>
+      <li>A cell holds words, not passages: a citation typed in it is not a link to the portal (decision 3).</li>
+      <li>Not a spreadsheet: no formulas, sorting or merged cells. At most 12 columns and 40 rows, a number at the top of the script.</li>
+      <li>The board merges card by card. The same table changed on two computers before they meet: the one changed later stands, whole, as for any card.</li>
+      <li>Annotations belong to passages, so a table’s words cannot be annotated.</li>
+      <li>Zoomed far out, a table shows its name large, as a box does, and its cells’ words become too small to read.</li>
+      <li>The study’s board does not get tables: the two boards go their own ways, and an improvement is brought across by asking for it.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>For the session that builds it</h2>
+<div class="tech">
+  <ul>
+    <li><b>Scope:</b> <code>logic-portal/topic-board.html</code> and a sentence in <code>logic-portal/README.md</code>. Not <code>topics.js</code>, the study, or <code>data/</code>. Build from <code>main</code> as it then stands: another change to this page, finding among the <i>Passages</i>, was being made when this was written, in other parts of it.</li>
+    <li><b>Data:</b> among the consts, <code>TABLE_MAX = { cols: 12, rows: 40 }</code> and <code>TABLE_CW = 140</code>; <code>{ key: 'table', label: 'Tables', mark: 'sq' }</code> in <code>LAYERS</code>, whose count in <code>renderLayers()</code> then works as it is. A <code>tableCells(it)</code> that gives the cells rectangular, as strings and at least 1 × 1, for drawing and editing, without writing a cut back.</li>
+    <li><b>Drawing it:</b> a branch in <code>cardHtml()</code> before the note’s: <code>.card.k-table</code> holding a <code>.tcap</code> for the name and a <code>&lt;table&gt;</code> with a <code>&lt;colgroup&gt;</code> from <code>cw</code>, <code>&lt;th scope="col"&gt;</code> in the first row when <code>head.top</code>, <code>&lt;th scope="row"&gt;</code> in the first column when <code>head.left</code>, every cell <code>data-cell="r,c"</code> with its words <code>esc()</code>ed and <code>white-space: pre-wrap</code>. Then the <code>.bgrip</code> and the <code>.knob</code>. Headings in <code>--parchment-dark</code>, borders in <code>--line-soft</code>, nothing outside the board’s palette. In <code>#world.far</code> the name grows as <code>.blab</code> does. <code>cardTitle()</code> gains its branch, or a table would be named a note.</li>
+    <li><b>Making it:</b> <code>data-add="table"</code> under <i>Add</i> and <code>data-new="table"</code> in <code>doubleAt()</code>’s chooser, the latter passing <code>at</code>. A <code>sideTableForm()</code> beside <code>sideCardForm()</code>: a 10 × 8 grid of buttons, lit on pointer movement and set on click or tap, kept in step with two number inputs (1 to <code>TABLE_MAX</code>); the two ticks, top on and left off to begin with; the name, <code>modelSelect()</code> and a preview drawn by the same code as the card. <code>saveCard()</code> gains the table’s branch, filling the cells with <code>''</code>, then opens the first cell for typing.</li>
+    <li><b>Typing in it:</b> an <code>editCell(id, r, c)</code> built on <code>inlineEdit()</code>, which needs one addition: an optional handler for <kbd>Tab</kbd> that calls <code>preventDefault()</code>, keeps the cell and opens the next once <code>render()</code> has run. Each cell kept is its own <code>change()</code>. In <code>doubleAt()</code>, a <code>[data-cell]</code> under the pointer edits that cell, and <code>editInPlace()</code> on a table edits its name. For a tap on a table already selected, note the cell in <code>pointerdown</code> (<code>drag.cell</code>) and edit it in <code>pointerEnd()</code> where <code>editInPlace(d.clicked)</code> is called now.</li>
+    <li><b>Changing it:</b> in <code>sideCard()</code>, a table’s branch with the two numbers and the two ticks, each applied at once through <code>change()</code>, rows and columns added or taken at the end; and the row and column actions on the cell last clicked, kept in a module <code>let</code>. A <code>confirm()</code> when a row or column to go has words. <code>cw</code> grows and shrinks with the columns.</li>
+    <li><b>Sizing it:</b> the <code>.bgrip</code> on a table starts a <code>tablesize</code> drag that scales every <code>cw</code> together, none under 60; a thin <code>.tcol</code> handle on each column’s right edge starts a <code>colsize</code> drag for that column alone. Both save in <code>pointerEnd()</code> as <code>boxsize</code> does, and <code>size[id]</code> is measured afresh so that arrows meet the table’s edge.</li>
+    <li><b>Elsewhere:</b> <code>matches()</code> adds the name and every cell to what it searches; <code>tidy()</code> puts tables among <code>rest</code>, as notes; <code>dropTarget()</code> lets a table join a group, as a note does and a box does not; a line for tables in <code>sideIntro()</code>. Deleting with <kbd>Delete</kbd> already works for any card.</li>
+    <li><b>Checking the build:</b> a syntax check of the page’s script, with HTML comments stripped first. Then, in the browser, on a topic made for the purpose: a 3 × 5 table with both headings; type through it with <kbd>Tab</kbd> and add a row from the last cell; untick and tick the headings and see the words stay; take a row with words off, see it asked, and undo; widen a column and the table; move it, put it in a group, draw an arrow from a passage to it; find a word in a cell; photograph and bring back; <i>Export</i> and <i>Import</i>; reload. Then, with the table there, save from an unchanged copy of today’s <code>topic-board.html</code> and from My topics, each in another tab, and confirm the table is still whole. Tap a selected table’s cell with touch emulation on. A clean console throughout. Delete the topic afterwards.</li>
+  </ul>
+</div>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li><b>Headings:</b> two ticks, across the top and down the left side, either or both (recommended), or a single tick for a heading row alone?</li>
+    <li><b>Where the size is chosen:</b> in the side, a grid with the numbers beside it (recommended), or a grid that drops down from the <i>Table</i> button, as in Word, with headings set afterwards?</li>
+    <li><b>Passages in cells:</b> leave cells as words for now (recommended), or let a cell hold one of the topic’s passages, dragged in from <i>Passages</i>, showing its citation and opening in the portal when clicked? That is a second change, of about the same size as this one.</li>
+    <li><b>Copying and pasting:</b> should a table copied from Word, Numbers, Excel or Google Sheets become a table when pasted on the board, and <i>Copy as text</i>, in the side, give a table back as tab-separated lines to paste into them? About 60 lines more; only the cells’ text would be taken from what is pasted.</li>
+  </ol>
+</div>
+
+<p class="note"><b>Effort:</b> one session: about 300 lines in <code>topic-board.html</code>, a line in the board’s introduction and a sentence in the portal’s README. Nothing to set up on GitHub. Nothing has been built yet.</p>
+
+</div>
+</body>
+</html>

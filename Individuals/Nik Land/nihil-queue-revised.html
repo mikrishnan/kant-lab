@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The queue, revised — the nihil negativum, tool 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:16.5px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 1000px; margin: 0 auto; padding: 30px 36px 44px; }
+  .kicker { font:500 12px/1 Cinzel, Georgia, serif; letter-spacing:.16em; color:var(--faded); text-transform:uppercase; }
+  h1 { margin:10px 0 2px; font:600 32px/1.15 Cinzel, Georgia, serif; letter-spacing:.02em; color:var(--accent); }
+  h1 i { font-family:'EB Garamond', Georgia, serif; font-weight:600; letter-spacing:0; text-transform:none; }
+  .sub { margin:0 0 14px; font-style:italic; font-size:18px; color:var(--soft); }
+  hr.double { border:0; border-top:3px double var(--accent); margin:0 0 20px; }
+  p { margin:0 0 8px; }
+  .lab { font:600 12px/1 Cinzel, Georgia, serif; letter-spacing:.1em; color:#9a6b3d; text-transform:uppercase; margin-right:4px; }
+  .builds { color:var(--faded); font-size:15.5px; } .builds b { color:var(--accent); }
+
+  /* what changed */
+  .changed { background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:12px 18px 10px; margin-bottom:22px; }
+  .changed h2 { margin:0 0 8px; font:600 14px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+  .changed table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; }
+  .changed col.c1 { width:17%; } .changed col.c2 { width:38%; } .changed col.c3 { width:45%; }
+  .changed th, .changed td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--rule); }
+  .changed tr:last-child td { border-bottom:0; }
+  .changed th { font:600 11.5px/1 Cinzel, Georgia, serif; letter-spacing:.1em; color:var(--faded); text-transform:uppercase; }
+  .was { color:var(--faded); }
+
+  /* the section, laid out as in the working paper */
+  .sec { border-top:1px solid var(--rule); padding-top:16px; }
+  .sechead { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+  .num { flex:none; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font:600 17px/1 Cinzel, Georgia, serif; }
+  .sechead h2 { margin:0; font:600 21px/1.1 Cinzel, Georgia, serif; letter-spacing:.06em; color:var(--accent); }
+  .sechead .tag { font-style:italic; font-size:17.5px; color:var(--soft); }
+  .cols { display:grid; grid-template-columns: 1fr; gap:16px; }
+
+  /* the four kinds, in the Critique's words */
+  .kinds { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; margin:6px 0 14px; }
+  .kind { background:var(--card); border:1px solid var(--rule); border-top:4px solid var(--k); border-radius:4px; padding:8px 10px; }
+  .kind .n { font:600 12px/1 Cinzel, Georgia, serif; color:var(--k); letter-spacing:.08em; }
+  .kind .lt { font-style:italic; font-weight:600; font-size:17px; }
+  .kind .de { font-size:14.5px; color:var(--soft); }
+  .k1 { --k:#5c3d1e; } .k2 { --k:#2f5a7a; } .k3 { --k:#6b5a1e; } .k4 { --k:#8a2b1c; }
+  .kcap { font-size:14px; color:var(--faded); font-style:italic; margin:-6px 0 12px; }
+
+  /* mock-up */
+  .mock { background:var(--paper); border:1px solid var(--rule); border-radius:6px; padding:12px 16px 10px; box-shadow:0 1px 3px rgba(60,40,20,.08); }
+  .live { display:flex; justify-content:space-between; align-items:center; font-size:14px; color:var(--faded); margin-bottom:8px; flex-wrap:wrap; gap:6px; }
+  .live .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--auto); margin-right:5px; vertical-align:1px; }
+  .filter { display:inline-flex; gap:4px; align-items:center; }
+  .fchip { border:1px solid var(--rule); border-radius:999px; padding:0 8px; font-size:13px; background:#fff; color:var(--faded); }
+  .fchip.on { border-color:var(--accent); color:#fff; background:var(--accent); }
+  table.q { width:100%; border-collapse:collapse; table-layout:fixed; font-size:15px; }
+  table.q col.cn { width:4%; } table.q col.cp { width:33%; } table.q col.ck { width:10.5%; } table.q col.cnone { width:8%; } table.q col.cv { width:13%; }
+  table.q th { font:600 11px/1.2 Cinzel, Georgia, serif; letter-spacing:.06em; color:var(--faded); text-transform:uppercase; text-align:center; padding:4px 3px 6px; border-bottom:1px solid var(--accent); vertical-align:bottom; }
+  table.q th.l { text-align:left; }
+  table.q th small { display:block; font:italic 400 12.5px/1.15 'EB Garamond', Georgia, serif; letter-spacing:0; text-transform:none; color:var(--k); }
+  table.q th.hk { color:var(--k); }
+  table.q td { padding:7px 3px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.q td.c { text-align:center; }
+  .rn { color:var(--faded); }
+  .ph { font-style:italic; }
+  .box { display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:22px; border:1px solid var(--rule); border-radius:3px; background:#fff; font:600 12px/1 Cinzel, Georgia, serif; color:var(--faded); padding:0 3px; gap:2px; }
+  .box.on { background:var(--k); border-color:var(--k); color:#fff; }
+  .box.none.on { background:var(--soft); border-color:var(--soft); }
+  .who { font:600 11px/1 Cinzel, Georgia, serif; }
+  .vd { font-size:13px; border:1px solid; border-radius:10px; padding:0 7px; display:inline-block; line-height:1.4; }
+  .vd.agree { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .vd.differ { color:var(--warn); border-color:var(--warn); background:var(--warntint); border-style:dashed; }
+  .vd.unread { color:var(--faded); border-color:var(--rule); }
+  .vd.read { color:var(--soft); border-color:var(--soft); }
+  .notel { font-size:14px; color:var(--soft); font-style:italic; margin-top:2px; }
+  .bar { height:9px; border-radius:5px; background:var(--tint); margin:10px 0 4px; overflow:hidden; display:flex; }
+  .bar span { background:var(--accent); }
+  .bar span.b2 { background:#a07a52; }
+  .barcap { font-size:13.5px; color:var(--faded); display:flex; justify-content:space-between; }
+  .mcap { font-size:14px; color:var(--faded); font-style:italic; margin-top:8px; }
+  .foot { margin-top:22px; padding-top:8px; border-top:1px solid var(--rule); display:flex; justify-content:space-between; font:500 11.5px/1 Cinzel, Georgia, serif; letter-spacing:.14em; color:var(--faded); text-transform:uppercase; }
+  @media print { body { background:#fff; } .page { padding:18px 22px; } .mock, .changed { box-shadow:none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="kicker">Kant Lab · Seminar working paper · 4 November 2026 · Revision of tool 2</div>
+<h1>The queue, revised</h1>
+<p class="sub">Each passage flagged against Kant’s table of nothing, by several readers at once</p>
+<hr class="double">
+
+<div class="changed">
+  <h2>What changed from the working paper</h2>
+  <table>
+    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+    <tr><th></th><th>Was</th><th>Now</th></tr>
+    <tr><td><b>The verdict</b></td>
+        <td class="was">One of three: <i>bears on it</i>, <i>does not</i>, <i>unsure</i>. Then a free-text “question it bears on”.</td>
+        <td>The four kinds of nothing from the Critique’s table (A 292 / B 348), in any combination, or <i>none of the four</i>. The four kinds stand in for the free-text question.</td></tr>
+    <tr><td><b>“Unsure”</b></td>
+        <td class="was">A verdict of its own.</td>
+        <td>Dropped. A reader who can’t decide adds a note and ticks nothing, and the passage stays <i>not yet read</i>.</td></tr>
+    <tr><td><b>Saving</b></td>
+        <td class="was">Verdicts saved as a file in the repository, as class sessions are, when someone publishes them.</td>
+        <td>Each flag is saved to GitHub as it is made. Everyone working on the queue sees it within about half a minute, without reloading.</td></tr>
+    <tr><td><b>Working together</b></td>
+        <td class="was">The queue dealt out among participants.</td>
+        <td>Several readers can work on one queue at the same time, anywhere in it, without overwriting each other. It can still be dealt out by number.</td></tr>
+    <tr><td><b>Unchanged</b></td>
+        <td colspan="2">The four ground rules. The tool never flags, suggests or pre-ticks anything. Each flag carries its reader’s name. Where readers differ, the passage goes on the list for seminar. The order is one you choose and can see.</td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <div class="sechead"><div class="num">2</div><h2>The queue</h2><span class="tag">A search of three hundred hits, sorted against the table of nothing.</span></div>
+
+  <p><span class="lab">You’d see</span> Any search becomes a numbered queue. Beside each passage are the four kinds of nothing, in the Critique’s own words. A reader ticks every kind the passage bears on (one, several, or <i>none of the four</i>) and can add a line of note. <i>None</i> counts as read. A passage nobody has flagged shows <i>not yet read</i>. A bar shows how much of the queue has been read. Each kind filters the queue, so you can ask for every passage someone flagged <i>nihil privativum</i>. Where two readers’ ticks differ, the passage goes on a list for seminar.</p>
+
+  <div class="kinds">
+    <div class="kind k1"><div class="n">1</div><div class="lt">ens rationis</div><div class="de">Leerer Begriff ohne Gegenstand</div></div>
+    <div class="kind k2"><div class="n">2</div><div class="lt">nihil privativum</div><div class="de">Leerer Gegenstand eines Begriffs</div></div>
+    <div class="kind k3"><div class="n">3</div><div class="lt">ens imaginarium</div><div class="de">Leere Anschauung ohne Gegenstand</div></div>
+    <div class="kind k4"><div class="n">4</div><div class="lt">nihil negativum</div><div class="de">Leerer Gegenstand ohne Begriff</div></div>
+  </div>
+  <p class="kcap">“Nichts als”: the table of nothing, KrV A 292 / B 348, as the tool would label its four boxes. Each label opens the table in the Logic Portal.</p>
+
+  <p><span class="lab">Live, and shared</span> Every tick is saved to GitHub as it is made and signed with the reader’s GitHub name. Several people can work through one queue at the same time. Each reader’s ticks are kept in a file of their own, so no one can overwrite anyone else’s, and the others see them within about half a minute. The record of who ticked what, and when, is kept on GitHub.</p>
+
+  <p><span class="lab">On this topic</span> First the 69 notes filed on § 7 (for 43, the only evidence is the AA’s block heading), then the 302 that use <i>nichts</i> or <i>nihil</i>.</p>
+
+  <p><span class="lab">Left to you</span> Every tick. The tool never flags a passage, never suggests a kind, and never treats an unread passage as <i>none</i>. The order is one you choose and can see: date, §, text.</p>
+
+  <p class="builds"><b>Builds on</b> the portal’s search and class sessions. Flags are saved on GitHub, one file per reader; the implementation brief gives the details. <b>Size</b> medium.</p>
+
+  <div class="mock">
+    <div class="live">
+      <span><span class="dot"></span>Saved · A and B working now · others’ ticks updated 12 s ago</span>
+      <span class="filter">Show <span class="fchip on">all</span><span class="fchip">1</span><span class="fchip">2</span><span class="fchip">3</span><span class="fchip">4</span><span class="fchip">none</span><span class="fchip">for seminar</span><span class="fchip">not yet read</span></span>
+    </div>
+    <table class="q">
+      <colgroup><col class="cn"><col class="cp"><col class="ck"><col class="ck"><col class="ck"><col class="ck"><col class="cnone"><col class="cv"></colgroup>
+      <tr>
+        <th class="l">#</th><th class="l">Note · phase · how filed</th>
+        <th class="hk k1">1<small>ens rationis</small></th>
+        <th class="hk k2">2<small>nihil privativum</small></th>
+        <th class="hk k3">3<small>ens imaginarium</small></th>
+        <th class="hk k4">4<small>nihil negativum</small></th>
+        <th>None</th><th>Readers</th>
+      </tr>
+      <tr>
+        <td class="rn">1</td>
+        <td><b>R 3711</b> · <span class="ph">δ? ε2?</span> · “ZuM § 9 bzw. 7”</td>
+        <td class="c"><span class="box k1"></span></td>
+        <td class="c"><span class="box k2"></span></td>
+        <td class="c"><span class="box k3"></span></td>
+        <td class="c"><span class="box k4 on"><span class="who">A B</span></span></td>
+        <td class="c"><span class="box none"></span></td>
+        <td><span class="vd agree">A, B agree</span></td>
+      </tr>
+      <tr>
+        <td class="rn">2</td>
+        <td><b>R 3720</b> · <span class="ph">ε2? ι2? κ3? (µ? ρ2? ψ?)</span> · no § stated
+          <div class="notel">A: “on contradiction, not on nothing”</div></td>
+        <td class="c"><span class="box k1"></span></td>
+        <td class="c"><span class="box k2"></span></td>
+        <td class="c"><span class="box k3"></span></td>
+        <td class="c"><span class="box k4"></span></td>
+        <td class="c"><span class="box none on"><span class="who">A</span></span></td>
+        <td><span class="vd read">read by A</span></td>
+      </tr>
+      <tr>
+        <td class="rn">3</td>
+        <td><b>R 3754</b> · <span class="ph">ζ</span> · AA block “§ 7–18”</td>
+        <td class="c"><span class="box k1"></span></td>
+        <td class="c"><span class="box k2 on"><span class="who">A</span></span></td>
+        <td class="c"><span class="box k3"></span></td>
+        <td class="c"><span class="box k4 on"><span class="who">A B</span></span></td>
+        <td class="c"><span class="box none"></span></td>
+        <td><span class="vd differ">readers differ: for seminar</span></td>
+      </tr>
+      <tr>
+        <td class="rn">4</td>
+        <td><b>R 4658</b> · <span class="ph">ο</span> · “ZuM § 109”</td>
+        <td class="c"><span class="box k1"></span></td>
+        <td class="c"><span class="box k2"></span></td>
+        <td class="c"><span class="box k3"></span></td>
+        <td class="c"><span class="box k4"></span></td>
+        <td class="c"><span class="box none"></span></td>
+        <td><span class="vd unread">not yet read</span></td>
+      </tr>
+    </table>
+    <div class="bar"><span style="width:2.9%"></span><span class="b2" style="width:1.45%"></span></div>
+    <div class="barcap"><span>3 of the 69 notes on § 7 read · 2 by two readers · 1 for seminar</span><span>A has read 3 · B has read 2</span></div>
+    <p class="mcap">Mock-up: the notes, phases and filings are real, as in the working paper. The ticks, the note and readers A and B are invented. Read across a row for one passage’s flags, and down a column for every passage flagged as one kind. “Readers differ” is the tool’s own finding, so it is drawn dashed.</p>
+  </div>
+</div>
+
+<div class="foot"><span>Kant Lab · the nihil negativum · tool 2, revised</span><span>Implementation: nihil-queue-implementation-brief.html</span></div>
+</div>
+</body>
+</html>

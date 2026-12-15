@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — parallels: words that answer each other across a topic’s passages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  h3.grp { margin:18px 0 8px; font:600 15px/1.25 Georgia, serif; color:var(--soft); }
+  p { margin:0 0 8px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  pre { font-family: Menlo, monospace; font-size: 12px; line-height:1.5; background:var(--card); border:1px solid var(--rule); padding:10px 12px; margin:0 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  pre .c { color:var(--faded); }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  table.need col.c1 { width:22%; } table.need col.c2 { width:64%; } table.need col.c3 { width:14%; }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .card p { font-size:15px; margin:0 0 6px; } .card p:last-child { margin:0; }
+  .card svg.th { display:block; width:100%; height:auto; margin:0 0 8px; background:#f7f2e4; border:1px solid var(--rule); border-radius:4px; }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .later { color:var(--faded); border-color:var(--faded); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  .three { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .box { background:var(--card); border:1px solid var(--rule); padding:10px 13px; }
+  .box h3 { margin:0 0 4px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  .box p { font-size:15px; margin:0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two ul { margin:0; padding-left:18px; font-size:15.5px; } .two li { margin:0 0 5px; }
+  .two h3 { margin:0 0 6px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  ol.steps { margin:0; padding-left:20px; font-size:15.5px; } ol.steps li { margin:0 0 4px; }
+  .join { background:var(--card); border:1px solid var(--rule); padding:12px 16px; }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  ul.plain { margin:0; padding-left:18px; font-size:15.5px; } ul.plain li { margin:0 0 5px; }
+  kbd { font-family: inherit; font-size: 14px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: #fff; }
+  svg text { font-family: Georgia, serif; }
+  .key { display:inline-block; min-width:1.2em; text-align:center; font:600 12px/1.45 Georgia, serif; color:#fff; border-radius:8px; padding:0 4px; vertical-align:1px; }
+
+  /* the mock board, drawn inside the illustrations */
+  .a { --pc:#3b5068; } .b { --pc:#9a6a1e; } .c { --pc:#6b4e7a; } .d { --pc:#3f6b63; }
+  .key.a, .key.b, .key.c, .key.d { background: var(--pc); }
+  .fc { box-sizing:border-box; height:100%; background:#fbf8f1; border:1.2px solid #b8a88a; border-left:4px solid #b8a88a; border-radius:6px; padding:4px 7px; font: italic 12px/1.3 'EB Garamond', Georgia, serif; color:#2b2118; overflow:hidden; }
+  .fc.tiny { font-size:10px; line-height:1.25; padding:3px 5px; border-left-width:3px; }
+  .fc.cite { font-style:normal; color:#5c3d1e; font-weight:600; }
+  .fc .ct { display:block; font-style:normal; font-weight:400; font-size:0.86em; color:#7a6a52; margin-top:2px; }
+  .fc.faded { color:#a3957f; }
+  .pa { background: color-mix(in srgb, var(--pc) 30%, transparent); border-radius:2px; padding:0 1px; color:#2b2118; }
+  .pa.dim { background: color-mix(in srgb, var(--pc) 13%, transparent); }
+  .pa[data-l]::after, .pl[data-l]::after { content: attr(data-l); font: 600 0.62em/1 Georgia, serif; font-style: normal; vertical-align: 0.55em; margin-left: 1px; color: var(--pc); }
+  .pl { color:#2b2118; }
+  .hov { outline: 2px solid #d9a441; outline-offset: 0.5px; border-radius:2px; background: rgba(217,164,65,0.2); color:#2b2118; }
+  .chip { display:inline-block; min-width:1.2em; text-align:center; font: 600 0.75em/1.4 Georgia, serif; font-style:normal; color:#fff; background: var(--pc); border-radius:0.7em; padding:0 0.3em; margin-right:2px; }
+  .chips { display:block; margin-top:3px; }
+  .sidep { box-sizing:border-box; height:100%; font: 11.5px/1.32 'EB Garamond', Georgia, serif; color:#2b2118; }
+  .sidep .qt { font-style:italic; }
+  .ap { border-left:3px solid var(--pc); background:#fff; border-radius:0 5px 5px 0; padding:2px 6px 3px; margin:0 0 5px; font-size:11.5px; line-height:1.3; }
+  .ap b { color: var(--pc); }
+  .ap .w { font-style:italic; }
+  .ap .k { color:#7a6a52; font-style:italic; }
+  .sidep.tiny .ap { font-size:9.5px; padding:1px 5px 2px; margin-bottom:3px; }
+  .slip { box-sizing:border-box; height:100%; background:#fff; border:1px solid var(--pc); border-radius:3px; padding:1px 5px; font: italic 9.5px/1.3 'EB Garamond', Georgia, serif; color:#2b2118; overflow:hidden; white-space:nowrap; }
+  .syn { width:100%; border-collapse:collapse; table-layout:fixed; font: 9px/1.2 'EB Garamond', Georgia, serif; }
+  .syn th, .syn td { border:0; border-bottom:1px solid #e3d8bf; padding:2px 3px; vertical-align:top; text-transform:none; letter-spacing:0; }
+  .syn th { font-weight:600; color:#5c3d1e; font-size:9px; }
+  .syn td { font-style:italic; color:#2b2118; }
+  .syn td.l { width:12%; font-style:normal; }
+  .syn td.none { color:#b0a48e; font-style:normal; }
+
+  @page { size: letter; margin: 0.45in; } @media print { body { background:#fff; font-size:16px; } .page { padding:0; max-width:none; zoom:0.86; } h2, h3.grp { break-after:avoid; } .two, .three, pre, svg, .card, tr, .box { break-inside:avoid; } .page > p.sub { margin-bottom:12px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Parallels: words that answer each other</h1>
+<p class="sub">Executive brief · 16 November 2026 · for the Logic Portal’s topic board, <code>logic-portal/topic-board.html</code>, the board each topic in My topics has (not the study’s board) · how a reader could mark that some words or sentences in one passage correspond to some in another, across as many of a topic’s passages as say the same thing, and see at a glance which words answer to which</p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Yes, and nothing new has to be set up.</b> The board can already annotate a passage’s words, and say that they are <i>Relevant to…</i> a whole card. What it can’t yet say is that <i>these</i> words here answer to <i>those</i> words there. The recommended answer is a <b>parallel</b>: a named set of places, each some words of one passage, as many passages as you like. <i>nihil negativum</i> in Baumgarten § 7, <i>(nihil negativum)</i> in KrV A 291 and <i>Leerer Gegenstand ohne Begriff nihil negativum</i> in the table at A 292 are one parallel, (a).</p>
+  <p><b>How you make one:</b> select words in a passage in the side, as for an annotation, and choose <b>Parallel…</b>. The parallel is now <i>in hand</i>, like a highlighter you have picked up: open the next passage, select its words, and the bar offers <b>+ (a) nihil negativum</b> first. <b>How you see it:</b> its words tinted in its colour, with a small letter, in every passage it touches, on the cards and in the side; a list beneath each passage of the words elsewhere that answer to its words, as the Academy Edition’s <i>Vgl.</i> does; a thread on the board from each card to a small knot marked (a); and, pointing at any of the words, their partners lighting up everywhere.</p>
+  <p>This brief sets out <b>every way of doing it that is worth weighing</b>: sixteen ways of showing a parallel, eight of making one, three of what one is, and three each of what kinds it has and where it is kept, each with a verdict. Recommended is a first stage of about 500 lines, all in <code>topic-board.html</code>, which needs nobody’s approval, then a <b>Compare</b> view of two to four passages side by side, bands joining their words, as a second. <code>topics.js</code> is not touched: parallels are kept with the annotations, which it already keeps whatever their kind.</p>
+</div>
+
+<h2>How it works</h2>
+<svg viewBox="0 0 860 446" width="100%" role="img" aria-label="On the left, a topic's board with three passage cards: Baumgarten § 7, KrV A 291 and KrV A 292. The words that correspond are tinted in four colours and lettered a to d. Parallel a, nihil negativum, is chosen: a thread runs from each of the three cards to a knot marked a, and the card for A 292 shows the words that belong to it. Parallels b, c and d join the first two cards as faint rungs. On the right, the side shows Baumgarten § 7 in full, its words lit, and beneath it a list of the words elsewhere that answer to each.">
+  <!-- the board -->
+  <rect x="10" y="14" width="548" height="392" rx="5" fill="#f7f2e4" stroke="#d6c9a8"/>
+  <text x="24" y="36" font-size="12.5" fill="#7a6a52">The topic’s board</text>
+  <rect x="150" y="22" width="398" height="22" rx="11" fill="#fff" stroke="#d6c9a8"/>
+  <text x="162" y="37" font-size="12" fill="#2b2118">Showing <tspan fill="#3b5068" font-weight="600">(a) nihil negativum</tspan> on each card · <tspan fill="#8b5e3c" text-decoration="underline">Show everything (Esc)</tspan></text>
+  <!-- rungs for b, c, d between the first two cards, faint while a is chosen -->
+  <g opacity="0.45">
+    <line x1="250" y1="92" x2="316" y2="92" stroke="#6b4e7a" stroke-width="1.6"/><circle cx="283" cy="92" r="8" fill="#6b4e7a"/><text x="283" y="96" font-size="10" text-anchor="middle" fill="#fff" font-weight="600">c</text>
+    <line x1="250" y1="122" x2="316" y2="122" stroke="#9a6a1e" stroke-width="1.6"/><circle cx="283" cy="122" r="8" fill="#9a6a1e"/><text x="283" y="126" font-size="10" text-anchor="middle" fill="#fff" font-weight="600">b</text>
+    <line x1="250" y1="152" x2="316" y2="152" stroke="#3f6b63" stroke-width="1.6"/><circle cx="283" cy="152" r="8" fill="#3f6b63"/><text x="283" y="156" font-size="10" text-anchor="middle" fill="#fff" font-weight="600">d</text>
+  </g>
+  <!-- the threads of a, to its knot -->
+  <g fill="none" stroke="#3b5068" stroke-width="2">
+    <path d="M200,204 Q222,236 270,246"/>
+    <path d="M366,204 Q344,236 296,246"/>
+    <path d="M286,290 L284,260"/>
+  </g>
+  <circle cx="283" cy="248" r="11" fill="#3b5068" stroke="#fff" stroke-width="2"/><text x="283" y="252.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="600">a</text>
+  <text x="300" y="276" font-size="11" font-style="italic" fill="#3b5068">the knot: click it, or any (a)</text>
+  <!-- the cards -->
+  <foreignObject x="24" y="54" width="226" height="150"><div class="fc">“<span class="pa a" data-l="a">Nihil negativum</span>, cf. §. 54, irrepraesentabile, <span class="pa b dim" data-l="b">impossibile</span>, repugnans, (absurdum, cf. §. 13,) <span class="pa c dim" data-l="c">contradictionem involvens</span>, implicans, contradictorium, est <span class="pa d dim" data-l="d">A et non-A</span>, seu, praedicatorum contradictoriorum nullum est …”<span class="ct">Baumgarten, Metaphysica § 7 · AA 17:24</span><span class="chips"><span class="chip a">a</span><span class="chip b">b</span><span class="chip c">c</span><span class="chip d">d</span></span></div></foreignObject>
+  <foreignObject x="316" y="54" width="226" height="150"><div class="fc">“4) Der Gegenstand eines Begriffs, <span class="pa c dim" data-l="c">der sich selbst widerspricht</span>, ist Nichts, weil der Begriff nichts ist, <span class="pa b dim" data-l="b">das Unmögliche</span>, wie etwa <span class="pa d dim" data-l="d">die geradlinigte Figur von zwey Seiten</span> (<span class="pa a" data-l="a">nihil negativum</span>).”<span class="ct">Kritik der reinen Vernunft, A 291</span><span class="chips"><span class="chip a">a</span><span class="chip b">b</span><span class="chip c">c</span><span class="chip d">d</span></span></div></foreignObject>
+  <foreignObject x="166" y="290" width="240" height="108"><div class="fc">“… 3. Leere Anschauung ohne Gegenstand ens imaginarium 4. <span class="pa a" data-l="a">Leerer Gegenstand ohne Begriff nihil negativum</span>.”<span class="ct">KrV A 292 · its words for (a), from further into the passage than the card’s opening</span><span class="chips"><span class="chip a">a</span></span></div></foreignObject>
+  <!-- the side -->
+  <rect x="572" y="14" width="278" height="392" rx="5" fill="#faf7f0" stroke="#d6c9a8"/>
+  <text x="586" y="36" font-size="14" font-weight="600" fill="#5c3d1e">The side: Baumgarten § 7</text>
+  <foreignObject x="584" y="44" width="256" height="126"><div class="sidep"><span class="qt">“<span class="pa a" data-l="a">Nihil negativum</span>, cf. §. 54, irrepraesentabile, <span class="pa b" data-l="b">impossibile</span>, repugnans, (absurdum, cf. §. 13,) <span class="pa c" data-l="c">contradictionem involvens</span>, implicans, contradictorium, est <span class="pa d" data-l="d">A et non-A</span>, seu, praedicatorum contradictoriorum nullum est subiectum, seu, nihil est, et non est. 0 = A + non-A. Haec propositio dicitur principium contradictionis …”</span></div></foreignObject>
+  <text x="586" y="186" font-family="Cinzel, Georgia, serif" font-size="10" letter-spacing="1.2" fill="#5c3d1e">PARALLELS: THE WORDS THAT ANSWER</text>
+  <foreignObject x="584" y="194" width="256" height="206"><div class="sidep">
+    <div class="ap a"><b>(a) nihil negativum</b> <span class="k">· same term</span><br>KrV A 291 <span class="w">“(nihil negativum)”</span> · KrV A 292 <span class="w">“Leerer Gegenstand ohne Begriff nihil negativum”</span></div>
+    <div class="ap b"><b>(b) impossibile</b> <span class="k">· translation</span><br>KrV A 291 <span class="w">“das Unmögliche”</span></div>
+    <div class="ap c"><b>(c) contradiction</b> <span class="k">· paraphrase</span><br>KrV A 291 <span class="w">“der sich selbst widerspricht”</span></div>
+    <div class="ap d"><b>(d) its instance</b> <span class="k">· example</span><br>KrV A 291 <span class="w">“die geradlinigte Figur von zwey Seiten”</span> <span class="k">· your note: “Kant gives a figure where Baumgarten gives the formula”</span></div>
+  </div></foreignObject>
+  <!-- band -->
+  <rect x="10" y="414" width="840" height="26" rx="4" fill="#e9dcc0"/>
+  <text x="24" y="432" font-size="13.5" fill="#5a4a3a">A parallel is a set of places, each some words of one passage, shown on every board where its passages stand.</text>
+</svg>
+
+<div class="three">
+  <div class="box"><h3>One parallel, many places</h3><p>A parallel has a name, a colour, a letter, and as many places as you give it: two passages, or six. Every place is some words of one passage, kept verbatim with a few words either side, as an annotation is, so it is found again on any card that shows that passage. The same words can belong to more than one parallel.</p></div>
+  <div class="box"><h3>Colour, and a letter</h3><p>Each parallel takes a colour from the board’s own palette for groups, so that no new hues come in, and a letter, (a), (b), kept with it. Muted colours are hard to tell apart when lightly tinted, so the letter does the real work: the same letter in two passages is the same parallel, in print, in black and white, and for colour-blind eyes.</p></div>
+  <div class="box"><h3>Yours, never the page’s</h3><p>Only you make a parallel and only you give it places. The page never adds one, and never merges two because they share words. Two parallels that both run from § 7 to A 291 make no claim about a third passage. A place the page had to find again is dashed, as an annotation is.</p></div>
+</div>
+
+<h2>Every way of showing it</h2>
+<p>Sixteen ways, from the board itself, through reading two passages closely, to an overview of them all. They are not rivals. The recommended first stage is <b>1 to 6 together</b>, with <b>7</b>, Compare, as the second. The rest can be added later, one at a time.</p>
+
+<h3 class="grp">On the board and in the side</h3>
+<div class="cards">
+
+  <div class="card pick">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <foreignObject x="6" y="6" width="120" height="100"><div class="fc tiny">“<span class="pa a">Nihil negativum</span>, cf. §. 54, irrepraesentabile, <span class="pa b">impossibile</span>, repugnans, (absurdum) …”<span class="ct">Baumgarten § 7</span></div></foreignObject>
+      <foreignObject x="134" y="6" width="120" height="100"><div class="fc tiny">“… ist Nichts, weil der Begriff nichts ist, <span class="pa b">das Unmögliche</span>, wie etwa … (<span class="pa a">nihil negativum</span>).”<span class="ct">KrV A 291</span></div></foreignObject>
+    </svg>
+    <h3>1 · The same colour in every passage</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">The highlighter: the most familiar way there is to say “this goes with that”</li>
+      <li class="plus">Reads at a glance on the cards and in the side, with nothing drawn between them</li>
+      <li class="minus">Eight colours on a board; past that they repeat, so it needs the letters (2)</li>
+      <li class="minus">Must stay distinct from annotations: those are underlined, parallels tinted</li>
+    </ul>
+  </div>
+
+  <div class="card pick">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <foreignObject x="6" y="6" width="120" height="100"><div class="fc tiny">“<span class="pl a" data-l="a">Nihil negativum</span>, cf. §. 54, irrepraesentabile, <span class="pl b" data-l="b">impossibile</span>, repugnans, (absurdum) …”<span class="ct">Baumgarten § 7</span></div></foreignObject>
+      <foreignObject x="134" y="6" width="120" height="100"><div class="fc tiny">“… ist Nichts, weil der Begriff nichts ist, <span class="pl b" data-l="b">das Unmögliche</span>, wie etwa … (<span class="pl a" data-l="a">nihil negativum</span>).”<span class="ct">KrV A 291</span></div></foreignObject>
+    </svg>
+    <h3>2 · A letter beside the words</h3>
+    <span class="verdict yes">Recommended, with 1</span>
+    <ul>
+      <li class="plus">The editor’s way: a siglum after the words, the same siglum wherever they answer</li>
+      <li class="plus">Survives print, photocopies, colour blindness and a ninth parallel</li>
+      <li class="plus">A note can say “see (b)” and stay right: the letter is kept, not recounted</li>
+      <li class="minus">Alone, it is slower to scan than colour</li>
+    </ul>
+  </div>
+
+  <div class="card pick">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <foreignObject x="8" y="8" width="92" height="36"><div class="fc tiny cite">Baumgarten § 7<span class="chips"><span class="chip a">a</span><span class="chip b">b</span></span></div></foreignObject>
+      <foreignObject x="160" y="8" width="92" height="36"><div class="fc tiny cite">KrV A 291<span class="chips"><span class="chip a">a</span><span class="chip b">b</span></span></div></foreignObject>
+      <foreignObject x="84" y="74" width="92" height="32"><div class="fc tiny cite">KrV A 292<span class="chips"><span class="chip a">a</span></span></div></foreignObject>
+      <line x1="100" y1="22" x2="160" y2="22" stroke="#9a6a1e" stroke-width="1.5"/><circle cx="130" cy="22" r="6" fill="#9a6a1e"/><text x="130" y="25" font-size="8" text-anchor="middle" fill="#fff" font-weight="600">b</text>
+      <g fill="none" stroke="#3b5068" stroke-width="1.6"><path d="M80,44 Q96,56 124,58"/><path d="M180,44 Q164,56 136,58"/><path d="M130,74 L130,64"/></g>
+      <circle cx="130" cy="58" r="7" fill="#3b5068"/><text x="130" y="61.5" font-size="9" text-anchor="middle" fill="#fff" font-weight="600">a</text>
+    </svg>
+    <h3>3 · Threads on the board, through a knot</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">Shows which cards share a parallel, however far apart they stand</li>
+      <li class="plus">A knot, not a chain: all its places meet at one point, so nothing claims that the first answers the second more than the third</li>
+      <li class="plus">In a layer of its own, <i>Parallels</i>, to hide; drawn faint until one is chosen</li>
+      <li class="minus">Threads meet a card’s edge, not its words: that is what 4 is for</li>
+    </ul>
+  </div>
+
+  <div class="card pick">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <foreignObject x="6" y="6" width="112" height="100"><div class="fc tiny faded">“Die Tafel dieser Eintheilung des Begriffs von Nichts (denn die dieser gleichlaufende Eintheilung des Etwas folgt von selber) …”<span class="ct">KrV A 292, as it opens</span></div></foreignObject>
+      <path d="M122,56 L136,56" stroke="#5c3d1e" stroke-width="1.5"/><path d="M134,52 L140,56 L134,60 z" fill="#5c3d1e"/>
+      <foreignObject x="142" y="6" width="112" height="100"><div class="fc tiny">“… ens imaginarium 4. <span class="pa a" data-l="a">Leerer Gegenstand ohne Begriff nihil negativum</span>.”<span class="ct">with (a) chosen</span></div></foreignObject>
+    </svg>
+    <h3>4 · The card shows the words that matter</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">A card shows a passage’s first 240 characters, and the words that answer are often further in</li>
+      <li class="plus">Choose a parallel and each of its cards turns to its words, with a few either side and an ellipsis; the others dim, as with <i>Focus</i></li>
+      <li class="plus">Nothing is saved: <kbd>Esc</kbd> and every card opens as before</li>
+      <li class="minus">A card can show one parallel’s words at a time</li>
+    </ul>
+  </div>
+
+  <div class="card pick">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <foreignObject x="6" y="5" width="248" height="104"><div class="sidep tiny"><span class="qt" style="font-size:10px">“<span class="pa a" data-l="a">Nihil negativum</span>, cf. §. 54, irrepraesentabile, <span class="pa b" data-l="b">impossibile</span>, repugnans …”</span>
+        <div style="height:4px"></div>
+        <div class="ap a"><b>(a)</b> KrV A 291 <span class="w">“(nihil negativum)”</span> · KrV A 292 <span class="w">“Leerer Gegenstand ohne Begriff nihil negativum”</span></div>
+        <div class="ap b"><b>(b)</b> KrV A 291 <span class="w">“das Unmögliche”</span> <span class="k">· translation</span></div>
+        <div class="ap c"><b>(c)</b> Refl. 3720 <span class="w">“…”</span> <span class="k">· not on this board: read it beside the board</span></div>
+      </div></foreignObject>
+    </svg>
+    <h3>5 · An apparatus beneath the passage</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">In the side, under each passage: for each of its parallels, the words that answer elsewhere, each opening its card or its place in the portal</li>
+      <li class="plus">The convention the seminar reads every day: the Academy Edition’s <i>Vgl.</i>, a critical edition’s parallel passages</li>
+      <li class="plus">Lists places in passages that are not on this board, which nothing on the board can show</li>
+    </ul>
+  </div>
+
+  <div class="card pick">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <foreignObject x="6" y="6" width="120" height="86"><div class="fc tiny faded">“Nihil negativum, cf. §. 54, irrepraesentabile, <span class="hov">impossibile</span>, repugnans, (absurdum) …”<span class="ct">Baumgarten § 7</span></div></foreignObject>
+      <foreignObject x="134" y="6" width="120" height="86"><div class="fc tiny faded">“… ist Nichts, weil der Begriff nichts ist, <span class="hov">das Unmögliche</span>, wie etwa …”<span class="ct">KrV A 291</span></div></foreignObject>
+      <path d="M64,44 l0,11 l3,-3 l2.5,5 l1.6,-0.8 l-2.5,-5 l4,0 z" fill="#2b2118" stroke="#fff" stroke-width="0.6"/>
+      <text x="130" y="106" font-size="9.5" font-style="italic" text-anchor="middle" fill="#7a6a52">the pointer on “impossibile”: its partners light</text>
+    </svg>
+    <h3>6 · Pointing lights the partners</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">Point at lit words, on a card or in the side: every place of that parallel lights, on every card, and its knot with them</li>
+      <li class="plus">Costs nothing on the screen until it is wanted, so a crowded board stays readable</li>
+      <li class="minus">Needs a mouse; on an iPad a tap does it, and chooses the parallel</li>
+    </ul>
+  </div>
+</div>
+
+<h3 class="grp">Reading two or more passages closely</h3>
+<div class="cards">
+
+  <div class="card pick">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <text x="8" y="13" font-size="8.5" font-weight="600" fill="#5c3d1e">Baumgarten § 7</text><text x="148" y="13" font-size="8.5" font-weight="600" fill="#5c3d1e">KrV A 291</text>
+      <!-- bands: a L1→R7, b L3→R4, c L4→R2-3, d L6→R5-6 -->
+      <path d="M114,19 C130,19 130,91 146,91 L146,103 C130,103 130,31 114,31 Z" fill="#3b5068" fill-opacity="0.32"/>
+      <path d="M114,43 C130,43 130,55 146,55 L146,67 C130,67 130,55 114,55 Z" fill="#9a6a1e" fill-opacity="0.34"/>
+      <path d="M114,55 C130,55 130,31 146,31 L146,55 C130,55 130,67 114,67 Z" fill="#6b4e7a" fill-opacity="0.32"/>
+      <path d="M114,79 C130,79 130,67 146,67 L146,91 C130,91 130,91 114,91 Z" fill="#3f6b63" fill-opacity="0.32"/>
+      <g font-size="7.4" font-style="italic" fill="#2b2118">
+        <text x="8" y="28"><tspan fill="#3b5068" font-weight="600">Nihil negativum</tspan>, cf. §. 54,</text>
+        <text x="8" y="40">irrepraesentabile,</text>
+        <text x="8" y="52"><tspan fill="#9a6a1e" font-weight="600">impossibile</tspan>, repugnans,</text>
+        <text x="8" y="64"><tspan fill="#6b4e7a" font-weight="600">contradictionem involvens</tspan>,</text>
+        <text x="8" y="76">implicans, contradictorium,</text>
+        <text x="8" y="88">est <tspan fill="#3f6b63" font-weight="600">A et non-A</tspan>, seu, …</text>
+        <text x="148" y="28">4) Der Gegenstand eines</text>
+        <text x="148" y="40">Begriffs, <tspan fill="#6b4e7a" font-weight="600">der sich selbst</tspan></text>
+        <text x="148" y="52"><tspan fill="#6b4e7a" font-weight="600">widerspricht</tspan>, ist Nichts,</text>
+        <text x="148" y="64">… <tspan fill="#9a6a1e" font-weight="600">das Unmögliche</tspan>, wie</text>
+        <text x="148" y="76">etwa <tspan fill="#3f6b63" font-weight="600">die geradlinigte Figur</tspan></text>
+        <text x="148" y="88"><tspan fill="#3f6b63" font-weight="600">von zwey Seiten</tspan></text>
+        <text x="148" y="100">(<tspan fill="#3b5068" font-weight="600">nihil negativum</tspan>).</text>
+      </g>
+    </svg>
+    <h3>7 · Compare: side by side, bands between</h3>
+    <span class="verdict yes">Recommended, second stage</span>
+    <ul>
+      <li class="plus">Two to four passages in full, in columns over the board; a band in each parallel’s colour joins its words across the gutter</li>
+      <li class="plus">Crossing bands show at once that Kant takes Baumgarten’s points in another order</li>
+      <li class="plus">Click a band and the columns scroll until its words stand level</li>
+      <li class="plus">The best place to make parallels: both passages in view</li>
+      <li class="minus">The largest single piece, about 350 lines</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <g font-size="10.5" font-style="italic" fill="#2b2118">
+        <text x="8" y="26">Nihil negativum,</text><text x="96" y="26">…</text><text x="112" y="26">impossibile,</text><text x="182" y="26">repugnans …</text>
+        <text x="8" y="72">contradictionem involvens,</text><text x="150" y="72">… est A et non-A</text>
+      </g>
+      <g font-size="7.5" font-style="italic">
+        <text x="8" y="38" fill="#3b5068">(nihil negativum) · A 291</text>
+        <text x="8" y="48" fill="#3b5068">Leerer Gegenstand ohne Begriff · A 292</text>
+        <text x="112" y="38" fill="#9a6a1e">das Unmögliche · A 291</text>
+        <text x="8" y="84" fill="#6b4e7a">der sich selbst widerspricht · A 291</text>
+        <text x="150" y="84" fill="#3f6b63">die geradlinigte Figur</text>
+        <text x="150" y="94" fill="#3f6b63">von zwey Seiten · A 291</text>
+      </g>
+      <g stroke-width="1.2"><line x1="8" y1="29" x2="88" y2="29" stroke="#3b5068"/><line x1="112" y1="29" x2="170" y2="29" stroke="#9a6a1e"/><line x1="8" y1="75" x2="138" y2="75" stroke="#6b4e7a"/><line x1="162" y1="75" x2="224" y2="75" stroke="#3f6b63"/></g>
+    </svg>
+    <h3>8 · Interlinear: the other words beneath</h3>
+    <span class="verdict meh">Possible, for translations</span>
+    <ul>
+      <li class="plus">One passage read straight through, the words that answer elsewhere written small beneath its own, like a glossed text</li>
+      <li class="plus">Natural for Latin read against German, or the Critique against the Cambridge English</li>
+      <li class="minus">One passage leads and the others are cut into pieces under it</li>
+      <li class="minus">Crowded where several parallels touch the same words</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <foreignObject x="6" y="6" width="110" height="100"><div class="fc tiny">“<span class="pa a">Nihil negativum</span>, cf. §. 54, irrepraesentabile, <span class="pa b">impossibile</span>, repugnans, (absurdum, cf. §. 13,) contradictionem involvens …”</div></foreignObject>
+      <foreignObject x="144" y="6" width="110" height="100"><div class="fc tiny">“4) Der Gegenstand eines Begriffs, der sich selbst widerspricht, ist Nichts, weil der Begriff nichts ist, <span class="pa b">das Unmögliche</span>, wie etwa … (<span class="pa a">nihil negativum</span>).”</div></foreignObject>
+      <g fill="none" stroke-width="1.3"><path d="M50,16 C120,10 150,90 206,92" stroke="#3b5068"/><path d="M60,30 C110,30 140,70 190,58" stroke="#9a6a1e"/><path d="M80,50 C120,70 160,24 200,36" stroke="#6b4e7a"/><path d="M30,64 C120,96 150,40 230,74" stroke="#3f6b63"/></g>
+    </svg>
+    <h3>9 · Lines from words to words on the cards</h3>
+    <span class="verdict no">Not advised</span>
+    <ul>
+      <li class="plus">The most literal answer: a line from these words to those</li>
+      <li class="minus">The words must show on the card, so every card would grow to its whole passage</li>
+      <li class="minus">With four parallels between two cards the lines cross each other and the text</li>
+      <li class="minus">Compare (7) does this well, in its gutter, where the lines can’t tangle</li>
+    </ul>
+  </div>
+</div>
+
+<h3 class="grp">A parallel as a thing on the board</h3>
+<div class="cards">
+
+  <div class="card">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <foreignObject x="6" y="6" width="78" height="24"><div class="fc tiny cite">Baumgarten § 7</div></foreignObject>
+      <foreignObject x="176" y="6" width="78" height="24"><div class="fc tiny cite">KrV A 291</div></foreignObject>
+      <foreignObject x="91" y="84" width="78" height="24"><div class="fc tiny cite">KrV A 292</div></foreignObject>
+      <g stroke="#3b5068" stroke-width="1.3"><line x1="60" y1="30" x2="100" y2="44"/><line x1="200" y1="30" x2="160" y2="44"/><line x1="130" y1="70" x2="130" y2="84"/></g>
+      <foreignObject x="84" y="42" width="92" height="28"><div class="fc tiny" style="border-color:#3b5068;font-style:normal"><span class="chip a">a</span>nihil negativum<span class="ct">same term · 3 places</span></div></foreignObject>
+      <g font-size="7.5" font-style="italic" fill="#3b5068"><text x="8" y="46">“Nihil negativum”</text><text x="252" y="46" text-anchor="end">“(nihil negativum)”</text><text x="136" y="80">“Leerer Gegenstand …”</text></g>
+    </svg>
+    <h3>10 · The parallel as a card of its own</h3>
+    <span class="verdict meh">Possible</span>
+    <ul>
+      <li class="plus">A hub you can move, name, put in a group and draw arrows to and from: (a) <i>develops</i> → (c)</li>
+      <li class="plus">Each thread carries the words of its place</li>
+      <li class="minus">A card for every parallel crowds the board quickly</li>
+      <li class="minus">A position to keep in every view; the knot (3) is placed by itself</li>
+      <li class="note" style="list-style:none;margin-left:-18px">Could come later as <i>Put it on the board</i>, for the parallels that deserve a card.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <rect x="70" y="4" width="184" height="64" rx="6" fill="rgba(59,80,104,0.07)" stroke="#3b5068" stroke-width="1.3"/>
+      <text x="78" y="16" font-size="8.5" font-weight="600" fill="#3b5068">(a) nihil negativum</text>
+      <foreignObject x="78" y="22" width="78" height="17"><div class="slip a">Nihil negativum</div></foreignObject>
+      <foreignObject x="162" y="22" width="84" height="17"><div class="slip a">(nihil negativum)</div></foreignObject>
+      <foreignObject x="78" y="44" width="170" height="17"><div class="slip a">Leerer Gegenstand ohne Begriff …</div></foreignObject>
+      <foreignObject x="6" y="80" width="74" height="26"><div class="fc tiny cite">§ 7</div></foreignObject>
+      <foreignObject x="94" y="80" width="74" height="26"><div class="fc tiny cite">KrV A 291</div></foreignObject>
+      <foreignObject x="180" y="80" width="74" height="26"><div class="fc tiny cite">KrV A 292</div></foreignObject>
+      <g stroke="#3b5068" stroke-width="0.9" stroke-dasharray="1 2" fill="none"><path d="M100,39 Q60,60 44,80"/><path d="M204,39 Q150,62 130,80"/><path d="M200,61 L214,80"/></g>
+    </svg>
+    <h3>11 · The words cut out, as slips</h3>
+    <span class="verdict meh">Possible</span>
+    <ul>
+      <li class="plus">Scissors and paste: the answering words lifted out as small slips, laid side by side in a group named for the parallel, each tied back to its passage</li>
+      <li class="plus">The slips can be arranged by hand into an argument of their own</li>
+      <li class="minus">Every word appears twice on the board, once in its card and once on its slip</li>
+      <li class="minus">The most to build of the board options, and the most to keep in step</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <foreignObject x="6" y="32" width="80" height="46"><div class="fc tiny cite">Baumgarten § 7<span class="ct">… impossibile …</span></div></foreignObject>
+      <foreignObject x="174" y="32" width="80" height="46"><div class="fc tiny cite">KrV A 291<span class="ct">… das Unmögliche …</span></div></foreignObject>
+      <path d="M88,55 L170,55" stroke="#5c3d1e" stroke-width="1.4"/><path d="M166,51 L174,55 L166,59 z" fill="#5c3d1e"/>
+      <rect x="106" y="47" width="48" height="16" rx="8" fill="#fff" stroke="#5c3d1e"/><text x="130" y="58.5" font-size="8.5" text-anchor="middle" fill="#5c3d1e">translation</text>
+      <text x="92" y="42" font-size="8.5" font-style="italic" fill="#2b2118">“impossibile”</text>
+      <text x="170" y="76" font-size="8.5" font-style="italic" text-anchor="end" fill="#2b2118">“das Unmögliche”</text>
+    </svg>
+    <h3>12 · An arrow whose ends name words</h3>
+    <span class="verdict meh">Possible, small</span>
+    <ul>
+      <li class="plus">The board’s arrows already carry a claim, <i>develops</i>, <i>same as</i>; this lets each end name the words it starts and lands on</li>
+      <li class="plus">Directed, for the cases where one passage answers another: Kant’s note <i>on</i> Meier’s §</li>
+      <li class="minus">Pairs only: four passages saying the same thing take six arrows</li>
+      <li class="minus">Shows nothing in the passages’ words themselves</li>
+    </ul>
+  </div>
+</div>
+
+<h3 class="grp">Overviews, and special cases</h3>
+<div class="cards">
+
+  <div class="card">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <foreignObject x="6" y="6" width="248" height="100"><table class="syn"><tr><th style="width:9%"></th><th>Baumgarten § 7</th><th>KrV A 291</th><th>KrV A 292</th></tr>
+        <tr><td class="l"><span class="chip a">a</span></td><td>Nihil negativum</td><td>(nihil negativum)</td><td>Leerer Gegenstand ohne Begriff …</td></tr>
+        <tr><td class="l"><span class="chip b">b</span></td><td>impossibile</td><td>das Unmögliche</td><td class="none">—</td></tr>
+        <tr><td class="l"><span class="chip c">c</span></td><td>contradictionem involvens</td><td>der sich selbst wider­spricht</td><td class="none">—</td></tr>
+        <tr><td class="l"><span class="chip d">d</span></td><td>A et non-A</td><td>die geradlinigte Figur …</td><td class="none">—</td></tr></table></foreignObject>
+    </svg>
+    <h3>13 · A synopsis table</h3>
+    <span class="verdict meh">As well, third stage</span>
+    <ul>
+      <li class="plus">A row for each parallel, a column for each passage, its words in each cell: the whole correspondence in one table, as a synopsis of the Gospels lays them out</li>
+      <li class="plus">Worked out afresh each time, so it can’t go out of date; downloads as Markdown or a spreadsheet</li>
+      <li class="minus">Words without their surroundings: it summarises, the board shows</li>
+      <li class="note" style="list-style:none;margin-left:-18px">With the board’s tables (their own brief), it could be put on the board as a table, a copy dated the day it was made.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <g font-size="9" fill="#2b2118"><text x="8" y="42">Baumgarten § 7</text><text x="8" y="66">KrV A 291</text><text x="8" y="90">KrV A 292</text></g>
+      <g font-size="8.5" font-weight="600" text-anchor="middle" fill="#fff">
+        <circle cx="120" cy="16" r="7" fill="#3b5068"/><text x="120" y="19">a</text>
+        <circle cx="152" cy="16" r="7" fill="#9a6a1e"/><text x="152" y="19">b</text>
+        <circle cx="184" cy="16" r="7" fill="#6b4e7a"/><text x="184" y="19">c</text>
+        <circle cx="216" cy="16" r="7" fill="#3f6b63"/><text x="216" y="19">d</text>
+      </g>
+      <g stroke="#e3d8bf"><line x1="8" y1="50" x2="236" y2="50"/><line x1="8" y1="74" x2="236" y2="74"/></g>
+      <circle cx="120" cy="39" r="5" fill="#3b5068"/><circle cx="152" cy="39" r="5" fill="#9a6a1e"/><circle cx="184" cy="39" r="5" fill="#6b4e7a"/><circle cx="216" cy="39" r="5" fill="#3f6b63"/>
+      <circle cx="120" cy="63" r="5" fill="#3b5068"/><circle cx="152" cy="63" r="5" fill="#9a6a1e"/><circle cx="184" cy="63" r="5" fill="#6b4e7a"/><circle cx="216" cy="63" r="5" fill="#3f6b63"/>
+      <circle cx="120" cy="87" r="5" fill="#3b5068"/><circle cx="152" cy="87" r="2" fill="#d6c9a8"/><circle cx="184" cy="87" r="2" fill="#d6c9a8"/><circle cx="216" cy="87" r="2" fill="#d6c9a8"/>
+      <text x="130" y="106" font-size="8.5" font-style="italic" text-anchor="middle" fill="#7a6a52">which passages share which parallels</text>
+    </svg>
+    <h3>14 · A chart of who shares what</h3>
+    <span class="verdict meh">As well, third stage</span>
+    <ul>
+      <li class="plus">A dot where a passage has a place in a parallel: the passages that share most stand out, and so does one that shares only one thing</li>
+      <li class="plus">Small: it heads the list of parallels in the side</li>
+      <li class="minus">No words in it at all; each dot opens its place</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <rect x="44" y="8" width="204" height="80" fill="#fff" stroke="#d6c9a8"/>
+      <g stroke="#efe7d4"><line x1="78" y1="8" x2="78" y2="88"/><line x1="112" y1="8" x2="112" y2="88"/><line x1="146" y1="8" x2="146" y2="88"/><line x1="180" y1="8" x2="180" y2="88"/><line x1="214" y1="8" x2="214" y2="88"/><line x1="44" y1="28" x2="248" y2="28"/><line x1="44" y1="48" x2="248" y2="48"/><line x1="44" y1="68" x2="248" y2="68"/></g>
+      <circle cx="61" cy="78" r="4.5" fill="#3b5068"/><circle cx="129" cy="58" r="4.5" fill="#9a6a1e"/><circle cx="163" cy="18" r="4.5" fill="#6b4e7a"/><circle cx="197" cy="38" r="4.5" fill="#3f6b63"/><circle cx="231" cy="78" r="3" fill="#3f6b63"/>
+      <text x="146" y="100" font-size="8.5" font-style="italic" text-anchor="middle" fill="#7a6a52">Baumgarten § 7, phrase by phrase →</text>
+      <text x="38" y="52" font-size="8.5" font-style="italic" text-anchor="end" fill="#7a6a52" transform="rotate(-90 30 48)">A 291 ↓</text>
+    </svg>
+    <h3>15 · A dot plot of two passages</h3>
+    <span class="verdict later">Later</span>
+    <ul>
+      <li class="plus">One passage along the top, the other down the side, a dot where they answer: a diagonal means the same order, scattered dots a rearrangement</li>
+      <li class="plus">Worth having for long pairs: a page of <i>Logik Blomberg</i> against the Meier § it lectures on</li>
+      <li class="minus">Says little for two short passages; abstract for a first look</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <svg class="th" viewBox="0 0 260 112" aria-hidden="true">
+      <text x="8" y="30" font-size="9" font-weight="600" fill="#5c3d1e">A</text><text x="8" y="62" font-size="9" font-weight="600" fill="#5c3d1e">B</text>
+      <g fill="#8b5e3c" fill-opacity="0.5"><rect x="22" y="22" width="34" height="10" rx="2"/><rect x="60" y="22" width="22" height="10" rx="2"/><rect x="116" y="22" width="40" height="10" rx="2"/><rect x="160" y="22" width="30" height="10" rx="2"/><rect x="214" y="22" width="30" height="10" rx="2"/>
+        <rect x="22" y="54" width="34" height="10" rx="2"/><rect x="60" y="54" width="22" height="10" rx="2"/><rect x="116" y="54" width="40" height="10" rx="2"/><rect x="160" y="54" width="30" height="10" rx="2"/><rect x="214" y="54" width="30" height="10" rx="2"/></g>
+      <rect x="86" y="22" width="26" height="10" rx="2" fill="none" stroke="#8a2b1c"/><line x1="86" y1="27" x2="112" y2="27" stroke="#8a2b1c"/>
+      <rect x="86" y="54" width="20" height="10" rx="2" fill="#2f5a2a" fill-opacity="0.35" stroke="#2f5a2a"/>
+      <rect x="194" y="54" width="16" height="10" rx="2" fill="#2f5a2a" fill-opacity="0.35" stroke="#2f5a2a"/>
+      <text x="130" y="88" font-size="8.5" font-style="italic" text-anchor="middle" fill="#7a6a52">what both share · what only A has · what only B has</text>
+    </svg>
+    <h3>16 · What two versions share, as a diff</h3>
+    <span class="verdict later">Later</span>
+    <ul>
+      <li class="plus">For passages that are nearly one text: the Critique in A and in B, Meier’s § and the Reflexion copying it, Jäsche and the lecture he drew on</li>
+      <li class="plus">The words they share plain, what only one has marked: worked out by the page, so drawn as the page’s own finding</li>
+      <li class="minus">A different question from parallels: sameness of text, not of sense; useless across languages</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Every way of making one</h2>
+<div class="cards">
+  <div class="card pick">
+    <h3>A · The highlighter: a parallel in hand</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">Select words; the bar now ends in <b>Parallel…</b>. Name the new one (the words selected are offered as its name), or choose one already made</li>
+      <li class="plus">It stays in hand: click the next card, select its words, and the bar leads with <b>+ (a) nihil negativum</b>. A banner says what is held; <kbd>Esc</kbd> puts it down</li>
+      <li class="plus">One gesture for every place, with the passages read in the side as now</li>
+    </ul>
+  </div>
+  <div class="card pick">
+    <h3>B · In Compare, column to column</h3>
+    <span class="verdict yes">Recommended, with Compare</span>
+    <ul>
+      <li class="plus">The same bar, by words selected in any column; with a parallel in hand, its next place is one selection away in the next column</li>
+      <li class="plus">The band appears as the place is made, so you see the correspondence form</li>
+      <li class="minus">Browsers allow one selection at a time, so it is still one place after another</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>C · Here, then there</h3>
+    <span class="verdict meh">Possible</span>
+    <ul>
+      <li class="plus"><i>Relevant to…</i> as it is, carried to words: select words, choose <i>Corresponds to…</i>, click the other card, select its words</li>
+      <li class="plus">Already familiar from <i>or click a card on the board</i></li>
+      <li class="minus">Pairs only, and a third passage starts again from the beginning: A does it better</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>D · Drag the words onto another card</h3>
+    <span class="verdict meh">Possible</span>
+    <ul>
+      <li class="plus">Select words in the side and drag them onto a card on the board; its passage opens to choose the words there</li>
+      <li class="minus">Dragging a text selection is fiddly on an iPad, and easily mistaken for moving the card</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>E · Type or paste the other words</h3>
+    <span class="verdict meh">Possible</span>
+    <ul>
+      <li class="plus">For a place in a passage that is not on the board: give its citation (R 3990, a portal address) and paste its words; the page finds them in the passage, or says it can’t</li>
+      <li class="plus">Works from the keyboard alone</li>
+      <li class="minus">A typo means the words are not found; the page will not guess at near matches</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>F · Draw from words to words</h3>
+    <span class="verdict later">Later</span>
+    <ul>
+      <li class="plus">In Compare, a stroke of the Apple Pencil from words in one column to words in the next becomes a place in a parallel, as a stroke between cards can become an arrow now</li>
+      <li class="minus">Where a stroke begins and ends is rough at the level of single words</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>G · From the topic’s waiting passages</h3>
+    <span class="verdict later">Later</span>
+    <ul>
+      <li class="plus">A passage waiting under <i>Passages</i>, read there in full, could take a place before it is ever put on the board</li>
+      <li class="minus">The side would then have two kinds of passage to select in; better once the first stage has settled</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>H · The page suggests shared wording</h3>
+    <span class="verdict later">Later, if wanted</span>
+    <ul>
+      <li class="plus">In Compare, <i>What they share</i> lights the words two passages have in common, by the portal’s own word forms, leaving the commonest words out</li>
+      <li class="plus">Drawn dotted, in the board’s grey for what the computer found, and never a parallel until you accept one; an accepted one keeps <code>src: "suggested"</code></li>
+      <li class="minus">Same words only: it will never see that <i>impossibile</i> answers <i>das Unmögliche</i></li>
+    </ul>
+  </div>
+</div>
+
+<h2>What one correspondence is</h2>
+<div class="cards">
+  <div class="card pick">
+    <h3>A · A parallel: a named set of places</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">Any number of passages, one colour and letter for all of them</li>
+      <li class="plus">Its membership is what you said: nothing is concluded from it</li>
+      <li class="plus">Each place can carry a note of its own: <i>here as the fourth kind in the table</i></li>
+      <li class="minus">Saying that a fourth passage answers only the second is a new parallel, not a place in this one</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>B · A pair: these words, those words</h3>
+    <span class="verdict meh">Possible</span>
+    <ul>
+      <li class="plus">The smallest step from <i>Relevant to…</i>: its other end becomes some words</li>
+      <li class="minus">Four passages saying the same thing take six pairs to say it</li>
+      <li class="minus">Colouring them alike would mean the page deciding that pairs which share an end belong together: an inference, against the lab’s rule</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>C · An alignment of two whole passages</h3>
+    <span class="verdict later">Later</span>
+    <ul>
+      <li class="plus">Every sentence of one matched to the other’s, as a translation aligner does</li>
+      <li class="plus">Right for a lecture against its textbook §, or a Reflexion against the § it is written beside</li>
+      <li class="minus">A different, heavier job, and only ever two passages at once</li>
+    </ul>
+  </div>
+</div>
+
+<h2>What kind of correspondence</h2>
+<div class="cards">
+  <div class="card pick">
+    <h3>A · A name, a note, and a kind if you like</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">A short list, offered as the arrows’ is, and any word of your own: <i>same words · same term · translation · paraphrase · example · contrast · cf.</i></li>
+      <li class="plus">Shown as a word beside its name, in the side and on the knot</li>
+      <li class="minus">Never shown by a dashed or dotted line: dashes stay the page’s own mark for what it inferred</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>B · A name and a note alone</h3>
+    <span class="verdict meh">Possible</span>
+    <ul>
+      <li class="plus">Nothing to choose: say what the correspondence is in your own words</li>
+      <li class="minus">No way to list, say, every translation on the board</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>C · A role for each place</h3>
+    <span class="verdict meh">As well</span>
+    <ul>
+      <li class="plus">In one parallel, Baumgarten’s words are <i>the definition</i>, Kant’s <i>the example</i></li>
+      <li class="plus">Comes free with A: each place has its note</li>
+      <li class="minus">A list of roles as well as kinds would be one list too many</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Where parallels are kept</h2>
+<div class="cards">
+  <div class="card pick">
+    <h3>A · With the annotations</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">Kept once beside your boards, in My topics’ store, as annotations are: in this browser, in <i>Save to file</i>, and in your locked file on GitHub</li>
+      <li class="plus">One entry for the parallel and one for each place, so two computers each adding a place both keep theirs when they meet</li>
+      <li class="plus"><code>topics.js</code> already keeps and merges every annotation whatever its kind: it needs no change</li>
+      <li class="plus">A parallel shows on every board of yours where its passages stand</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>B · Inside the board</h3>
+    <span class="verdict meh">Possible</span>
+    <ul>
+      <li class="plus">Each board’s parallels its own: what you said for one topic stays with it</li>
+      <li class="minus">The same passage on two boards shows its parallels on one only</li>
+      <li class="plus">Photographs would keep them, as they keep the rest of the board</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>C · A list of their own in the store</h3>
+    <span class="verdict no">Not needed</span>
+    <ul>
+      <li class="plus">Tidy: <code>parallels</code> beside <code>annotations</code></li>
+      <li class="minus"><code>topics.js</code> would have to learn to keep, merge and delete it, so the change would reach beyond the board’s own page</li>
+      <li class="minus">Nothing A cannot do</li>
+    </ul>
+  </div>
+</div>
+
+<h2>What a reader does</h2>
+<svg viewBox="0 0 860 64" width="100%" role="img" aria-label="The annotation bar, by words selected in the side, with a parallel in hand: plus (a) nihil negativum first, then Parallel…, then Problem, Relevant to…, Interpretation and Comment.">
+  <rect x="10" y="12" width="626" height="38" rx="19" fill="#fff" stroke="#d6c9a8"/>
+  <rect x="18" y="18" width="160" height="26" rx="13" fill="#3b5068"/><text x="98" y="35.5" font-size="13" text-anchor="middle" fill="#fff">+ (a) nihil negativum</text>
+  <rect x="184" y="18" width="78" height="26" rx="13" fill="#fff" stroke="#5c3d1e" stroke-width="1.5"/><text x="223" y="35.5" font-size="13" text-anchor="middle" fill="#5c3d1e">Parallel…</text>
+  <line x1="270" y1="20" x2="270" y2="42" stroke="#d6c9a8"/>
+  <rect x="278" y="18" width="70" height="26" rx="13" fill="#fff" stroke="#8a3b12" stroke-width="1.5"/><text x="313" y="35.5" font-size="13" text-anchor="middle" fill="#8a3b12">Problem</text>
+  <rect x="354" y="18" width="94" height="26" rx="13" fill="#fff" stroke="#2f5d8a" stroke-width="1.5"/><text x="401" y="35.5" font-size="13" text-anchor="middle" fill="#2f5d8a">Relevant to…</text>
+  <rect x="454" y="18" width="96" height="26" rx="13" fill="#fff" stroke="#5c6e3a" stroke-width="1.5"/><text x="502" y="35.5" font-size="13" text-anchor="middle" fill="#5c6e3a">Interpretation</text>
+  <rect x="556" y="18" width="72" height="26" rx="13" fill="#fff" stroke="#9a6a1e" stroke-width="1.5"/><text x="592" y="35.5" font-size="13" text-anchor="middle" fill="#9a6a1e">Comment</text>
+  <text x="652" y="28" font-size="13" fill="#5a4a3a">the bar by words selected, with a</text>
+  <text x="652" y="45" font-size="13" fill="#5a4a3a">parallel in hand: it comes first</text>
+</svg>
+<div class="join">
+  <ol class="steps">
+    <li>Click Baumgarten § 7’s card. Its passage shows in full in the side. Select <i>Nihil negativum</i>.</li>
+    <li>The bar by the words: choose <b>Parallel…</b>, then <i>a new parallel</i>. Its name is offered from the words, <i>nihil negativum</i>; change it if you like, choose a kind if you like, and press <kbd>Enter</kbd>. The words are tinted in its colour with a small <span class="key a">a</span>, and the card carries the same chip.</li>
+    <li>It is now in hand. The banner says <i>Holding (a) nihil negativum: select its words in another passage · Done (Esc)</i>. Click KrV A 292’s card, select <i>Leerer Gegenstand ohne Begriff nihil negativum</i>, and press <b>+ (a) nihil negativum</b>, first in the bar. A thread joins the two cards through a knot marked (a). Go on to A 291 the same way, then <kbd>Esc</kbd>.</li>
+    <li>For the next correspondence, <b>Parallel…</b> again: a new one, or any already on the board, listed by letter and colour. A place can be given a note of its own: <i>here as the fourth kind in the table</i>.</li>
+    <li>Point at any lit words: their partners light on every card and in the side. Click them, a chip, or a knot, and the parallel is <i>chosen</i>: its threads strong, the others faint, its cards turned to its words, the rest dimmed. The side shows it: name, kind, note, each place with its words, <i>take these words out of it</i>, and its colour and letter to change. <kbd>Esc</kbd> shows everything again.</li>
+    <li>Reading a passage in the side, <b>Parallels</b> beneath it lists the words elsewhere that answer to its words, each opening its card, or, for a passage not on this board, its place in the portal beside the board.</li>
+    <li><b>Parallels</b>, in the tools beside <i>Annotations</i>, lists every parallel on the board, and downloads them as a list for the session’s record. <i>Find on the board</i> finds a parallel by its name or its words.</li>
+    <li>Second stage: select two to four cards and press <b>Compare them side by side</b>, or <i>Compare its passages</i> on a parallel. The passages stand in columns over the board, bands joining their words; click a band to bring its words level; make parallels there as anywhere. <kbd>Esc</kbd> is the board again.</li>
+  </ol>
+</div>
+
+<h2>Where it sits</h2>
+<pre><span class="c">in My topics' store, in "annotations", beside the annotations, one entry to a line; kept by topics.js as it is</span>
+{"id":"n-mi5a1b2c","kind":"parallel","label":"nihil negativum","sign":"a","color":"#3b5068",
+ "type":"same term","text":"Baumgarten’s name, which Kant keeps for the fourth nothing",
+ "date":"2026-11-16T15:02:11Z","at":"2026-11-16T15:02:11Z"}
+{"id":"n-mi5a1c9d","kind":"place","re":"n-mi5a1b2c",
+ "place":{"ref":"baumgarten:p7","cite":"Baumgarten, Metaphysica § 7","card":"p-…","qi":0,
+          "exact":"Nihil negativum","prefix":"","suffix":", cf. §. 54, irrepraesentabile, impossibile,","start":0},
+ "text":"","date":"…","at":"…"}
+{"id":"n-mi5a1d3e","kind":"place","re":"n-mi5a1b2c",
+ "place":{"ref":"krv-a:krv-a-0491","cite":"KrV A 292","card":"p-…","qi":0,
+          "exact":"Leerer Gegenstand ohne Begriff nihil negativum","prefix":"… ens imaginarium 4. ","suffix":".","start":…},
+ "text":"here as the fourth kind in the table","date":"…","at":"…"}</pre>
+<ul class="plain">
+  <li>A <code>parallel</code> is the set: its name (<code>label</code>), its letter (<code>sign</code>) and colour, both given when it is made and changeable after, its kind (<code>type</code>, any word) and your note (<code>text</code>). It has no words of its own.</li>
+  <li>A <code>place</code> names its parallel by <code>re</code>, as a reply names what it answers, and holds its words as an annotation does: the passage’s address, the exact words and a few either side, and <code>start</code> as a hint. So it is found again by the code that finds annotations, <code>findWords()</code>.</li>
+  <li>The place is under <code>place</code>, not <code>on</code>, on purpose. A copy of the board from before this change, open in another tab, draws only entries that have <code>on</code>, so it shows nothing of a parallel, keeps every entry it does not know, and saves it back untouched.</li>
+  <li>Letters: the first not yet used by any of your parallels, so that (b) means one thing on every board; after <i>z</i>, <i>a′</i>, <i>b′</i>. Colours: the first of the board’s group palette not yet used on this board.</li>
+</ul>
+
+<h2>Safeguards and limits</h2>
+<div class="two">
+  <div>
+    <h3>Safeguards built in</h3>
+    <ul>
+      <li>The passage’s words are never changed: a parallel stands beside them.</li>
+      <li><b>Attested vs. inferred.</b> A place found where it was made is tinted solid. One the page had to find again, because its words now stand elsewhere in the passage or twice in it, is outlined dashed and says <i>placed by the page</i>. One whose words have gone is listed under its parallel, quoted, and placed nowhere.</li>
+      <li>The page draws no conclusions: it never adds a place, never merges two parallels that share words, never colours two alike because they meet in one passage. Suggested wording, if it is ever built, is the page’s own finding, dotted and grey until you accept it, and labelled after.</li>
+      <li>Colours come only from the board’s palette and are checked as such; names, kinds and notes are escaped like everything else on the board. Nothing typed is read as HTML.</li>
+      <li>Deleting a parallel asks, and takes its places with it; taking words out of one is a step for undo. Taking a card off the board deletes nothing: its places wait for the passage to come back.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Limits to know</h3>
+    <ul>
+      <li>A place is words within one passage: a sentence can be one, a run across two passages cannot.</li>
+      <li>A card shows its passage’s opening; a place further in shows as a chip until its parallel is chosen (4).</li>
+      <li>Photographs keep the board, not the annotations, and so not the parallels either; bringing one back leaves them as they are.</li>
+      <li>Eight colours: past eight parallels on one board colours repeat, and the letters keep them apart.</li>
+      <li>While the portal beside the board is still loading its texts, places wait to be drawn, as annotations do. In the OCR’d texts a later correction can move words, and the page then says so (dashed, or placed nowhere).</li>
+      <li>The study’s board does not get parallels: the two boards go their own ways, and an improvement is brought across by asking for it.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>In what order</h2>
+<table class="need">
+  <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+  <tr><th>Stage</th><th>What it brings</th><th>Size</th></tr>
+  <tr><td><b>1 · Parallels on the board</b></td>
+      <td>The parallel and its places in the store; <b>Parallel…</b> and the parallel in hand (A); colour and letter in the side and on the cards (1, 2); the apparatus beneath a passage (5); pointing lights the partners (6); threads through knots, in a <i>Parallels</i> layer (3); a card turning to the chosen parallel’s words (4); Find, Export and Import, the <i>Parallels</i> list and its download.</td><td>About 500 lines, one session</td></tr>
+  <tr><td><b>2 · Compare</b></td>
+      <td>Two to four passages in columns over the board; bands; <i>bring level</i>; making places there (B).</td><td>About 350 lines, one session</td></tr>
+  <tr><td><b>3 · Each when wanted</b></td>
+      <td>The synopsis table and the chart of who shares what (13, 14), about 150 lines together. Typing or pasting the other words (E), about 80. Suggested shared wording (H), about 200. A diff of two versions (16) and a dot plot (15), about 200 and 120.</td><td>Small, each its own pull request</td></tr>
+</table>
+<p class="note">Every stage is in <code>logic-portal/topic-board.html</code> with a paragraph in the portal’s <code>README.md</code>, which needs nobody’s approval. None touches <code>topics.js</code>, the study, or <code>data/</code>.</p>
+
+<h2>For the session that builds it</h2>
+<div class="tech">
+  <ul>
+    <li><b>Scope:</b> <code>logic-portal/topic-board.html</code> and a paragraph under <i>A board for a topic</i> in <code>logic-portal/README.md</code>. Build from <code>main</code> as it then stands: when this was written, another change to the same page (reading a waiting passage in full under <i>Passages</i>) was in the working tree, uncommitted.</li>
+    <li><b>Data:</b> among the consts, <code>PAR_TYPES</code> for the kinds offered, the colours taken from <code>PALETTE</code>; <code>{ key: 'parallels', label: 'Parallels', color: '#3b5068' }</code> in <code>LAYERS</code>; among the state, <code>hand</code> (the parallel in hand) and <code>parSel</code> (the one chosen). Do not add a parallel to <code>ANN_KINDS</code>: that list builds the bar’s four kinds and the composer’s, and a parallel is neither.</li>
+    <li><b>Index:</b> <code>annIndex()</code> learns two kinds, putting <code>parallel</code> entries into <code>byId</code> and a list of their own, and <code>place</code> entries into <code>placesByAddr</code> (by the place’s <code>ref</code> or <code>hash</code>, or its card) and <code>placesOf</code> (by <code>re</code>), never into <code>byAddr</code>, so that <code>annHere()</code>, the Annotations list and the dots stay as they are. A <code>parsOn(it, qi)</code> beside <code>placeOn()</code> gives a passage’s places as spans with <code>findWords()</code>, each with its parallel, its <code>placed</code> flag, and those lost.</li>
+    <li><b>Drawing the words:</b> <code>markText()</code> takes a second list of spans and cuts at both. A segment in a place is wrapped in <code>&lt;span class="par" data-par="…" style="--pc:…"&gt;</code>, inside or around the annotation’s <code>&lt;mark&gt;</code>; the letter is a <code>&lt;sup&gt;</code> after the place’s last segment. The colour is put into <code>style</code> only after checking it against <code>PALETTE</code>; the letter is <code>esc()</code>ed. <code>excerpt()</code> passes the places through, and, with <code>parSel</code> set and a place of it on the card, shows a window from about 80 characters before the place, at a word boundary, with an ellipsis.</li>
+    <li><b>On the card and the board:</b> a <code>parChips(it)</code> after <code>annDots(it)</code> in <code>cardHtml()</code>. A <code>renderParallels(nb)</code> called from <code>renderInk()</code>, into a new <code>&lt;g id="gpar"&gt;</code> beside <code>#gann</code>: for each parallel with two or more cards shown, a knot at the centre of its cards’ centres, from <code>rect()</code>, and a thread from each card’s edge to it; knots of parallels whose cards are the same set spread along the perpendicular, so that they never sit on one another. Faint by default, strong for <code>parSel</code> and for the one pointed at. A click on a knot chooses its parallel. <code>lit()</code> dims cards outside <code>parSel</code>, as it does outside <code>focus</code>, and <code>banner()</code> gains the chosen and the in-hand lines.</li>
+    <li><b>Making:</b> the bar gets <b>Parallel…</b> after the four kinds, and, when <code>hand</code> is set, <b>+ (a) …</b> first, both rebuilt in <code>showBar()</code>. <b>Parallel…</b> opens a small form in the side, on the pattern of <code>composerHtml()</code>: <i>a new parallel</i> (name from the words, kind from <code>PAR_TYPES</code> in a datalist, note) or the parallels on this board as chips. Each place is one <code>change()</code>, a new parallel with its first place one. <code>saveAnn()</code> and <code>editAnn()</code> are left as they are.</li>
+    <li><b>The side:</b> in <code>quoteHtml()</code>, after <code>annEntries()</code>, the apparatus for the passage’s parallels. A <code>sideParallel(p)</code>, for <code>form.kind === 'parallel'</code> or <code>parSel</code>, with its name, kind, note, colour and letter, each place (<code>data-card</code>, or <code>data-read</code> for one not on this board), a note per place, <i>take these words out of it</i>, <i>Delete the parallel</i>. A <b>Parallels</b> button beside <code>#annsb</code> opening the list, and its Markdown download, on the pattern of <code>sideAnnotations()</code> and <code>downloadAnns()</code>.</li>
+    <li><b>Pointing:</b> <code>pointerover</code> and <code>pointerout</code> on <code>#cards</code> and <code>#details</code> toggling a class on every element of the same <code>data-par</code>, and on its knot, with no render. A tap chooses.</li>
+    <li><b>Elsewhere:</b> <code>matches()</code> searches parallels’ names and their places’ words; <code>neighbourhood()</code> follows parallels as it follows arrows, while their layer is on (decision 6); the Export filter takes the parallels with a place on an exported passage, and those places, as it takes replies; Import already takes annotations; a line on parallels in <code>sideIntro()</code>.</li>
+    <li><b>Checking the build:</b> a syntax check of the page’s script, HTML comments stripped first. Then in the browser, on a topic made for the purpose with Baumgarten § 7 and KrV A 291 and A 292 on its board: make (a) across all three and (b), (c), (d) across two; point and choose; see A 292’s card turn to its words; take a place out and undo; reload; <i>Export</i> and <i>Import</i>; open the same topic in a second tab and add a place in each before either saves, and see both survive; save from an unchanged copy of today’s page in another tab and from My topics, and confirm every parallel is still whole. A clean console throughout. Delete the topic afterwards.</li>
+  </ul>
+</div>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li><b>What one correspondence is:</b> a named set of places in any number of passages (recommended), or a pair, these words to those?</li>
+    <li><b>What the first stage shows:</b> colour and letter, the apparatus, pointing, threads through knots and cards turning to the chosen parallel’s words, all together (recommended)? Or a smaller start, colour, letter and apparatus alone, with the board’s threads to follow?</li>
+    <li><b>Kinds:</b> an optional kind from a short list with words of your own allowed (recommended), or a name and a note alone? And is the list right: <i>same words, same term, translation, paraphrase, example, contrast, cf.</i>?</li>
+    <li><b>Where they show:</b> on every board of yours where the passages stand, as annotations do (recommended), or only on the board they were made on?</li>
+    <li><b>After the first stage:</b> Compare next (recommended)? And should the page ever suggest shared wording, dotted and grey as its own finding (H), or never?</li>
+    <li><b>Focus:</b> should <kbd>F</kbd> on a card bring in the cards it shares a parallel with, as it brings in those joined by arrows (recommended), or follow arrows only?</li>
+  </ol>
+</div>
+
+<p class="note"><b>Effort:</b> the first stage is one session, about 500 lines in <code>topic-board.html</code> and a paragraph in the portal’s README; Compare is a second session of about 350. Nothing to set up on GitHub, and nothing in <code>topics.js</code>. Nothing has been built yet.</p>
+
+</div>
+</body>
+</html>

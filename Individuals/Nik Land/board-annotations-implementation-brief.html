@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — annotating passages on the board, live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --paper:#faf6ec; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc;
+          --k-prob:#8a3b12; --k-rel:#2f5d8a; --k-int:#5c6e3a; --k-com:#9a6a1e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 920px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  p { margin:0 0 8px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  pre { font-family: Menlo, monospace; font-size: 12.5px; line-height:1.5; background:var(--card); border:1px solid var(--rule); padding:10px 12px; margin:0 0 10px; white-space:pre-wrap; }
+  pre .c { color:var(--faded); }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  table.need col.c1 { width:24%; } table.need col.c2 { width:58%; } table.need col.c3 { width:18%; }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .cards.four { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  .card p { font-size:15px; margin:0 0 6px; } .card p:last-child { margin:0; }
+  .kind { border-left:5px solid; }
+  .kind.prob { border-left-color:var(--k-prob); } .kind.prob h3 { color:var(--k-prob); }
+  .kind.rel { border-left-color:var(--k-rel); } .kind.rel h3 { color:var(--k-rel); }
+  .kind.int { border-left-color:var(--k-int); } .kind.int h3 { color:var(--k-int); }
+  .kind.com { border-left-color:var(--k-com); } .kind.com h3 { color:var(--k-com); }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  .three { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .box { background:var(--card); border:1px solid var(--rule); padding:10px 13px; }
+  .box h3 { margin:0 0 4px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  .box p { font-size:15px; margin:0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two ul { margin:0; padding-left:18px; font-size:15.5px; } .two li { margin:0 0 5px; }
+  .two h3 { margin:0 0 6px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  ol.steps { margin:0; padding-left:20px; font-size:15.5px; } ol.steps li { margin:0 0 4px; }
+  .join { background:var(--card); border:1px solid var(--rule); padding:12px 16px; }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  ul.plain { margin:0; padding-left:18px; font-size:15.5px; } ul.plain li { margin:0 0 5px; }
+  svg text { font-family: Georgia, serif; }
+  svg text.mono { font-family: Menlo, monospace; }
+  @media print { body { background:#fff; font-size:16px; } .page { padding:12px 18px; } h2 { break-after:avoid; } .cards, .two, .three, pre, .decide, svg, .card, tr, li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Annotating passages on the board, live</h1>
+<p class="sub">Executive brief · 16 November 2026 · for the study’s board, <code>logic-portal/studies/kinds-of-nothing/board.html</code> · how the seminar could mark a passage, or a few of its words, with a problem, what it is relevant to, a possible interpretation or a comment, and see everyone else’s as they are made</p>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Yes, and nothing new has to be set up: no repository, token or password.</b> The annotations go into the shared board’s own file, <code>board.json</code>, as a list of their own beside the cards. So they are saved, merged, photographed and kept in the history exactly as the cards are, and reach everyone’s screen within about 5 to 20 seconds.</p>
+  <p><b>Recommended:</b> click a card; in the side, select some words of its passage (or take the passage whole); choose <i>Problem</i>, <i>Relevant to…</i>, <i>Interpretation</i> or <i>Comment</i>; type; press Enter. The words light up in that kind’s colour for everyone, the card on the board carries a dot for it, and anyone can reply. An annotation belongs to the <i>passage</i>, not the card, so it shows wherever that Reflexion or § stands on the board.</p>
+  <p>One change, all in <code>board.html</code> in the study’s folder, so no approval is needed and the portal is not touched.</p>
+</div>
+
+<h2>How it works</h2>
+<svg viewBox="0 0 860 290" width="100%" role="img" aria-label="On your screen, words of a passage in the side are selected and given a kind. The board's next save puts the annotation in board.json in kant-lab-board. Everyone else's board asks every 5 seconds and shows it, lit in the side and as a dot on the card.">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c3d1e"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5a2a"/></marker>
+  </defs>
+  <!-- your screen -->
+  <rect x="10" y="14" width="330" height="214" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="24" y="38" font-size="15" font-weight="600" fill="#2b2118">Your screen: the side, a card’s passage</text>
+  <text x="24" y="58" font-size="12.5" fill="#7a6a52">Refl. 3754 (AA 17:283) · phase ζ</text>
+  <text x="24" y="84" font-size="14" font-style="italic" fill="#2b2118">Respectus est vel nexus vel</text>
+  <rect x="198" y="70" width="86" height="19" rx="3" fill="#2f5d8a" fill-opacity="0.18"/>
+  <text x="201" y="84" font-size="14" font-style="italic" fill="#2b2118">oppositionis,</text>
+  <text x="24" y="104" font-size="14" font-style="italic" fill="#2b2118">uterque vel logicus vel realis. …</text>
+  <!-- the bar over the selection -->
+  <rect x="24" y="118" width="302" height="30" rx="15" fill="#fff" stroke="#b8a88a"/>
+  <rect x="30" y="123" width="58" height="20" rx="10" fill="#fff" stroke="#8a3b12"/><text x="59" y="137" font-size="12" text-anchor="middle" fill="#8a3b12">Problem</text>
+  <rect x="92" y="123" width="78" height="20" rx="10" fill="#2f5d8a"/><text x="131" y="137" font-size="12" text-anchor="middle" fill="#fff">Relevant to…</text>
+  <rect x="174" y="123" width="84" height="20" rx="10" fill="#fff" stroke="#5c6e3a"/><text x="216" y="137" font-size="12" text-anchor="middle" fill="#5c6e3a">Interpretation</text>
+  <rect x="262" y="123" width="60" height="20" rx="10" fill="#fff" stroke="#9a6a1e"/><text x="292" y="137" font-size="12" text-anchor="middle" fill="#9a6a1e">Comment</text>
+  <rect x="24" y="158" width="302" height="56" rx="5" fill="#fff" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="34" y="177" font-size="13" fill="#2f5d8a">Relevant to:  oppositio realis</text>
+  <text x="34" y="197" font-size="12.5" fill="#7a6a52">Enter keeps it · signed @you · now</text>
+  <!-- repo -->
+  <rect x="545" y="14" width="305" height="122" rx="5" fill="#fbf8ef" stroke="#5c3d1e" stroke-width="1.5"/>
+  <text x="561" y="38" font-size="15" font-weight="600" fill="#5c3d1e">board.json, in kant-lab-board</text>
+  <text x="561" y="56" font-size="12.5" fill="#5a4a3a">the one shared board, as now</text>
+  <text x="561" y="80" font-size="12" class="mono" fill="#2b2118">"items": [ … the cards … ],</text>
+  <text x="561" y="98" font-size="12" class="mono" fill="#2b2118">"annotations": [ … one</text>
+  <text x="561" y="116" font-size="12" class="mono" fill="#2b2118">  entry per annotation … ]</text>
+  <!-- others -->
+  <rect x="545" y="156" width="305" height="72" rx="5" fill="#fbf8ef" stroke="#d6c9a8"/>
+  <text x="561" y="180" font-size="15" font-weight="600" fill="#2b2118">Everyone else’s board</text>
+  <rect x="561" y="190" width="150" height="28" rx="5" fill="#fff" stroke="#b8a88a"/>
+  <text x="571" y="209" font-size="12.5" fill="#5c3d1e">Refl. 3754</text>
+  <circle cx="650" cy="205" r="5" fill="#2f5d8a"/><circle cx="665" cy="205" r="5" fill="#8a3b12"/><text x="676" y="209" font-size="12" fill="#7a6a52">2</text>
+  <text x="722" y="209" font-size="12.5" fill="#5a4a3a">lit in the side too</text>
+  <!-- arrows -->
+  <path d="M340,70 C430,70 450,60 540,60" fill="none" stroke="#5c3d1e" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="352" y="52" font-size="12.5" fill="#5c3d1e">the board’s next save:</text>
+  <text x="352" y="92" font-size="12.5" fill="#5c3d1e">seconds after Enter</text>
+  <path d="M700,136 C700,146 700,146 700,152" fill="none" stroke="#2f5a2a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+  <text x="710" y="150" font-size="12.5" fill="#2f5a2a">every 5 s: anything new?</text>
+  <!-- band -->
+  <rect x="10" y="246" width="840" height="36" rx="4" fill="#e9dcc0"/>
+  <text x="24" y="269" font-size="13.5" fill="#5a4a3a">Nothing new to set up: annotations ride on the shared board’s saves, password, merge, history and photographs.</text>
+</svg>
+
+<div class="three">
+  <div class="box"><h3>On the passage, not the card</h3><p>An annotation names its passage by the portal address the card already keeps for it, and holds the exact words it was made on with a few either side. So it shows on every card where that passage stands, and survives the card being moved, laid out in another view, or deleted and put back.</p></div>
+  <div class="box"><h3>Each annotation its own entry</h3><p>The board merges entry by entry. Two people annotating the same passage in the same few seconds both keep theirs, which they would not if annotations were kept inside the card: there the later save’s card would stand.</p></div>
+  <div class="box"><h3>“Live” means seconds</h3><p>As for everything on the board now: saved a few seconds after Enter, at most once every 12 seconds per device, and seen by everyone else at their next check, every 5 seconds.</p></div>
+</div>
+
+<h2>The kinds of annotation</h2>
+<div class="cards four">
+  <div class="card kind prob">
+    <h3>Problem</h3>
+    <p>Something wrong or puzzling in the passage: an OCR slip in AA II, XXIX or B, a reading that does not fit a model, a clash with another passage. In the board’s own colour for problems.</p>
+    <p>Anyone can mark it <i>resolved</i>, with who and when, and reopen it. A card counts its open problems.</p>
+  </div>
+  <div class="card kind rel">
+    <h3>Relevant to…</h3>
+    <p>These words, or this passage, bear on something else:</p>
+    <ul>
+      <li>a <b>word</b>: <i>nihil privativum</i>, <i>Unding</i>. Typing it in <i>Find on the board</i> then lights every passage marked relevant to it;</li>
+      <li>another <b>card on the board</b>: click it. A thin dotted thread joins the two cards, in a layer of its own;</li>
+      <li>a <b>Reflexion</b> by number, <i>R 3990</i>, or any <b>portal address</b>, opened beside the board.</li>
+    </ul>
+  </div>
+  <div class="card kind int">
+    <h3>Interpretation</h3>
+    <p>A possible reading, in the participant’s words: <i>“possibly: opposition here is of grounds, not of predicates”</i>. Signed, like the claim on an arrow, and never shown as a fact about the text.</p>
+  </div>
+  <div class="card kind com">
+    <h3>Comment</h3>
+    <p>Anything else.</p>
+    <p><b>Replies</b>, under any of the four: each signed, hanging beneath what it answers. <b>More kinds</b> (<i>Question</i>, <i>Translation</i> …) are one line each in a list at the top of the script.</p>
+  </div>
+</div>
+
+<h2>What a participant does</h2>
+<div class="join">
+  <ol class="steps">
+    <li>Click a passage card, or a part, on the board. Its passages open in the side, in full, with the annotations already on them lit.</li>
+    <li>Select some words with the mouse (on an iPad, press and hold, then drag the handles). A small bar appears by them: <i>Problem · Relevant to… · Interpretation · Comment</i>. For the passage as a whole, press <i>annotate</i> beside its citation instead.</li>
+    <li>Type, and press Enter (⇧Enter for a new line, Esc to leave it). For <i>Relevant to…</i>, type the word, <i>R 3990</i> or an address, or press <i>a card on the board</i> and click one.</li>
+    <li>It is signed with your GitHub username and dated. Click any lit words to read what is said on them, reply, resolve a problem, or edit or delete your own.</li>
+    <li><b>Annotations</b>, in the tools beside <i>Ask for a change</i>, lists every annotation on the board, by kind, by person, open or resolved, each opening its card. It downloads them as a list, for the session’s record.</li>
+  </ol>
+</div>
+
+<h2>Where the annotations are kept</h2>
+<div class="cards">
+  <div class="card pick">
+    <h3>A · A list of their own in board.json</h3>
+    <span class="verdict yes">Recommended</span>
+    <ul>
+      <li class="plus">Saved, merged, photographed and in the history, with no new setup</li>
+      <li class="plus">Two annotations on one passage at once both survive: the merge goes entry by entry</li>
+      <li class="plus">A page still open from before the change keeps them, since the board already writes back fields it does not know</li>
+      <li class="minus"><code>board.json</code> grows: a few hundred annotations add tens of kilobytes, well within what the page reads now</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>B · Inside each card</h3>
+    <span class="verdict no">Not advised</span>
+    <ul>
+      <li class="plus">The simplest to draw</li>
+      <li class="minus">Two annotations on one card within the same few seconds: the later save’s card stands, and the other annotation is gone from the board, kept only in the history</li>
+      <li class="minus">Lost with its card, and not shown on another card with the same passage</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>C · A file of their own beside the board</h3>
+    <span class="verdict meh">Not needed</span>
+    <ul>
+      <li class="plus">Keeps <code>board.json</code> small</li>
+      <li class="minus">A second save and a second check for every device, on a key the whole seminar shares</li>
+      <li class="minus">Photographs, undo and the merge would each have to cover two files</li>
+    </ul>
+  </div>
+</div>
+
+<h2>What it needs</h2>
+<table class="need">
+  <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+  <tr><th>Piece</th><th>What it does</th><th>Who</th></tr>
+  <tr><td><code>board.html</code>: keeping them</td>
+      <td><code>annotations</code> joins the lists the board saves, cleans and merges, the commit message’s summary (“+1 annotation”), and Import. Bringing back a photograph, or starting again from the study’s board, leaves the annotations as they are, as it already does the requests.</td>
+      <td rowspan="4">Whoever makes it merges it: <code>logic-portal/</code> needs no approval</td></tr>
+  <tr><td><code>board.html</code>: the side</td>
+      <td>The passage’s words drawn so that a selection maps onto its characters; the bar by a selection; the box to type in; each annotation, with its replies, beneath its passage; the list of all of them, and its download.</td></tr>
+  <tr><td><code>board.html</code>: the board</td>
+      <td>Dots on a card for its annotations, by kind; the annotated words lit in a card’s excerpt when zoomed in; dotted threads for <i>Relevant to</i> a card; an <i>Annotations</i> layer, each device’s own; annotations searched by <i>Find on the board</i>.</td></tr>
+  <tr><td>The study’s README, journal and <code>CLAUDE.md</code></td>
+      <td>A paragraph on annotating under <i>The board</i>; an entry in <code>journal.md</code>, drafted and then put in the participant’s own words, as the study asks; <code>annotations</code> named among the board’s fields.</td></tr>
+</table>
+
+<h2>Where they sit</h2>
+<pre><span class="c">board.json, in mikrishnan/kant-lab-board: one entry to a line, beside "items" and "requests"</span>
+"annotations":[
+{"id":"n-mi1x2k9a","kind":"relevant",
+ "on":{"ref":"refl-meta:r3754","cite":"Refl. 3754 (AA 17:283) · phase ζ","card":"p-mh2a81xq",
+       "exact":"oppositionis","prefix":"Respectus est vel nexus vel ","suffix":",\nuterque vel logicus vel","start":28},
+ "to":{"word":"oppositio realis"},"text":"","by":"nikolasland","date":"2026-11-16T15:02:11Z"},
+{"id":"n-mi1x4f0c","kind":"problem","on":{ … },"text":"…","by":"…","date":"…",
+ "resolved":{"by":"…","date":"…"}},
+{"id":"n-mi1x5b7d","kind":"reply","re":"n-mi1x4f0c","text":"…","by":"…","date":"…"}
+]</pre>
+<ul class="plain">
+  <li><code>on</code> names the passage by its portal address: the <code>ref</code> a card’s quote already carries (<code>textKey:id</code>), or its <code>hash</code> when it was pasted with an address. <code>card</code> is only where it was made. A passage pasted with no address is named by its card alone.</li>
+  <li><code>exact</code>, <code>prefix</code> and <code>suffix</code> are the words annotated and a few either side, verbatim, so they can be found again on a card that cuts the passage differently. <code>start</code> is only a hint. With no <code>exact</code>, the annotation is on the passage as a whole.</li>
+  <li><code>kind</code> is <code>problem</code>, <code>relevant</code>, <code>interpretation</code>, <code>comment</code> or <code>reply</code>. A reply has <code>re</code> in place of <code>on</code>. <code>to</code> belongs to <code>relevant</code> alone: a <code>word</code>, a <code>card</code>, or a <code>ref</code> or <code>hash</code> with its <code>cite</code>.</li>
+  <li>Signed <code>by</code> and dated, with <code>editedBy</code> and <code>edited</code>, as everything on the board is.</li>
+</ul>
+
+<h2>Safeguards and limits</h2>
+<div class="two">
+  <div>
+    <h3>Safeguards built in</h3>
+    <ul>
+      <li>The passage’s words are never changed: an annotation stands beside them.</li>
+      <li><b>Attested vs. inferred.</b> An annotation found where it was made is drawn solid. One the page had to find again (its words now stand elsewhere in the passage, or occur twice and the words either side decide) is drawn dashed and says the page placed it. One whose words are no longer in the passage is listed beneath it, its words quoted, and placed nowhere.</li>
+      <li>The page never annotates, suggests or pre-fills anything; every annotation is signed.</li>
+      <li>Deleting a card deletes no annotation. Those whose passage is on no card are listed as <i>on passages no longer on the board</i>, and come back with the passage.</li>
+      <li>Annotations are shown as text, escaped like everything else on the board.</li>
+      <li>Only your own annotations offer <i>edit</i> and <i>delete</i>; anyone can reply or resolve.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Limits to know</h3>
+    <ul>
+      <li>Live means seconds, not keystrokes: nobody sees an annotation being typed.</li>
+      <li>They are on the board’s passages, not in the portal. The <i>Reading</i> pane is the portal, which the study may not change, so they do not show there.</li>
+      <li>A passage card shows the first 320 characters. Annotations further in show as dots on the card, and lit in the side.</li>
+      <li>The seminar’s key allows about 500 saves an hour for everyone. Ten people annotating every two minutes is about 300. A whole room going flat out could reach it; GitHub then asks the page to wait, the status says so, and nothing is lost.</li>
+      <li>A page opened before the change shows no annotations until it is reloaded (⇧⌘R), but loses none.</li>
+      <li>Two people editing the very same annotation at once: the later save’s version stands, as for any card.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>For the session that builds it</h2>
+<div class="tech">
+  <ul>
+    <li><b>Scope:</b> only <code>logic-portal/studies/kinds-of-nothing/</code>, under its <code>CLAUDE.md</code>, <i>The board</i>: rename no field, leave <code>v</code> at 1 (<code>parseBoard()</code> refuses a newer one), and never write to the shared board while testing.</li>
+    <li><b>Data:</b> an <code>ANN_KINDS</code> list among the consts (key, label, colour: <code>#8a3b12</code>, <code>#2f5d8a</code>, <code>#5c6e3a</code>, <code>#9a6a1e</code>, all already in the board’s palette), and an <code>annotations</code> entry in <code>LAYERS</code>.</li>
+    <li><b>Keeping:</b> add <code>'annotations'</code> to the lists in <code>boardText()</code>, <code>cleanBoard()</code> and <code>merge3()</code>, a <code>count()</code> in <code>summary()</code>, and to <code>merge()</code> for Import. In <code>restore()</code> and the <i>reset</i> action, carry <code>B.annotations</code> across as <code>B.requests</code> is carried.</li>
+    <li><b>Anchoring:</b> in <code>quoteHtml()</code>, draw <code>q.q</code> in a <code>[data-qt]</code> span with the curly quotes outside it, cut at every annotation’s edges into <code>&lt;mark data-ann&gt;</code> pieces, so that a Range from the span’s start to the selection gives the character offset in <code>q.q</code>. Keep 30-odd characters either side. To find it again: try <code>start</code>, then every place <code>exact</code> occurs, scored by prefix and suffix; flag it as placed by the page when it is not at <code>start</code>, or when two places tie.</li>
+    <li><b>Which quote:</b> an annotation shows on a quote whose <code>ref</code> or <code>hash</code> is its <code>on.ref</code> or <code>on.hash</code> and which contains its words; failing an address, on its own card. Build that map once per render.</li>
+    <li><b>The bar:</b> on pointerup and keyup in <code>#details</code>, and on <code>selectionchange</code> (debounced, for the iPad), when the selection is not empty and both its ends lie in one <code>[data-qt]</code>. Place it from the selection’s rectangle, below it on a touch screen so that the system’s own menu does not cover it.</li>
+    <li><b>Typing:</b> a <code>form</code> of its own (<code>kind: 'annotate'</code>), so that <code>renderAround()</code> leaves the box alone when someone else saves; refresh only the passage’s list of annotations, as <code>reqListHtml()</code> refreshes the requests. In <code>afterRemote()</code>, keep this form open if its card goes: the annotation still belongs on the passage.</li>
+    <li><b>Relevant to:</b> <code>reflNumber()</code> and <code>reflexion()</code> for <i>R 3990</i>, <code>hashOf()</code> for an address; <i>a card on the board</i> sets a <code>mode</code> with its own banner, as <code>linkFrom</code> does.</li>
+    <li><b>The board:</b> dots in <code>cardHtml()</code> (open problems solid, resolved hollow); the lit words in the <code>.pq</code> and <code>.nearq</code> excerpts when <code>#world.near</code>; threads in a group of their own in <code>#ink</code>, not in <code>B.arrows</code>, since they are not claims about the models; <code>matches()</code> to search annotation text and <code>to.word</code>.</li>
+    <li><b>The list:</b> <code>form = { kind: 'annotations' }</code> from a tools button, with a count as <i>Ask for a change</i> has; its download as <code>downloadRequests()</code> does.</li>
+    <li><b>Checking the build:</b> a syntax check of the page’s script (HTML comments stripped first). Then a scratch copy on 127.0.0.1 whose <code>fetch</code> answers from the browser’s storage, open in two windows as two people: annotate the same passage in both within 12 seconds and confirm that both survive; reply, resolve, delete the card and bring it back with <i>R n</i>; save from an unchanged copy of today’s <code>board.html</code> and confirm the annotations are still there. Click a passage and confirm the portal opens beside the board, with a clean console. Delete the copy and its storage afterwards.</li>
+  </ul>
+</div>
+
+<h2>Decisions for you</h2>
+<div class="decide">
+  <ol>
+    <li><b>The kinds:</b> <i>Problem</i>, <i>Relevant to…</i>, <i>Interpretation</i>, <i>Comment</i>, and replies under any of them. Add any now, such as <i>Question</i> or <i>Translation</i>?</li>
+    <li><b>Passage or card:</b> does an annotation show wherever its passage stands on the board (recommended), or only on the card it was made on?</li>
+    <li><b>Photographs:</b> when a photograph is brought back, do the annotations stay as they are, like the requests (recommended), or go back with it?</li>
+    <li><b>Threads:</b> should <i>Relevant to</i> a card draw a dotted thread on the board, in a layer each device can turn off (recommended), or show only in the side?</li>
+  </ol>
+</div>
+
+<p class="note"><b>Effort:</b> one session: about 400 lines in <code>board.html</code>, a paragraph in the study’s README and an entry in its journal. Nothing to set up on GitHub. It can be tried on a practice copy of the real board, the preview link, without touching it. Nothing has been built yet.</p>
+
+</div>
+</body>
+</html>

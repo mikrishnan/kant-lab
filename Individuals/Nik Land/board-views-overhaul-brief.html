@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive brief — making a board, and viewing it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --parchment:#f5efe0; --card:#fbf8ef; --ink:#2b2118; --soft:#5a4a3a; --faded:#7a6a52; --rule:#d6c9a8; --accent:#5c3d1e; --tint:#e9dcc0; --auto:#2f5a2a; --autotint:#e3ecd9; --warn:#8a2b1c; --warntint:#f6e3dc;
+          --rat:#3b5068; --priv:#9a6a1e; --imag:#6b4e7a; --neg:#7a3b3b; --link:#2f5d8a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parchment); color:var(--ink); font:17px/1.45 'EB Garamond', Georgia, serif; }
+  .page { max-width: 940px; margin: 0 auto; padding: 30px 28px 48px; }
+  h1 { margin:0; font:600 25px/1.2 Cinzel, Georgia, serif; letter-spacing:.03em; color:var(--accent); }
+  .sub { margin:4px 0 20px; color:var(--soft); font-size:15px; }
+  .part { margin:38px 0 6px; font:600 18px/1.2 Cinzel, Georgia, serif; letter-spacing:.06em; color:var(--accent); border-top:3px double var(--accent); padding-top:12px; }
+  .part small { display:block; font:italic 15px/1.3 'EB Garamond', Georgia, serif; letter-spacing:0; color:var(--soft); margin-top:3px; }
+  h2 { margin:30px 0 10px; font:600 13px/1 Cinzel, Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  h3 { margin:0 0 4px; font:600 16px/1.25 Georgia, serif; }
+  h4 { margin:14px 0 4px; font:600 15px/1.25 Georgia, serif; color:var(--accent); }
+  p { margin:0 0 8px; }
+  a { color:var(--accent); }
+  ul.plain { margin:0 0 8px; padding-left:20px; } ul.plain li { margin:0 0 5px; }
+  .bottom { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); padding:14px 18px; }
+  .bottom p:last-child { margin:0; }
+  .principle { background:var(--card); border:1px solid var(--rule); padding:12px 18px; margin:10px 0; }
+  .principle p.big { font-size:19px; font-style:italic; margin:0 0 8px; }
+  .principle ol { margin:0; padding-left:20px; } .principle li { margin:0 0 5px; }
+  code { font-family: Menlo, monospace; font-size: 13px; background: var(--tint); padding: 0 4px; overflow-wrap:anywhere; }
+  table { width:100%; border-collapse:collapse; font-size:15px; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--soft); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+  td.now { color:var(--warn); } td.then { color:var(--auto); }
+  .cards { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--rule); padding:12px 14px; }
+  .card.pick { border:2px solid var(--auto); }
+  .card p { font-size:15px; margin:0 0 6px; } .card p:last-child { margin:0; }
+  .verdict { display:inline-block; margin:0 0 8px; padding:0 8px; border-radius:10px; font-size:13px; border:1px solid; }
+  .yes { color:var(--auto); border-color:var(--auto); background:var(--autotint); }
+  .meh { color:var(--accent); border-color:var(--accent); }
+  .no { color:var(--warn); border-color:var(--warn); background:var(--warntint); }
+  .card ul { margin:0; padding-left:18px; font-size:15px; } .card li { margin:0 0 4px; }
+  .plus::marker { content: "+  "; color: var(--auto); font-weight:600; } .minus::marker { content: "–  "; color: var(--warn); font-weight:600; }
+  .decide { background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--warn); padding:12px 18px; }
+  .decide ol { margin:0; padding-left:20px; } .decide li { margin:0 0 6px; }
+  .note { font-size:14.5px; color:var(--soft); margin-top:6px; }
+  .tech ul { margin:0; padding-left:18px; font-size:15.5px; } .tech li { margin:0 0 6px; }
+  figure { margin:14px 0 18px; }
+  figcaption { font-size:14.5px; color:var(--soft); margin-top:8px; }
+  figcaption b { color:var(--ink); }
+
+  /* Figure 1: the three parts */
+  .parts3 { display:grid; grid-template-columns: minmax(0,1fr) 22px minmax(0,1.1fr) 22px minmax(0,1.15fr); gap:6px; align-items:stretch; }
+  .pbox { background:#fff; border:1px solid var(--rule); box-shadow:0 2px 8px rgba(60,40,20,.10); padding:10px 12px; font-size:13.5px; }
+  .pbox .ph { font:600 11.5px/1 Cinzel, Georgia, serif; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 4px; }
+  .pbox .pw { font-style:italic; color:var(--soft); font-size:13px; margin:0 0 8px; }
+  .pbox ul { margin:0; padding-left:16px; } .pbox li { margin:0 0 3px; }
+  .flow { display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:22px; }
+  .bench { position:relative; height:180px; background:var(--card); border:1px solid var(--rule); }
+  .bench .bc { position:absolute; background:#fff; border:1px solid var(--rule); border-left:3px solid var(--accent); font-size:10.5px; padding:1px 4px; white-space:nowrap; }
+  .bench svg { position:absolute; inset:0; }
+  .thumbs { display:grid; gap:7px; }
+  .thumb { border:1px solid var(--rule); background:var(--card); padding:5px 7px; }
+  .thumb .tn { font-size:12px; font-weight:600; margin-bottom:3px; }
+  .bars { display:flex; gap:4px; height:30px; align-items:flex-start; }
+  .bars span { flex:1; border-top:3px solid; background:repeating-linear-gradient(#fff 0 5px, #ece3cf 5px 8px); height:100%; }
+  .grid4 { display:grid; grid-template-columns:repeat(5,1fr); gap:2px; }
+  .grid4 i { display:block; height:7px; background:#ece3cf; } .grid4 i.f { background:#c9b48d; }
+  .lines i { display:block; height:4px; background:#ece3cf; margin:3px 0; } .lines i.h { background:#c9b48d; width:40%; }
+
+  /* Mini boards: columns of small cards */
+  .vtitle { font:600 11.5px/1 Cinzel, Georgia, serif; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 6px; }
+  .vtitle span { font:italic 13px 'EB Garamond', Georgia, serif; letter-spacing:0; text-transform:none; color:var(--soft); }
+  .vb { display:flex; gap:7px; align-items:flex-start; background:#fff; border:1px solid var(--rule); box-shadow:0 2px 8px rgba(60,40,20,.10); padding:8px; }
+  .col { flex:1; min-width:0; background:var(--card); border:1px solid var(--rule); border-top:4px solid var(--c, var(--faded)); padding:5px; }
+  .col .ct { font:600 9.5px/1.2 Cinzel, Georgia, serif; letter-spacing:.06em; text-transform:uppercase; color:var(--c, var(--faded)); margin:0 0 4px; }
+  .col .ct small { font:12px 'EB Garamond', Georgia, serif; text-transform:none; letter-spacing:0; color:var(--faded); }
+  .col.read { border-top-style:dashed; }
+  .col.uns { border-top-style:dashed; --c:#8a7a62; }
+  .col.ink { --c:var(--soft); }
+  .mc { background:#fff; border:1px solid var(--rule); border-left:3px solid var(--b, var(--c, var(--accent))); padding:2px 5px; margin:0 0 4px; font-size:12px; line-height:1.22; }
+  .mc b { font-weight:600; } .mc i { color:var(--soft); }
+  .mc .tw { display:block; font-size:10.5px; color:var(--faded); }
+  .mc .ph { white-space:nowrap; font-size:10.5px; color:var(--soft); border:1px dashed var(--faded); border-radius:6px; padding:0 4px; margin-left:3px; }
+  .mc .pips { float:right; margin-left:4px; } .mc .pips em { display:inline-block; width:7px; height:7px; margin-left:2px; background:var(--p); }
+  .mc.tp { border-right:3px solid var(--link); }
+  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12.5px; color:var(--soft); margin:6px 0 0; }
+  .legend em { display:inline-block; width:9px; height:9px; margin-right:4px; background:var(--p); vertical-align:baseline; }
+  table.xt { table-layout:fixed; font-size:12px; background:#fff; border:1px solid var(--rule); box-shadow:0 2px 8px rgba(60,40,20,.10); }
+  table.xt th { font:600 9.5px/1.2 Cinzel, Georgia, serif; letter-spacing:.06em; color:var(--soft); padding:5px; background:var(--card); }
+  table.xt th.rh { color:var(--c); border-left:4px solid var(--c); }
+  table.xt th.read { border-bottom:2px dashed var(--faded); }
+  table.xt td { padding:4px 5px; border:1px solid #eee3cc; }
+  table.xt td.empty { background:repeating-linear-gradient(135deg,#fff 0 6px,#f6f0e2 6px 9px); color:var(--faded); text-align:center; }
+  table.xt .chip { display:block; background:var(--card); border:1px solid var(--rule); padding:1px 4px; margin:0 0 3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  table.xt .chip.tw { border-style:dashed; }
+
+  /* Panels in the board's own look */
+  .two { display:grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap:16px; align-items:start; }
+  .mock { background:#fff; border:1px solid var(--rule); box-shadow:0 2px 8px rgba(60,40,20,.12); font-size:14px; }
+  .mock .mh { font:600 12px/1 Cinzel, Georgia, serif; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:10px 14px 8px; border-bottom:1px solid var(--rule); display:flex; justify-content:space-between; align-items:baseline; }
+  .mock .mh .dot { font:13px 'EB Garamond', Georgia, serif; letter-spacing:0; text-transform:none; color:var(--warn); }
+  .mock .mb { padding:8px 14px 12px; }
+  .mock .sec { font-size:11px; color:var(--faded); text-transform:uppercase; letter-spacing:.07em; margin:9px 0 3px; border-top:1px solid #eee3cc; padding-top:6px; }
+  .mock .sec:first-child { border-top:0; padding-top:0; margin-top:2px; }
+  .mock .row { display:flex; gap:4px 10px; align-items:baseline; flex-wrap:wrap; margin:0 0 3px; }
+  .mock .opt { white-space:nowrap; font-size:13.5px; } .mock .opt.on { color:var(--accent); font-weight:600; }
+  .mock .opt::before { content:"○ "; color:var(--faded); font-weight:400; } .mock .opt.on::before { content:"● "; color:var(--accent); }
+  .mock .tick, .mock .untick { white-space:nowrap; font-size:13.5px; }
+  .mock .tick::before { content:"☑ "; color:var(--accent); } .mock .untick::before { content:"☐ "; color:var(--faded); }
+  .mock .untick { color:var(--faded); }
+  .mock .sel { border:1px solid var(--rule); border-radius:3px; padding:0 6px; font-size:13px; background:var(--card); white-space:nowrap; }
+  .mock .seg { display:inline-flex; border:1px solid var(--accent); border-radius:3px; overflow:hidden; font-size:12.5px; }
+  .mock .seg span { padding:1px 7px; color:var(--accent); border-left:1px solid var(--accent); } .mock .seg span:first-child { border-left:0; }
+  .mock .seg span.on { background:var(--accent); color:#fff; }
+  .mock .btns { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  .mock .btn { border:1px solid var(--accent); color:var(--accent); background:#fff; padding:2px 10px; border-radius:3px; font-size:13.5px; white-space:nowrap; }
+  .mock .btn.solid { background:var(--accent); color:#fff; }
+  .mock .lk { color:var(--accent); text-decoration:underline; font-size:13.5px; }
+  .mock .q { font-size:13.5px; border-left:3px solid var(--tint); padding-left:8px; margin:2px 0 8px; font-style:italic; }
+  .gchip { display:inline-block; border:1px solid var(--c); color:var(--c); border-radius:9px; padding:0 7px; font-size:12.5px; margin:0 3px 3px 0; white-space:nowrap; }
+  .gchip.on { background:var(--c); color:#fff; }
+  .gchip.read { border-style:dashed; }
+  .gl { font-size:12.5px; color:var(--soft); margin:5px 0 2px; }
+  .tabs { display:flex; gap:0; border-bottom:1px solid var(--rule); font-size:13px; margin:0 0 0; padding:6px 10px 0; background:var(--card); flex-wrap:wrap; }
+  .tabs span { padding:3px 10px; border:1px solid transparent; border-bottom:0; color:var(--soft); white-space:nowrap; }
+  .tabs span.on { background:#fff; border-color:var(--rule); color:var(--accent); font-weight:600; margin-bottom:-1px; }
+  .tabs span.add { color:var(--accent); }
+  .tabs span sup { color:var(--warn); }
+  table.sort { font-size:13px; }
+  table.sort th { font-size:10.5px; } table.sort td { padding:4px 6px; }
+  table.sort td.c { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  table.sort td .gchip { font-size:11.5px; padding:0 5px; }
+  table.sort tr.cur td { background:#fbf3df; }
+  table.sort th.read { border-bottom:2px dashed var(--faded); color:var(--faded); }
+  table.sort td.read .gchip { border-style:dashed; }
+  @media print { body { background:#fff; font-size:16px; zoom:0.86; } .page { padding:12px 18px; } h2, .part { break-after:avoid; } .cards > .card, .decide, tr, li, figure, .mock, .principle, .bottom { break-inside:avoid; } table tr:first-child { break-after:avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Making a board, and viewing it</h1>
+<p class="sub">Executive brief · 18 November 2026 · for the topic boards in the Logic Portal, <code>logic-portal/topic-board.html</code> · how a board could keep what you make apart from how it is shown, with as many groupings of its passages as you want and saved views that are sets of choices rather than layouts · and, in a second part, what that would do for joining one topic’s board with another’s</p>
+
+<div class="part">Part one · One board, many views<small>The main problem: a board that tries to be one picture of everything</small></div>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b><a href="board-clearing-up-implementation-brief.html">The clearing up</a> made the board draw less at once, but it kept the idea that a board is one picture.</b> Everything you make has a place in that picture, and the only way to see the passages differently is to move them. A passage’s group is written on its card, so a board can divide its passages only one way. A passage gets into a second group only by getting a second card, so a second way of dividing them would mean a second card for every passage. And a view is a copy of the board’s places, so each new view has to be arranged by hand.</p>
+  <p><b>Recommended: keep what you make apart from how it is shown.</b> A board would have three parts. <b>The record</b> is everything you have made: the passages, notes and questions, arrows, annotations, parallels, echoes, tables and groupings. Nothing in it has a place. <b>The workbench</b> is where you make it. It is today’s board: one card for each passage, laid out by hand. <b>Views</b> are ways of reading the record. Each one is a set of choices: which passages, arranged by what, showing what. The page works out where everything goes from those choices each time it draws the view. Making a view means choosing, not dragging.</p>
+  <p><b>Groupings become plentiful.</b> A grouping is a named set of groups, such as <i>Kant’s four nothings</i>, <i>Where from</i> or <i>For Thursday</i>, and a board can have as many as you like. A passage can be in one group of a grouping, in several, or in none, and those in none are always counted, as <i>Unsorted</i>. You sort a grouping by dragging cards between the columns of a view arranged by it, or in a sorting table, one row per passage and one column per grouping. A view can be arranged by one grouping and coloured by another, or set two groupings against each other as a table.</p>
+  <p><b>Nothing is lost.</b> Today’s groups become the board’s first grouping, and today’s views become views placed by hand, just as they are. A passage with second cards becomes one card that stands in each of their groups, and it keeps each card’s heading, arrows and places. The first stage is two pull requests of about 450 lines each. Almost all of it is in <code>topic-board.html</code>; <code>topics.js</code> gets one line, so that two people’s groupings merge as their groups do now. All of it is in <code>logic-portal/</code>, which needs no one’s approval.</p>
+</div>
+
+<h2>Why the board can’t show its passages another way</h2>
+<ul class="plain">
+  <li><b>A group is written on the card.</b> Each card has one group (<code>model</code>, in the code), and the group’s frame is drawn round its cards (<code>frameOf()</code>). So a group is both a set of passages and a place on the board, and the two can’t be pulled apart.</li>
+  <li><b>So a board can divide its passages only one way.</b> <a href="board-several-groups-implementation-brief.html">The brief on several groups</a> let a passage stand in a second group by giving it a second card. That answers overlaps within one division. It doesn’t give you a second division of the same passages, by author as well as by kind. That would take a second card for every passage, in groups that every view then shows.</li>
+  <li><b>A view is a copy of the places.</b> A view keeps a place for every card (<code>pos</code>), the cards taken off it (<code>hidden</code>), what it shows (<code>lens</code>, <code>layers</code>) and its own drawing. The groups are shared, though, so moving a card into another frame in one view moves it in every view. <i>New view</i> copies the places of the view you are in, and then you rearrange it by hand.</li>
+  <li><b>Show changes what is drawn, never where it goes.</b> The five choices of the clearing up, the layers, Focus and Find all decide what is drawn over the same places.</li>
+</ul>
+<table>
+  <colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup>
+  <tr><th>What you might want to see</th><th>What it takes today</th><th>With this brief</th></tr>
+  <tr><td>The passages by kind of nothing, then by where they come from</td><td class="now">second cards for every passage, in new groups that show in every view</td><td class="then">two groupings. Switch the view’s <i>Arranged by</i> from one to the other</td></tr>
+  <tr><td>Kinds against sources, as a synopsis</td><td class="now">a table built by hand, each passage put into its cell</td><td class="then">a view arranged as a table of the two groupings, built afresh each time</td></tr>
+  <tr><td>Only the passages with a <i>Problem</i> annotation</td><td class="now">a new view, with the others taken off it one card at a time</td><td class="then"><i>Passages: with a Problem</i></td></tr>
+  <tr><td>Only the arrows that say <i>contradicts</i></td><td class="now">not possible: arrows are one layer, all or none</td><td class="then"><i>Arrows: contradicts</i>, ticked alone</td></tr>
+  <tr><td>The Reflexionen in Adickes’ order</td><td class="now">dragged into order by hand</td><td class="then"><i>In each group: by date</i>, with Adickes’ phases as he gave them (second stage)</td></tr>
+  <tr><td>What to read in class, in order</td><td class="now">a handout made by hand</td><td class="then">a view arranged as a list, sent to a handout</td></tr>
+</table>
+
+<h2>The idea: the record, the workbench, and views</h2>
+<figure>
+  <div class="parts3">
+    <div class="pbox">
+      <div class="ph">The record</div>
+      <div class="pw">what you have made, kept once, with no places</div>
+      <ul>
+        <li>15 passages, 2 notes, 2 questions, 1 table</li>
+        <li>16 arrows</li>
+        <li>12 annotations, 4 parallels, 5 echoes</li>
+        <li>4 groupings:<br><i>Kant’s four nothings</i><br><i>Logical or real</i><br><i>For Thursday</i><br><i>Where from</i> (read off the citations)</li>
+        <li>for each passage, its groups in each grouping</li>
+      </ul>
+    </div>
+    <div class="flow">⇄</div>
+    <div class="pbox">
+      <div class="ph">The workbench</div>
+      <div class="pw">where you make it: today’s board, laid out by hand</div>
+      <div class="bench">
+        <svg viewBox="0 0 260 180" preserveAspectRatio="none"><g stroke="#5c3d1e" stroke-width="1.2" fill="none"><path d="M60 30 C 90 45, 110 60, 150 62"/><path d="M70 100 C 100 120, 120 130, 160 128"/><path d="M190 75 L 195 108" stroke-dasharray="4 3" stroke="#8a3b12"/></g></svg>
+        <div class="bc" style="left:8px;top:18px">Baumgarten § 7</div>
+        <div class="bc" style="left:150px;top:52px">KrV A 291 (n. 4)</div>
+        <div class="bc" style="left:14px;top:90px">Refl. 5725</div>
+        <div class="bc" style="left:160px;top:118px;border-left-color:#8a3b12">Question</div>
+        <div class="bc" style="left:30px;top:148px">AA 29:792</div>
+        <div class="bc" style="left:120px;top:150px">AA 2:171–172</div>
+      </div>
+      <p style="font-size:12.5px;margin:6px 0 0">New passages come on here. Arrows are drawn, words annotated and stretches cut, as now.</p>
+    </div>
+    <div class="flow">→</div>
+    <div class="pbox">
+      <div class="ph">Views</div>
+      <div class="pw">readings of the record: each a set of choices, its places worked out</div>
+      <div class="thumbs">
+        <div class="thumb"><div class="tn">By the four nothings</div><div class="bars"><span style="border-color:var(--rat)"></span><span style="border-color:var(--priv)"></span><span style="border-color:var(--imag)"></span><span style="border-color:var(--neg)"></span></div></div>
+        <div class="thumb"><div class="tn">Four nothings × where from</div><div class="grid4"><i class="f"></i><i></i><i class="f"></i><i></i><i class="f"></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i class="f"></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
+        <div class="thumb"><div class="tn">For Thursday, as a list</div><div class="lines"><i class="h"></i><i></i><i></i><i class="h"></i><i></i></div></div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Figure 1.</b> One board in its three parts. The record is kept once. The workbench and every view read it, and whatever you write in any of them goes back into it. A view’s places are its own; nothing else is.</figcaption>
+</figure>
+
+<div class="principle">
+  <p class="big">Where a card stands belongs to the view. Which groups a passage is in belongs to the passage, once for each grouping.</p>
+  <ol>
+    <li><b>Make in one place, read in many.</b> Passages come onto the workbench, and that is where things are laid out by hand. A view isn’t read-only, though. Whatever you do in a view, whether an annotation, an arrow or a sorting, goes into the record and shows wherever it applies. Only the places are the view’s.</li>
+    <li><b>A view is its choices.</b> Everything about a view can be read in its panel, and anyone who opens it with the same choices sees the same view.</li>
+    <li><b>Nothing is left out without saying so.</b> Each view says what it leaves out (<i>Not in this view: 4 passages · 3 notes</i>), and every grouping counts its <i>Unsorted</i>.</li>
+  </ol>
+</div>
+<p><b>Why the brief on several groups turned this down, and why it can be done now.</b> That brief weighed groups as tags and rejected them, because a group would stop being one place on the board. It was right, as long as a board had one arrangement. Once each view’s places are worked out from its choices, a group can be a tag in the record and still be a place in every view arranged by it: a column, a frame or a row. The rest of this brief depends on that.</p>
+
+<h2>Groupings</h2>
+<p>A grouping has a name, a note, and its groups in order. Each group has a title, a colour and a note. On a board for <i>Kinds of nothing</i> there might be:</p>
+<ul class="plain">
+  <li><b>Kant’s four nothings</b>: ens rationis, nihil privativum, ens imaginarium, nihil negativum, as KrV A 292 divides <i>Nichts</i>;</li>
+  <li><b>Logical or real</b>: nothing by contradiction, nothing by real opposition, neither;</li>
+  <li><b>Where from</b>: Baumgarten, the Reflexionen, the lectures, the pre-critical writings, the Critique;</li>
+  <li><b>For Thursday</b>: one group, the passages to read in class.</li>
+</ul>
+<p><b>A passage can stand in several groups of one grouping.</b> Refl. 5725 (AA 18:336) names three of the four nothings in one note: <i>ens imaginarium</i>, the logically impossible <i>A non A</i>, and <i>nihil privativum</i>. KrV A 292 sets out all four. So under <i>Kant’s four nothings</i> they stand in three groups and in four. That is one passage in several groups, not several cards.</p>
+
+<h4>Four ways of sorting</h4>
+<ul class="plain">
+  <li><b>In a card’s side.</b> Each grouping is a line of chips, its groups, with the passage’s groups filled in (Figure 3, right). Click a chip to put the passage in or take it out.</li>
+  <li><b>In a view arranged by the grouping.</b> Drag a card into another column and it moves to that group; ⌥-drag puts it in that group as well; drag it into <i>Unsorted</i> and it leaves the group. This is the fastest way to sort a grouping for the first time.</li>
+  <li><b>In the sorting table</b> (Figure 4): one row per passage, one column per grouping. Fill a grouping in by going down its column. It is also the fastest way to compare groupings.</li>
+  <li><b>From a selection.</b> Select some cards in any view, then <i>Make a group of these ▾</i> in a grouping, new or old.</li>
+</ul>
+<p>A grouping can be copied, as a start for another. Its groups can be reordered, split (you choose which passages go to the new group) or merged. Deleting a grouping or a group puts nothing off the board: its passages are simply unsorted there, and undo brings it back. A grouping can be <i>locked</i>, so that no drag in any view changes it.</p>
+
+<h4>Groupings the page reads off the passages</h4>
+<p>Some divisions are already in the passages’ citations: the work, its author, the AA volume, and the kind of text (handbook, Reflexion, lecture or published work). The page can offer these as groupings of its own. They are worked out each time and never saved, drawn with a dashed tab, and labelled <i>read off the citations</i>. They can’t be changed, only copied into a grouping of yours. For the Reflexionen, <i>Adickes’ phase</i> is a division the Academy Edition itself makes. It keeps his phase expression as printed. A note whose phase he queried, or gave alternatives for, stands in each phase he names, dashed, with his expression on the card: Refl. 3711 is <i>δ? ε2?</i>. Some phases have no years at all. Adickes dates ε only as <i>sicher vor ζ</i>, so it can’t be placed on a line of years.</p>
+
+<h2>Views: choices, not layouts</h2>
+<p>Here are three views of the same board. Each one is only a set of choices, and none of them took moving a card by hand.</p>
+<figure>
+  <div class="vtitle">A · By the four nothings <span>· in columns by <i>Kant’s four nothings</i></span></div>
+  <div class="vb">
+    <div class="col" style="--c:var(--rat)"><div class="ct">Ens rationis <small>3</small></div>
+      <div class="mc"><b>KrV A 290–291</b> (n. 1) <i>Begriff ohne Gegenstand</i></div>
+      <div class="mc"><b>Refl. 5724</b> <i>ens rationis: Gedankending</i></div>
+      <div class="mc"><b>KrV A 292</b> <i>the table</i><span class="tw">⧉ also in 3 more</span></div></div>
+    <div class="col" style="--c:var(--priv)"><div class="ct">Nihil privativum <small>6</small></div>
+      <div class="mc"><b>KrV A 291</b> (n. 2) <i>wie der Schatten, die Kälte</i></div>
+      <div class="mc"><b>AA 2:171–172</b> <i>Negative Größen</i><span class="tw">⧉ also in nihil negativum</span></div>
+      <div class="mc"><b>AA 29:792</b> <i>Mrongovius</i><span class="tw">⧉ also in nihil negativum</span></div>
+      <div class="mc"><b>AA 29:961</b> <i>K3</i></div>
+      <div class="mc"><b>Refl. 5725</b><span class="tw">⧉ also in 2 more</span></div>
+      <div class="mc"><b>KrV A 292</b><span class="tw">⧉ also in 3 more</span></div></div>
+    <div class="col" style="--c:var(--imag)"><div class="ct">Ens imaginarium <small>5</small></div>
+      <div class="mc"><b>KrV A 291</b> (n. 3) <i>der reine Raum, die reine Zeit</i></div>
+      <div class="mc"><b>AA 2:401–402</b> <i>De mundi</i></div>
+      <div class="mc"><b>Refl. 5577</b> <i>Bloße Form ohne realitaet</i></div>
+      <div class="mc"><b>Refl. 5725</b><span class="tw">⧉ also in 2 more</span></div>
+      <div class="mc"><b>KrV A 292</b><span class="tw">⧉ also in 3 more</span></div></div>
+    <div class="col" style="--c:var(--neg)"><div class="ct">Nihil negativum <small>7</small></div>
+      <div class="mc"><b>Baumgarten § 7</b> <i>est A et non-A</i></div>
+      <div class="mc"><b>Refl. 3711</b> <i>gantz und gar nichts</i></div>
+      <div class="mc"><b>KrV A 291</b> (n. 4) <i>Figur von zwey Seiten</i></div>
+      <div class="mc"><b>AA 29:792</b><span class="tw">⧉ also in nihil privativum</span></div>
+      <div class="mc"><b>AA 2:171–172</b><span class="tw">⧉ also in nihil privativum</span></div>
+      <div class="mc"><b>Refl. 5725</b><span class="tw">⧉ also in 2 more</span></div>
+      <div class="mc"><b>KrV A 292</b><span class="tw">⧉ also in 3 more</span></div></div>
+    <div class="col uns" style="flex:.7"><div class="ct">Unsorted <small>1</small></div>
+      <div class="mc"><b>KrV A 290</b> <i>das Mögliche und Unmögliche</i></div></div>
+  </div>
+
+  <div class="vtitle" style="margin-top:14px">B · By source <span>· in columns by <i>Where from</i> (read off the citations), coloured by <i>Kant’s four nothings</i></span></div>
+  <div class="vb">
+    <div class="col read ink"><div class="ct">Baumgarten <small>1</small></div>
+      <div class="mc" style="--b:var(--neg)"><b>§ 7</b> · AA 17:24</div></div>
+    <div class="col read ink"><div class="ct">Reflexionen <small>4</small></div>
+      <div class="mc" style="--b:var(--neg)"><b>Refl. 3711</b> · AA 17:252 <span class="ph">δ? ε2?</span></div>
+      <div class="mc" style="--b:var(--rat)"><b>Refl. 5724</b> · AA 18:336 <span class="ph">θ2</span></div>
+      <div class="mc" style="--b:var(--priv)"><span class="pips"><em style="--p:var(--imag)"></em><em style="--p:var(--neg)"></em></span><b>Refl. 5725</b> · AA 18:336 <span class="ph">θ3</span></div>
+      <div class="mc" style="--b:var(--imag)"><b>Refl. 5577</b> · AA 18:238 <span class="ph">χ2-θ</span></div></div>
+    <div class="col read ink"><div class="ct">Lectures <small>2</small></div>
+      <div class="mc" style="--b:var(--priv)"><span class="pips"><em style="--p:var(--neg)"></em></span><b>AA 29:792</b> Mrongovius</div>
+      <div class="mc" style="--b:var(--priv)"><b>AA 29:961</b> K3</div></div>
+    <div class="col read ink"><div class="ct">Pre-critical <small>2</small></div>
+      <div class="mc" style="--b:var(--priv)"><span class="pips"><em style="--p:var(--neg)"></em></span><b>AA 2:171–172</b> Neg. Größen</div>
+      <div class="mc" style="--b:var(--imag)"><b>AA 2:401–402</b> De mundi</div></div>
+    <div class="col read ink"><div class="ct">Critique <small>6</small></div>
+      <div class="mc" style="--b:#c9b48d"><b>A 290</b> <i>unsorted</i></div>
+      <div class="mc" style="--b:var(--rat)"><b>A 290–291</b> (n. 1)</div>
+      <div class="mc" style="--b:var(--priv)"><b>A 291</b> (n. 2)</div>
+      <div class="mc" style="--b:var(--imag)"><b>A 291</b> (n. 3)</div>
+      <div class="mc" style="--b:var(--neg)"><b>A 291</b> (n. 4)</div>
+      <div class="mc" style="--b:var(--rat)"><span class="pips"><em style="--p:var(--priv)"></em><em style="--p:var(--imag)"></em><em style="--p:var(--neg)"></em></span><b>A 292</b> the table</div></div>
+  </div>
+  <div class="legend"><span><em style="--p:var(--rat)"></em>ens rationis</span><span><em style="--p:var(--priv)"></em>nihil privativum</span><span><em style="--p:var(--imag)"></em>ens imaginarium</span><span><em style="--p:var(--neg)"></em>nihil negativum</span><span>dashed tabs and phases: not yours. The citations’ and Adickes’</span></div>
+
+  <div class="vtitle" style="margin-top:14px">C · Kinds by source <span>· as a table: rows <i>Kant’s four nothings</i> × columns <i>Where from</i></span></div>
+  <table class="xt">
+    <colgroup><col style="width:15%"><col style="width:12%"><col style="width:19%"><col style="width:16%"><col style="width:16%"><col style="width:22%"></colgroup>
+    <tr><th></th><th class="read">Baumgarten</th><th class="read">Reflexionen</th><th class="read">Lectures</th><th class="read">Pre-critical</th><th class="read">Critique</th></tr>
+    <tr><th class="rh" style="--c:var(--rat)">Ens rationis</th><td class="empty">–</td><td><span class="chip">5724 · θ2</span></td><td class="empty">–</td><td class="empty">–</td><td><span class="chip">A 290–291 (n. 1)</span><span class="chip tw">A 292 ⧉</span></td></tr>
+    <tr><th class="rh" style="--c:var(--priv)">Nihil privativum</th><td class="empty">–</td><td><span class="chip tw">5725 · θ3 ⧉</span></td><td><span class="chip tw">29:792 ⧉</span><span class="chip">29:961</span></td><td><span class="chip tw">2:171–172 ⧉</span></td><td><span class="chip">A 291 (n. 2)</span><span class="chip tw">A 292 ⧉</span></td></tr>
+    <tr><th class="rh" style="--c:var(--imag)">Ens imaginarium</th><td class="empty">–</td><td><span class="chip tw">5725 · θ3 ⧉</span><span class="chip">5577 · χ2-θ</span></td><td class="empty">–</td><td><span class="chip">2:401–402</span></td><td><span class="chip">A 291 (n. 3)</span><span class="chip tw">A 292 ⧉</span></td></tr>
+    <tr><th class="rh" style="--c:var(--neg)">Nihil negativum</th><td><span class="chip">§ 7</span></td><td><span class="chip">3711 · δ? ε2?</span><span class="chip tw">5725 · θ3 ⧉</span></td><td><span class="chip tw">29:792 ⧉</span></td><td><span class="chip tw">2:171–172 ⧉</span></td><td><span class="chip">A 291 (n. 4)</span><span class="chip tw">A 292 ⧉</span></td></tr>
+    <tr><th class="rh" style="--c:#8a7a62">Unsorted</th><td class="empty">–</td><td class="empty">–</td><td class="empty">–</td><td class="empty">–</td><td><span class="chip">A 290</span></td></tr>
+  </table>
+  <figcaption><b>Figure 2.</b> Three views of one record: the same fifteen passages, with not one card moved by hand. A and C are arranged by a grouping of the reader’s; B by one the page reads off the citations, so its tabs are dashed. A passage in several groups is drawn in each (⧉). In C, the empty cells are gaps in this board’s choice of passages, not in the corpus. The texts and sigla are the AA’s; the sortings are examples for this brief, not readings.</figcaption>
+</figure>
+
+<h4>How a view arranged by a grouping behaves</h4>
+<ul class="plain">
+  <li><b>Its groups are columns, rows or the cells of a table</b>, in the grouping’s order, with <i>Unsorted</i> last if anything is in it. Each one is a frame with a tab, as groups are now.</li>
+  <li><b>A passage in two groups is drawn in both.</b> It is one passage drawn twice. Each drawing says <i>⧉ also in …</i>, selecting one outlines the other, and whatever you write on either belongs to the passage.</li>
+  <li><b>An arrow starts from the drawing in the group it was made in</b>, or else from the nearest drawing. Arrows between columns can be bundled, one per pair of groups, labelled with their count and kinds, as the clearing up proposed for its tiles.</li>
+  <li><b>Dragging a card up or down its column</b> changes the order, and the view keeps it. <b>Dragging it into another column</b> sorts it there. That changes the grouping itself, so every view arranged by it shows the change, and the toast says so, with Undo. ⌥-drag puts it in the other group as well, and dragging it into <i>Unsorted</i> takes it out. Groupings the page reads off the citations can’t be sorted: the card goes back, and the page says why.</li>
+  <li><b>The places are worked out each time and never saved</b>, so a view can’t go out of date. A passage you sort, or put on the board, turns up in every view that takes it in.</li>
+</ul>
+<p><b>A view placed by hand</b> works as views do today, keeping its own places. The workbench is one of these. It is the first view, every new passage comes onto it, and it is the only view that always takes in everything. It can show one grouping as frames (decision 4). A view can be switched from placed by hand to columns and back, and its places are still there when it comes back.</p>
+
+<figure>
+<div class="two">
+  <div class="mock">
+    <div class="mh"><span>This view · Kinds by source</span><span class="dot">● changed on this device</span></div>
+    <div class="mb">
+      <div class="sec">Passages</div>
+      <div class="row"><span class="opt on">all on the board</span><span class="opt">in groups… ▾</span><span class="opt">with… ▾</span><span class="opt">whose words contain…</span><span class="opt">around one card</span><span class="opt">chosen by hand</span></div>
+      <div class="row"><span class="tick">notes</span><span class="tick">questions</span><span class="untick">tables</span><span class="untick">links</span><span class="untick">boxes</span></div>
+      <div class="sec">Arranged</div>
+      <div class="row"><span class="opt">placed by hand</span><span class="opt">in columns by</span><span class="opt">in rows by</span><span class="opt on">as a table of</span><span class="opt">as a list</span></div>
+      <div class="row" style="margin-left:14px"><span>rows</span><span class="sel">Kant’s four nothings ▾</span><span>× columns</span><span class="sel">Where from ▾</span></div>
+      <div class="sec">In each group, in order of</div>
+      <div class="row"><span class="opt">as on the workbench</span><span class="opt on">citation</span><span class="opt">date</span><span class="opt">by hand</span></div>
+      <div class="sec">Coloured by</div>
+      <div class="row"><span class="opt on">the rows’ grouping</span><span class="opt">another… ▾</span><span class="opt">nothing</span></div>
+      <div class="sec">On each card</div>
+      <div class="row"><span class="seg"><span class="on">citation</span><span>heading</span><span>short</span><span>long</span><span>in full</span></span></div>
+      <div class="row"><span class="untick">your note on it</span><span class="tick">its other groups</span><span class="tick">the line of what else it has</span></div>
+      <div class="sec">Drawn between cards</div>
+      <div class="row"><span class="seg"><span class="on">Argument</span><span>Words</span><span>Stretches</span><span>Notes</span><span>Everything</span></span></div>
+      <div class="row"><span>Arrows:</span><span class="untick">develops</span><span class="tick">contradicts</span><span class="untick">qualifies</span><span class="tick">same as</span><span class="untick">cf.</span><span class="tick">to questions</span></div>
+      <div class="row"><span class="tick">between groups, one bundle for each pair</span><span class="untick">drawing</span></div>
+      <div class="btns"><span class="btn solid">Save</span><span class="btn">Save as a new view</span><span class="lk">Back to as saved</span></div>
+    </div>
+  </div>
+  <div class="mock">
+    <div class="mh"><span>A passage card’s side</span></div>
+    <div class="mb">
+      <div class="sec">Refl. 5725 · AA 18:336 · θ3</div>
+      <div class="q">“ein unmoglicher, ein leerer, ein negativer Begrif; eine bloße Form, Dinge vorzustellen, die nicht ein Ding selbst ist: ens imaginarium; …”</div>
+      <div class="sec">Its groups</div>
+      <div class="gl">Kant’s four nothings</div>
+      <span class="gchip" style="--c:var(--rat)">ens rationis</span><span class="gchip on" style="--c:var(--priv)">nihil privativum</span><span class="gchip on" style="--c:var(--imag)">ens imaginarium</span><span class="gchip on" style="--c:var(--neg)">nihil negativum</span>
+      <div class="gl">Logical or real</div>
+      <span class="gchip on" style="--c:#5c6e3a">contradiction</span><span class="gchip on" style="--c:#3f6b63">real opposition</span><span class="gchip" style="--c:#5a5a5a">neither</span>
+      <div class="gl">For Thursday</div>
+      <span class="gchip" style="--c:#8b5e3c">to read</span>
+      <div class="gl">Where from <i>· read off the citations</i></div>
+      <span class="gchip on read" style="--c:#5a5a5a">Reflexionen</span>
+      <div class="gl">Adickes’ phase <i>· the AA’s</i></div>
+      <span class="gchip on read" style="--c:#5a5a5a">θ3 · etwa 1785–88</span>
+      <div class="btns"><span class="lk">+ a new grouping</span><span class="lk">open the sorting table</span></div>
+    </div>
+  </div>
+</div>
+<figcaption><b>Figure 3.</b> Left: a view’s choices. The six parts say everything about the view. The five choices of the clearing up remain, as quick settings for what is drawn. Right: a card’s side, where a passage is sorted into each grouping with one click. The two groupings read off the citations and the AA can’t be clicked.</figcaption>
+</figure>
+
+<h4>The choices, in six parts</h4>
+<ol>
+  <li><b>Passages</b>: all on the board; only those in some groups, of any grouping; only those with something, such as an annotation of one kind, a parallel, an echo, a question or a note of yours; only those whose words contain something, as Find does but kept with the view; around one card, one or two steps out; or chosen by hand. Notes, questions, tables, links and boxes are each ticked or not.</li>
+  <li><b>Arranged</b>: placed by hand; in columns, or rows, by a grouping; as a table of two groupings; or as a list in reading order. A line of dates comes later.</li>
+  <li><b>In each group, in order of</b>: as on the workbench, read row by row; citation; date; or by hand, by dragging, and the view keeps that order.</li>
+  <li><b>Coloured by</b>: the grouping it is arranged by, another grouping, or nothing. As the clearing up asked, colour means one thing at a time.</li>
+  <li><b>On each card</b>: its citation only, its heading, a short or long excerpt, or the whole. You also choose whether to show your note on it, its groups in other groupings, and the line of what else it has.</li>
+  <li><b>Drawn between cards</b>: the five quick settings, and below them the arrows kind by kind; whether arrows between groups are bundled, one per pair; the parallels and echoes, all or only those chosen; the threads of <i>Relevant to…</i>; and drawing.</li>
+</ol>
+
+<figure>
+<div class="mock">
+  <div class="tabs"><span>Workbench</span><span class="on">By the four nothings</span><span>By source</span><span>Kinds by source<sup> ●</sup></span><span>For Thursday</span><span class="add">+ New view ▾</span></div>
+  <div class="mh"><span>Sorting · 15 passages × 4 groupings</span><span style="font:13px 'EB Garamond',serif;letter-spacing:0;text-transform:none;color:var(--soft)">↑↓ a passage · 1–4 a group · ⇥ the next grouping</span></div>
+  <div class="mb" style="padding-top:4px">
+  <table class="sort">
+    <colgroup><col style="width:19%"><col style="width:35%"><col style="width:20%"><col style="width:10%"><col style="width:16%"></colgroup>
+    <tr><th>Passage</th><th>Kant’s four nothings</th><th>Logical or real</th><th>For Thursday</th><th class="read">Where from</th></tr>
+    <tr><td class="c"><b>Baumgarten § 7</b></td><td><span class="gchip on" style="--c:var(--neg)">negativum</span></td><td><span class="gchip on" style="--c:#5c6e3a">contradiction</span></td><td><span class="gchip on" style="--c:#8b5e3c">to read</span></td><td class="read"><span class="gchip on" style="--c:#5a5a5a">Baumgarten</span></td></tr>
+    <tr><td class="c"><b>Refl. 3711</b></td><td><span class="gchip on" style="--c:var(--neg)">negativum</span></td><td><span class="gchip on" style="--c:#5c6e3a">contradiction</span></td><td></td><td class="read"><span class="gchip on" style="--c:#5a5a5a">Reflexionen</span></td></tr>
+    <tr class="cur"><td class="c"><b>Refl. 5725</b></td><td><span class="gchip on" style="--c:var(--priv)">privativum</span><span class="gchip on" style="--c:var(--imag)">imaginarium</span><span class="gchip on" style="--c:var(--neg)">negativum</span></td><td><span class="gchip on" style="--c:#5c6e3a">contradiction</span><span class="gchip on" style="--c:#3f6b63">real</span></td><td></td><td class="read"><span class="gchip on" style="--c:#5a5a5a">Reflexionen</span></td></tr>
+    <tr><td class="c"><b>AA 2:171–172</b></td><td><span class="gchip on" style="--c:var(--priv)">privativum</span><span class="gchip on" style="--c:var(--neg)">negativum</span></td><td><span class="gchip on" style="--c:#3f6b63">real</span></td><td><span class="gchip on" style="--c:#8b5e3c">to read</span></td><td class="read"><span class="gchip on" style="--c:#5a5a5a">Pre-critical</span></td></tr>
+    <tr><td class="c"><b>KrV A 291</b> (n. 3)</td><td><span class="gchip on" style="--c:var(--imag)">imaginarium</span></td><td><span class="gchip on" style="--c:#5a5a5a">neither</span></td><td><span class="gchip on" style="--c:#8b5e3c">to read</span></td><td class="read"><span class="gchip on" style="--c:#5a5a5a">Critique</span></td></tr>
+    <tr><td class="c"><b>KrV A 290</b></td><td style="color:var(--faded);font-style:italic">unsorted</td><td style="color:var(--faded);font-style:italic">unsorted</td><td></td><td class="read"><span class="gchip on" style="--c:#5a5a5a">Critique</span></td></tr>
+  </table>
+  <div class="note" style="margin-top:8px">Unsorted: 1 in <i>Kant’s four nothings</i>, 3 in <i>Logical or real</i>. <span class="lk">+ a grouping</span> · <span class="lk">copy a grouping</span></div>
+  </div>
+</div>
+<figcaption><b>Figure 4.</b> The views as tabs along the top of the board, the workbench first (a dot marks one with choices not yet saved), and the sorting table open over it. It is the quickest way to make a new grouping: go down its column, one key per passage. The column read off the citations can’t be changed.</figcaption>
+</figure>
+
+<h2>Keeping views</h2>
+<ul class="plain">
+  <li><b>Tabs.</b> The views stand as tabs along the top of the board, the workbench first, in place of today’s menu and its typed prompt. Renaming, reordering and deleting are in a tab’s own small menu.</li>
+  <li><b>Changed, then saved.</b> Changing a choice changes the view at once, but only on this device, as the <i>Show</i> choice does now. <b>Save</b> makes the choices the view’s own, for everyone who has the board, and undo takes that back. <b>Save as a new view</b> leaves the old one as it was. <b>Back to as saved</b> drops this device’s changes.</li>
+  <li><b>Starting points.</b> <i>+ New view ▾</i> offers sets of choices to start from: <i>By a grouping…</i>, <i>Two groupings as a table…</i>, <i>A reading list</i>, <i>The questions and what may answer them</i>, <i>What has a problem</i>, <i>One passage and its neighbours</i>. Nothing is made until you choose one, and every choice can be changed after.</li>
+  <li><b>What a view has already</b> it keeps: its address (<code>#t=…&amp;v=…</code>), photographs, and being shown to the class. <a href="board-to-handout-implementation-brief.html">The handout brief</a>’s <i>To a handout…</i> for a view no longer has to guess a reading order, because a view arranged as a list is one.</li>
+</ul>
+
+<h2>What happens to the boards there are</h2>
+<table>
+  <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+  <tr><th>Today</th><th>After</th></tr>
+  <tr><td>A board’s groups</td><td>the groups of its first grouping, called <i>Groups</i> until you rename it</td></tr>
+  <tr><td>A card’s group</td><td>its passage’s group in that grouping</td></tr>
+  <tr><td>A passage with second cards</td><td>one card, standing in each of their groups. Each card’s heading becomes the passage’s heading in that group. Each card’s arrows become the passage’s, and remember which group they were drawn from. Each card’s places, in every view, become the places of its drawings there. Links from other boards, and <i>Relevant to…</i>, that named a second card find the one card.</td></tr>
+  <tr><td>Views</td><td>views placed by hand, with their places, the cards taken off them, their <i>Show</i> choice and their drawing as they were</td></tr>
+  <tr><td>The first view</td><td>the workbench</td></tr>
+  <tr><td>Tables, links, boxes, notes, questions, photographs</td><td>unchanged</td></tr>
+  <tr><td>What you see</td><td>the same, in every view, until you change a choice</td></tr>
+</table>
+<p class="note">Before it folds a board’s second cards into one, the page takes a photograph of the board as it was, named <i>Before groupings</i>, which you can delete. The folding is a single change, so one undo reverses it.</p>
+
+<h2>The options</h2>
+<div class="cards">
+  <div class="card pick"><span class="verdict yes">Recommended · stage 1a</span><h3>1 · Groupings kept by passage, many to a board</h3>
+    <p>A board has any number of groupings, each with its groups in order. Which groups a passage is in is kept with the passage, once for each grouping, never as a place.</p>
+    <ul><li class="plus">as many ways of dividing the passages as there are questions</li><li class="plus">groups keep their ids, so arrows and links to a group still work</li><li class="minus">a passage’s groups are no longer seen at a glance on the workbench, unless its frames show that grouping</li></ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended · stage 1a</span><h3>2 · One card for each passage</h3>
+    <p>Second cards fold into one (the table above). A passage drawn twice in a view is one passage drawn twice, not two cards that have to be kept in step.</p>
+    <ul><li class="plus">no more twins to keep track of. What the twins’ marks and outlines did, the view does</li><li class="minus">the one change here that rewrites boards that already exist, so it needs the photograph and the single undo</li></ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended · stage 1a</span><h3>3 · Sorting in the side, and the sorting table</h3>
+    <p>Chips for each grouping in a card’s side (Figure 3), and the table (Figure 4), with keys for going down a column fast.</p>
+    <ul><li class="plus">a new grouping of thirty passages is a few minutes’ work</li><li class="plus">the table shows at once where two groupings agree</li></ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended · stage 1b</span><h3>4 · Views arranged by a grouping, in columns or rows</h3>
+    <p>The first arrangement worked out by the page. <code>tidy()</code> already lays a view out a column per group, and this is <code>tidy()</code> run every time the view is drawn instead of written into its places. Dragging between columns sorts.</p>
+    <ul><li class="plus">a second way of seeing the board costs one choice</li><li class="minus">arrows across many columns cross, which is why bundling is offered</li></ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended · stage 1b</span><h3>5 · A view’s choices, and saving them</h3>
+    <p>The panel of Figure 3, with Save, Save as a new view and Back to as saved. <i>Show</i> and the layers become its last part.</p>
+    <ul><li class="plus">one place for everything about a view</li><li class="minus">more choices than <i>Show</i> alone. The starting points (6) mean few people need to open the panel at all</li></ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended · stage 1b, small</span><h3>6 · Views as tabs, and starting points</h3>
+    <p>Tabs in place of the menu, and the typed prompt behind <i>this view…</i> replaced by a small menu. <i>+ New view ▾</i> starts from a set of choices.</p>
+    <ul><li class="plus">views become something you switch between, not a setting you have to find</li></ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended · stage 2</span><h3>7 · Two groupings as a table</h3>
+    <p>Rows by one grouping, columns by another, each cell holding the passages in both groups (Figure 2, C). A passage in two rows is drawn in each.</p>
+    <ul><li class="plus">the synopsis the handout brief wanted, built from sortings you made, not copied by hand</li><li class="plus">empty cells ask questions: here, no lecture on the ens rationis</li><li class="minus">a hand-made table on the board is still the way to put words of your own in a cell</li></ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended · stage 2</span><h3>8 · A list in reading order</h3>
+    <p>The view as a column of passages under their groups’ headings, in the order chosen, with notes and questions in their places. It is what a handout, or reading aloud in class, needs.</p>
+    <ul><li class="plus">the bridge to the handout tray, with nothing guessed</li></ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended · stage 2</span><h3>9 · Passages chosen by what they have</h3>
+    <p><i>With a Problem</i>, <i>with parallel (a)</i>, <i>with an echo</i>, <i>whose words contain “Unding”</i>, <i>around A 291, two steps</i>. Each is kept with the view, and the view counts what it leaves out.</p>
+    <ul><li class="plus">a view for each question you bring to the board, without taking cards off one at a time</li></ul></div>
+  <div class="card"><span class="verdict meh">Possible · stage 2</span><h3>10 · Groupings read off the citations, and Adickes’ phases</h3>
+    <p>Work, author, AA volume, kind of text, and for the Reflexionen Adickes’ phase. They are the page’s or the AA’s, dashed, never saved, and copied to be changed.</p>
+    <ul><li class="plus">the most common divisions are there before any sorting</li><li class="minus">a phase grouping has to keep Adickes’ queries and alternatives, and a passage may stand in two phases, dashed</li></ul></div>
+  <div class="card"><span class="verdict meh">Possible · stage 3</span><h3>11 · Along a line of dates</h3>
+    <p>Passages along a line of years: a lecture at its semester, a work at its year, a Reflexion as a bar across Adickes’ range for its phase, its query marks kept. A phase with no years, such as ε, stands apart, in the order Adickes gives.</p>
+    <ul><li class="plus">the development the seminar keeps asking about, drawn</li><li class="minus">dates for the lectures and works aren’t in one place yet, and every date the page infers has to be marked as its own</li></ul></div>
+  <div class="card"><span class="verdict meh">Possible · stage 3</span><h3>12 · Groups within groups</h3>
+    <p>A group divided again: <i>leere Begriffe</i> into ens rationis and nihil negativum, <i>leere Data zu Begriffen</i> into nihil privativum and ens imaginarium, as A 292 itself pairs them. Drawn as columns within a column.</p>
+    <ul><li class="plus">a division with its subdivisions, which is how the texts themselves divide</li><li class="minus">more to arrange and to explain. Two groupings side by side already do much of it</li></ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>13 · More cards instead of groupings</h3>
+    <ul><li class="minus">each new way of dividing the passages would add a card for every passage, on every view</li><li class="minus">it would make the board more crowded, which is the problem we started with</li></ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>14 · Views that keep their own copies</h3>
+    <ul><li class="minus">an annotation made in one view and missing from another would make the views disagree about what the passage says</li><li class="minus">everything made in a view goes into the record. Only places, order and choices are the view’s</li></ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>15 · Groupings that sort themselves</h3>
+    <ul><li class="minus">a grouping that sorts by a rule would be the page deciding where a passage belongs</li><li class="minus"><i>whose words contain…</i> is offered as a filter in a view, which says it is one, not as a grouping that looks like yours</li></ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>16 · Laying the workbench out automatically</h3>
+    <ul><li class="minus">as the clearing up said, the arrangement on the workbench is your argument. Worked-out arrangements belong in views, beside it, never over it</li></ul></div>
+</div>
+
+<h2>In stages</h2>
+<table>
+  <colgroup><col style="width:14%"><col style="width:68%"><col style="width:18%"></colgroup>
+  <tr><th>Stage</th><th>What</th><th>About</th></tr>
+  <tr><td>1a</td><td>1 groupings kept by passage · 2 one card for each passage, with the photograph · 3 sorting in the side and the sorting table</td><td>450 lines</td></tr>
+  <tr><td>1b</td><td>4 views arranged by a grouping · 5 the view’s choices, and saving · 6 tabs and starting points</td><td>450 lines</td></tr>
+  <tr><td>2</td><td>7 two groupings as a table · 8 a list in reading order · 9 passages chosen by what they have · 10 groupings read off the citations</td><td>500 lines</td></tr>
+  <tr><td>3</td><td>11 a line of dates · 12 groups within groups</td><td>300 lines</td></tr>
+</table>
+<p class="note">Each stage is one pull request inside <code>logic-portal/</code>, and whoever makes it merges it. 1a is useful alone: a board gets its groupings and the sorting table before views can be arranged by them, and the workbench can already frame any one of them.</p>
+
+<h2>Safeguards</h2>
+<ul class="plain">
+  <li><b>A view’s choices change nothing you made.</b> The only change a view makes to the record is sorting, and that is a deliberate act: named in a toast, undone with ⌘Z, and impossible in a locked grouping or one read off the citations.</li>
+  <li><b>Attested and inferred.</b> Groupings read off the citations are the page’s. They are dashed, labelled and never saved. Adickes’ phases are his, with his queries kept. Which groups a passage is in, under a grouping of yours, is your own claim, drawn solid. Worked-out places claim nothing, so they carry no mark. What the page itself placed keeps its mark, the dashed place and the dashed thread, in every view.</li>
+  <li><b>Counted.</b> Every view says what it leaves out, every grouping counts its <i>Unsorted</i>, and every filter shows how many it lets through.</li>
+  <li><b>Shared boards.</b> Groupings and saved views are part of the board, so they reach collaborators and merge as groups and views do now. One person’s unsaved choices never do.</li>
+  <li><b>Photographs, Export and Import</b> carry the groupings and views with the board. The study’s board, <code>studies/kinds-of-nothing/board.html</code>, isn’t touched.</li>
+  <li><b>Without dragging.</b> Every sorting a drag does can also be done with a chip in the side or a key in the sorting table, on an iPad and from the keyboard.</li>
+</ul>
+
+<h2>For the session that builds it</h2>
+<div class="tech"><ul>
+  <li><b>Where.</b> <code>logic-portal/topic-board.html</code>, plus one line in <code>topics.js</code>: <code>merge3()</code>’s list of the board’s kinds gains <code>'groupings'</code>, there and in the page’s own copy of <code>merge3()</code>, which <code>mergeFile()</code> uses for shared boards. The shared board’s file writer, in both files, writes the new list one entry to a line, like the others. Without that, a new top-level list would be taken whole from whichever save came later. A view’s new fields need nothing: <code>merge3()</code> already takes each of a view’s fields from whichever side changed it, and <code>pos</code> key by key.</li>
+  <li><b>Groupings.</b> <code>B.groupings = [{ id, name, note, order: [group ids], locked, by, date }]</code>. Groups stay in <code>B.models</code>, each with <code>grouping</code> (absent: the first grouping), so that arrows and links to a group, frames and tabs keep working. A board with no <code>groupings</code> has one, implicit, named <i>Groups</i>.</li>
+  <li><b>Which groups a passage is in.</b> On the card: <code>it.in = [group ids]</code>, across all groupings, merged with the card as <code>model</code> is now. The card’s group is read in about fifty places, mostly through <code>groupOf(c)</code>, which becomes <code>groupsOf(c, grouping)</code>. <code>it.model</code> is still written, as the card’s first group in the first grouping, so that an export or photograph opened in an older copy of the page still shows its frames.</li>
+  <li><b>Folding second cards.</b> Once, when the board is opened, as one <code>change()</code> after the photograph. For each passage with several cards (<code>cardsOf(mt)</code>): keep the oldest card; set <code>in</code> to all their groups; set <code>labels[group]</code> to each other card’s heading where it differs; re-point the others’ arrows, with <code>fromIn</code>/<code>toIn</code> set to that card’s group; set <code>was = [their ids]</code>, so that <code>linkOf()</code> and the <i>Relevant to…</i> lookups find the card; and in each view, set <code>pos[id + '@' + group]</code> to their places.</li>
+  <li><b>Views.</b> A view with no <code>arrange</code> is placed by hand, which every view is today. The new fields are <code>arrange: { by: 'placed' | 'columns' | 'rows' | 'table' | 'list', g, g2, frames }</code>, <code>take: { groups, with, find, around, kinds }</code>, <code>order: { group: [ids] }</code>, <code>color</code>, <code>card</code> and <code>draw: { arrows, bundle }</code>. <code>lens</code> and <code>layers</code> stay as they are. Unsaved choices live in <code>prefs.views[viewId]</code>, laid over the view’s own, as <code>prefs.lens</code> is now.</li>
+  <li><b>Layout.</b> <code>layoutOf(v)</code> returns each drawing’s place, keyed <code>id</code> or <code>id@group</code>, from <code>size</code> and the choices. Start from <code>tidy()</code>. For a view not placed by hand, <code>posOf()</code> reads the layout. <code>renderCards()</code> draws one element per drawing, with <code>data-g</code>, and <code>rect()</code>, <code>endRect()</code> and <code>lit()</code> take the drawing’s key. An arrow’s end takes the drawing in <code>fromIn</code>/<code>toIn</code>, or else the nearest one.</li>
+  <li><b>Dragging.</b> In a view arranged by a grouping, <code>dropTarget()</code> is a column. Into another column changes <code>it.in</code> in <code>change()</code>; within one, it changes <code>v.order</code>.</li>
+  <li><b>The sorting table</b> is a float like Compare (<code>#compare</code>): rows are the board’s passages (with notes and questions, decision 3), and each grouping is a column of chips. ↑↓ moves between passages, a digit toggles a group, and ⇥ goes to the next grouping.</li>
+  <li><b>Checking it.</b> Syntax with JavaScriptCore, as <code>CLAUDE.md</code> says. Then seed a board in headless Chrome with second cards, arrows to them, a link to one from another board, and a <i>Relevant to…</i> naming one. Before and after folding, screenshots of the workbench and of every view should match, and every arrow, heading, link and thread should still find its end. Then sort a passage in one view and check that it moves in every view arranged by that grouping, and in none other.</li>
+</ul></div>
+
+<h2>Decisions for you</h2>
+<div class="decide"><ol>
+  <li><b>Second cards:</b> fold them into one card standing in each group (recommended)? Or leave existing boards’ second cards as they are, and use groupings only from now on?</li>
+  <li><b>Dragging into another column in a view:</b> should it sort the passage, changing the grouping for every view (recommended)? Or should a view only ever reorder, with sorting done only in the side and the sorting table?</li>
+  <li><b>Notes, questions and tables:</b> sorted into groupings as passages are (recommended), or passages only?</li>
+  <li><b>The workbench:</b> framed by one grouping, the first unless you choose another (recommended)? Or no frames at all, each card showing its groups as small tabs?</li>
+  <li><b>The words:</b> <i>workbench</i>, <i>grouping</i> and <i>view</i>? Or others, such as <i>desk</i>, <i>division</i> or <i>reading</i>?</li>
+  <li><b>The second stage:</b> which first: the table of two groupings, the reading list, the filters, or the groupings read off the citations?</li>
+</ol></div>
+
+
+<div class="part">Part two · Joining boards and topics<small>What the same idea does for one topic’s board and another’s</small></div>
+
+<h2>Bottom line</h2>
+<div class="bottom">
+  <p><b>Part one makes joining boards a matter of choices too.</b> Once a view is a set of choices over a record, nothing stops one view from reading more than one record. And My topics’ topics are already a grouping one level up: a sorting of all your passages, in which a passage can stand under several topics. So:</p>
+  <p><b>Recommended first: a view across topics.</b> A view’s <i>Passages</i> can also take in other topics’ passages: <i>and from Real opposition, Negative magnitudes</i>. They come in live, as they stand on their own boards, each marked with its topic. A passage under two of the topics is one card. <i>Topic</i> becomes a grouping, the other boards’ groupings are offered under their boards’ names, and their arrows are drawn. A link card whose target is in the view is drawn as what it means: its arrow runs to the card it points to.</p>
+  <p><b>Recommended second: a grouping lent to another board.</b> A grouping made on one board can be used on another, either live, changed only on its own board, or as a copy, to change here.</p>
+  <p><b>Possible after that: a topic made of topics.</b> In My topics, a topic could take others in, and its board would make the view across them permanent, with its own groupings and arrows over theirs.</p>
+  <p>Nothing is copied from one board to another, and nothing comes onto a board by itself. Another topic’s passage joins this board’s record only when you bring it in.</p>
+</div>
+
+<h2>What joins boards today, and what is missing</h2>
+<table>
+  <colgroup><col style="width:50%"><col style="width:50%"></colgroup>
+  <tr><th>There already</th><th>Missing</th></tr>
+  <tr><td>
+    <ul class="plain" style="margin:0">
+      <li>link cards, to another topic, or to a card or group on its board, with the ↖ marks and the lists of where links come from</li>
+      <li><i>also on …</i>: the same passage on other boards</li>
+      <li>annotations, parallels and echoes belong to the passage, so they show on every board where it stands</li>
+      <li><i>Relevant to…</i> can name another topic, or a card on its board</li>
+      <li>a passage can be under several topics in My topics</li>
+      <li>merging two topics merges their boards. An exported board can be imported as a topic</li>
+    </ul></td><td>
+    <ul class="plain" style="margin:0">
+      <li>seeing two topics’ passages together, in one arrangement</li>
+      <li>using one topic’s division on another topic’s passages</li>
+      <li>a passage under two topics has two unrelated cards, with separate arrows that never meet</li>
+      <li>a link card joins boards one card at a time, and shows nothing of the other side until it is followed</li>
+      <li>no place for a larger question that several topics are parts of</li>
+    </ul></td></tr>
+</table>
+
+<figure>
+  <div class="vtitle">A view across topics <span>· on the board of <i>Kinds of nothing</i>, taking in <i>Real opposition</i> as well · in columns by <i>Logical or real</i></span></div>
+  <div class="vb">
+    <div class="col" style="--c:#5c6e3a"><div class="ct">Contradiction <small>4</small></div>
+      <div class="mc"><b>Baumgarten § 7</b> <i>est A et non-A</i></div>
+      <div class="mc"><b>KrV A 291</b> (n. 4) <i>Figur von zwey Seiten</i></div>
+      <div class="mc"><b>AA 29:792</b> <i>Mrongovius</i><span class="tw">⧉ also in real opposition</span></div>
+      <div class="mc"><b>Refl. 5725</b><span class="tw">⧉ also in real opposition</span></div></div>
+    <div class="col" style="--c:#3f6b63"><div class="ct">Real opposition <small>3</small></div>
+      <div class="mc"><b>AA 29:792</b><span class="tw">⧉ also in contradiction</span></div>
+      <div class="mc tp"><b>AA 2:171–172</b> <i>Negative Größen</i><span class="tw" style="color:var(--link)">under both topics: one card, both boards’ arrows</span></div>
+      <div class="mc"><b>Refl. 5725</b><span class="tw">⧉ also in contradiction</span></div></div>
+    <div class="col uns"><div class="ct">Unsorted <small>3, all from Real opposition</small></div>
+      <div class="mc tp"><b>KrV A 273</b> <i>Realrepugnanz</i><span class="tw" style="color:var(--link)">from Real opposition · ↗ § 7 points here</span></div>
+      <div class="mc tp" style="opacity:.75"><b>2 more</b> <i>from Real opposition</i></div>
+      <div class="mc" style="border-style:dashed;color:var(--accent);font-size:11.5px">bring onto this board, to sort here…</div></div>
+  </div>
+  <div class="legend"><span style="color:var(--link)">▌ blue edge: another topic’s passage, read live from its board</span><span>arrows from Real opposition’s board drawn thinner, with its name in their pills</span><span>a link card from § 7 to A 273 is drawn as one arrow, ↗ in its pill</span></div>
+  <figcaption><b>Figure 5.</b> Two topics in one view. The blue-edged cards are read live from <i>Real opposition</i>: nothing is copied, and nothing is put on either board. Sorting KrV A 273 into one of this board’s groups would mean bringing it onto this board first, in one step that says so. The citations from <i>Real opposition</i> are examples for this brief.</figcaption>
+</figure>
+
+<h2>The options</h2>
+<div class="cards">
+  <div class="card pick"><span class="verdict yes">Recommended · first</span><h3>A · A view across topics</h3>
+    <p>In a view’s <i>Passages</i>: <i>and from other topics ▾</i>. Their passages come in live from their boards and from My topics, every time the view is drawn. Each one carries its topic’s name, and a passage under several topics is one card. The groupings offered are this board’s, <i>Topic</i>, and each other board’s, named with it (<i>Real opposition: kinds of opposition</i>). Their arrows are drawn thinner, with their board’s name in the pill.</p>
+    <p><b>What you can do with another topic’s passage here:</b> read it, annotate it (the annotation is the passage’s, so it shows on its own board too, and the toast says so), compare it, and make parallels and echoes with it. To sort it, or draw an arrow to it, you bring it onto this board: it goes under this topic too, with a card on the workbench, in one step that says so and can be undone.</p>
+    <ul><li class="plus">two topics side by side with nothing copied</li><li class="plus">a passage under two topics finally shows as one, with both boards’ arrows</li><li class="minus">a view now depends on other boards, so it has to say clearly when one has gone or been renamed</li></ul></div>
+  <div class="card pick"><span class="verdict yes">Recommended · second</span><h3>B · A grouping lent to another board</h3>
+    <p>In a board’s groupings: <i>Use a grouping from another board ▾</i>. <b>Live</b> means its groups and their passages as on its own board, changed only there, and this board’s passages not in it are <i>Unsorted</i>. <b>As a copy</b> means yours to change here.</p>
+    <ul><li class="plus">one division, such as Kant’s four nothings, can run across several topics</li><li class="minus">a live grouping can’t be sorted here, because the sorting belongs to its board. The page says so and offers a copy</li></ul></div>
+  <div class="card"><span class="verdict meh">Possible · after A</span><h3>C · A topic made of topics</h3>
+    <p>In My topics, a topic can take others in: <i>Nothing</i>, made of <i>Kinds of nothing</i>, <i>Real opposition</i> and <i>Negative magnitudes</i>. Its board’s record is its own plus theirs, read live, so its views span them all. Its own groupings and arrows are kept on it, and nothing on the boards it is made of changes.</p>
+    <ul><li class="plus">a home for the larger question, with a name, a note and a board of its own</li><li class="minus">a change to <code>topics.js</code> as well (<code>parts</code> on a topic), and to how My topics lists topics</li><li class="minus">sharing has to decide what a collaborator sees of the parts not shared with them</li></ul></div>
+  <div class="card"><span class="verdict meh">Possible · later</span><h3>D · A map of your topics</h3>
+    <p>A view in which each topic is a tile, as the clearing up drew groups, with link cards and shared passages bundled between the tiles, and counted. <a href="topic-board-connections-brief.html">The brief on connections</a> left this for later. With tiles and views as choices, it becomes a small step.</p>
+    <ul><li class="plus">a way round all your topics, and the links among them</li></ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>E · One board for everything</h3>
+    <ul><li class="minus">a topic is what you share, lock, export and send. A shared board is one repository, and one file on GitHub has a size limit</li><li class="minus">it would bring back the crowding part one is meant to cure, on a larger scale</li></ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>F · Copying cards from board to board</h3>
+    <ul><li class="minus">copies drift apart. A live view, and the link card, do the same work without a copy</li></ul></div>
+  <div class="card"><span class="verdict no">Not advised</span><h3>G · Arrows kept on no board</h3>
+    <ul><li class="minus">every arrow belongs to one board, so that it is undone, merged, shared and exported with that board. An arrow to another topic’s passage brings the passage in (A), or goes to a link card</li></ul></div>
+</div>
+
+<h2>Safeguards and what it needs</h2>
+<ul class="plain">
+  <li><b>Live, and said so.</b> Another topic’s passages are read afresh each time. If its topic is deleted or merged, the view says so (a merged topic is followed, as links are now), and it never re-points to something else by guessing.</li>
+  <li><b>Attested.</b> Another board’s arrows and groupings are that board’s, and are named as such. A link drawn straight to its target carries ↗ in its pill, so you can see it runs through a link card.</li>
+  <li><b>Shared boards.</b> A shared board’s passages are read from this device’s last copy of it. A view on a shared board that takes in one of your private topics shows the others only <i>a topic not shared with you</i>, and Share… warns about it first.</li>
+  <li><b>What it needs.</b> A takes about 350 lines in <code>topic-board.html</code>. The other boards are already in the store (<code>DB.boards</code>), and the link cards’ code (<code>linkOf()</code>) already reads them. B takes about 150. C takes about 300, a third of it in <code>topics.js</code>. D comes after the clearing up’s tiles. All of it is inside <code>logic-portal/</code>, and none of it should start before part one’s stage 1b.</li>
+</ul>
+
+<h2>Decisions for you</h2>
+<div class="decide"><ol>
+  <li><b>First:</b> views across topics (recommended), or topics made of topics?</li>
+  <li><b>Sorting another topic’s passage, or drawing an arrow to it:</b> bring it under this topic, with a card on the workbench (recommended)? Or always go through a link card, leaving the topics as they are?</li>
+  <li><b>A lent grouping:</b> live, and changed only on its own board (recommended), or always a copy?</li>
+  <li><b>Another board’s arrows in a view across topics:</b> drawn thinner and named (recommended), or off until you ask for them?</li>
+</ol></div>
+
+</div>
+</body>
+</html>
